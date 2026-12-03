@@ -21,8 +21,9 @@ SPEC_URL = "http://localhost:3001/js/swagger.json"
 
 # FastComments openapi-generator build (fixes dart anyOf/nested-map codegen the
 # released generator gets wrong). Just a jar; downloaded on demand.
-JAR_URL = "https://github.com/winrid/openapi-generator/releases/download/fastcomments-build-20260630/openapi-generator-cli.jar"
-JAR_FILE = ROOT / "openapi-generator-cli.jar"
+JAR_BUILD = "fastcomments-build-20260630"
+JAR_URL = f"https://github.com/winrid/openapi-generator/releases/download/{JAR_BUILD}/openapi-generator-cli.jar"
+JAR_FILE = ROOT / f"openapi-generator-cli-{JAR_BUILD}.jar"
 
 
 def try_refresh_spec() -> None:
