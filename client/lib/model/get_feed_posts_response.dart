@@ -19,7 +19,7 @@ class GetFeedPostsResponse {
 
   APIStatus status;
 
-  List<FeedPost> feedPosts;
+  List<APIFeedPost> feedPosts;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetFeedPostsResponse &&
@@ -64,7 +64,7 @@ class GetFeedPostsResponse {
 
       return GetFeedPostsResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        feedPosts: FeedPost.listFromJson(json[r'feedPosts']),
+        feedPosts: APIFeedPost.listFromJson(json[r'feedPosts']),
       );
     }
     return null;

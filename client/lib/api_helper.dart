@@ -70,9 +70,6 @@ String parameterToString(dynamic value) {
   if (value is CommentHTMLRenderingMode) {
     return CommentHTMLRenderingModeTypeTransformer().encode(value).toString();
   }
-  if (value is CommentLogType) {
-    return CommentLogTypeTypeTransformer().encode(value).toString();
-  }
   if (value is CommentQuestionResultsRenderingType) {
     return CommentQuestionResultsRenderingTypeTypeTransformer().encode(value).toString();
   }
@@ -81,6 +78,9 @@ String parameterToString(dynamic value) {
   }
   if (value is CommentThreadDeletionMode) {
     return CommentThreadDeletionModeTypeTransformer().encode(value).toString();
+  }
+  if (value is CommentTranslationMode) {
+    return CommentTranslationModeTypeTransformer().encode(value).toString();
   }
   if (value is CommenterNameFormats) {
     return CommenterNameFormatsTypeTransformer().encode(value).toString();
@@ -97,14 +97,14 @@ String parameterToString(dynamic value) {
   if (value is ImageContentProfanityLevel) {
     return ImageContentProfanityLevelTypeTransformer().encode(value).toString();
   }
-  if (value is ImportedAgentApprovalNotificationFrequency) {
-    return ImportedAgentApprovalNotificationFrequencyTypeTransformer().encode(value).toString();
-  }
   if (value is ImportedSiteType) {
     return ImportedSiteTypeTypeTransformer().encode(value).toString();
   }
   if (value is LiveEventType) {
     return LiveEventTypeTypeTransformer().encode(value).toString();
+  }
+  if (value is MeAuthType) {
+    return MeAuthTypeTypeTransformer().encode(value).toString();
   }
   if (value is MentionAutoCompleteMode) {
     return MentionAutoCompleteModeTypeTransformer().encode(value).toString();
@@ -115,8 +115,29 @@ String parameterToString(dynamic value) {
   if (value is NotificationType) {
     return NotificationTypeTypeTransformer().encode(value).toString();
   }
+  if (value is OAuthScope) {
+    return OAuthScopeTypeTransformer().encode(value).toString();
+  }
+  if (value is PageMigrationType) {
+    return PageMigrationTypeTypeTransformer().encode(value).toString();
+  }
+  if (value is PageReactIncludeUserInfo) {
+    return PageReactIncludeUserInfoTypeTransformer().encode(value).toString();
+  }
   if (value is PagesSortBy) {
     return PagesSortByTypeTransformer().encode(value).toString();
+  }
+  if (value is PollCreationMode) {
+    return PollCreationModeTypeTransformer().encode(value).toString();
+  }
+  if (value is PollPrivacy) {
+    return PollPrivacyTypeTransformer().encode(value).toString();
+  }
+  if (value is PollVotingMode) {
+    return PollVotingModeTypeTransformer().encode(value).toString();
+  }
+  if (value is QuestionConditionOperator) {
+    return QuestionConditionOperatorTypeTransformer().encode(value).toString();
   }
   if (value is QuestionRenderingType) {
     return QuestionRenderingTypeTypeTransformer().encode(value).toString();
@@ -126,12 +147,6 @@ String parameterToString(dynamic value) {
   }
   if (value is QuestionWhenSave) {
     return QuestionWhenSaveTypeTransformer().encode(value).toString();
-  }
-  if (value is RepeatCommentCheckIgnoredReason) {
-    return RepeatCommentCheckIgnoredReasonTypeTransformer().encode(value).toString();
-  }
-  if (value is RepeatCommentHandlingAction) {
-    return RepeatCommentHandlingActionTypeTransformer().encode(value).toString();
   }
   if (value is SORTDIR) {
     return SORTDIRTypeTransformer().encode(value).toString();
@@ -153,6 +168,15 @@ String parameterToString(dynamic value) {
   }
   if (value is VoteStyle) {
     return VoteStyleTypeTransformer().encode(value).toString();
+  }
+  if (value is WebhookEventName) {
+    return WebhookEventNameTypeTransformer().encode(value).toString();
+  }
+  if (value is WebhookHTTPMethod) {
+    return WebhookHTTPMethodTypeTransformer().encode(value).toString();
+  }
+  if (value is WebhookSource) {
+    return WebhookSourceTypeTransformer().encode(value).toString();
   }
   return value.toString();
 }

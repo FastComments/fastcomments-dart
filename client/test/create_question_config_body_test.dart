@@ -31,6 +31,7 @@ void main() {
       // TODO
     });
 
+    // One of nps, slider, star, thumbs, choice, multi, emoji, scale. choice, multi, emoji and scale take their labels from customOptions (choice/multi 2-20 options, emoji/scale 3-7).
     // String type
     test('to test the property `type`', () async {
       // TODO
@@ -66,7 +67,7 @@ void main() {
       // TODO
     });
 
-    // List<QuestionConfigCustomOptionsInner> customOptions (default value: const [])
+    // List<CreateQuestionConfigBodyCustomOptionsInner> customOptions (default value: const [])
     test('to test the property `customOptions`', () async {
       // TODO
     });
@@ -78,6 +79,23 @@ void main() {
 
     // bool alwaysShowSubQuestions
     test('to test the property `alwaysShowSubQuestions`', () async {
+      // TODO
+    });
+
+    // Show a sub-question only when this question's answer matches its rule.
+    // List<SubQuestionCondition> subQuestionConditions (default value: const [])
+    test('to test the property `subQuestionConditions`', () async {
+      // TODO
+    });
+
+    // QuestionCondition commentBoxCondition
+    test('to test the property `commentBoxCondition`', () async {
+      // TODO
+    });
+
+    // Comment box placeholder when commentBoxCondition reveals it.
+    // String commentBoxPrompt
+    test('to test the property `commentBoxPrompt`', () async {
       // TODO
     });
 

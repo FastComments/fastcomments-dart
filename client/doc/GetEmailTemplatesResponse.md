@@ -9,7 +9,7 @@ import 'package:fastcomments_dart/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**emailTemplates** | [**List<CustomEmailTemplate>**](CustomEmailTemplate.md) |  | [default to const []]
+**emailTemplates** | [**List<APICustomEmailTemplate>**](APICustomEmailTemplate.md) |  | [default to const []]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -42,6 +42,7 @@ class PubSubComment {
     this.isSpam,
     this.anonUserId,
     this.feedbackIds = const [],
+    this.poll,
     this.flagCount,
     this.domain,
     required this.url,
@@ -158,6 +159,8 @@ class PubSubComment {
 
   List<String> feedbackIds;
 
+  CommentPoll? poll;
+
   int? flagCount;
 
   String? domain;
@@ -247,6 +250,7 @@ class PubSubComment {
       other.isSpam == isSpam &&
       other.anonUserId == anonUserId &&
       _deepEquality.equals(other.feedbackIds, feedbackIds) &&
+      other.poll == poll &&
       other.flagCount == flagCount &&
       other.domain == domain &&
       other.url == url &&
@@ -295,6 +299,7 @@ class PubSubComment {
       (isSpam == null ? 0 : isSpam!.hashCode) +
       (anonUserId == null ? 0 : anonUserId!.hashCode) +
       (feedbackIds.hashCode) +
+      (poll == null ? 0 : poll!.hashCode) +
       (flagCount == null ? 0 : flagCount!.hashCode) +
       (domain == null ? 0 : domain!.hashCode) +
       (url.hashCode) +
@@ -312,7 +317,7 @@ class PubSubComment {
   
 
   @override
-  String toString() => 'PubSubComment[id=$id, tenantId=$tenantId, userId=$userId, urlId=$urlId, commenterName=$commenterName, commenterLink=$commenterLink, commentHTML=$commentHTML, comment=$comment, parentId=$parentId, votes=$votes, votesUp=$votesUp, votesDown=$votesDown, verified=$verified, avatarSrc=$avatarSrc, hasImages=$hasImages, hasLinks=$hasLinks, isByAdmin=$isByAdmin, isByModerator=$isByModerator, isPinned=$isPinned, isLocked=$isLocked, displayLabel=$displayLabel, rating=$rating, badges=$badges, viewCount=$viewCount, isDeleted=$isDeleted, isDeletedUser=$isDeletedUser, isSpam=$isSpam, anonUserId=$anonUserId, feedbackIds=$feedbackIds, flagCount=$flagCount, domain=$domain, url=$url, pageTitle=$pageTitle, expireAt=$expireAt, reviewed=$reviewed, hasCode=$hasCode, approved=$approved, locale=$locale, isBannedUser=$isBannedUser, groupIds=$groupIds, isLive=$isLive, hidden=$hidden, date=$date]';
+  String toString() => 'PubSubComment[id=$id, tenantId=$tenantId, userId=$userId, urlId=$urlId, commenterName=$commenterName, commenterLink=$commenterLink, commentHTML=$commentHTML, comment=$comment, parentId=$parentId, votes=$votes, votesUp=$votesUp, votesDown=$votesDown, verified=$verified, avatarSrc=$avatarSrc, hasImages=$hasImages, hasLinks=$hasLinks, isByAdmin=$isByAdmin, isByModerator=$isByModerator, isPinned=$isPinned, isLocked=$isLocked, displayLabel=$displayLabel, rating=$rating, badges=$badges, viewCount=$viewCount, isDeleted=$isDeleted, isDeletedUser=$isDeletedUser, isSpam=$isSpam, anonUserId=$anonUserId, feedbackIds=$feedbackIds, poll=$poll, flagCount=$flagCount, domain=$domain, url=$url, pageTitle=$pageTitle, expireAt=$expireAt, reviewed=$reviewed, hasCode=$hasCode, approved=$approved, locale=$locale, isBannedUser=$isBannedUser, groupIds=$groupIds, isLive=$isLive, hidden=$hidden, date=$date]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -429,6 +434,11 @@ class PubSubComment {
       json[r'anonUserId'] = null;
     }
       json[r'feedbackIds'] = this.feedbackIds;
+    if (this.poll != null) {
+      json[r'poll'] = this.poll;
+    } else {
+      json[r'poll'] = null;
+    }
     if (this.flagCount != null) {
       json[r'flagCount'] = this.flagCount;
     } else {
@@ -557,6 +567,7 @@ class PubSubComment {
         feedbackIds: json[r'feedbackIds'] is Iterable
             ? (json[r'feedbackIds'] as Iterable).cast<String>().toList(growable: false)
             : const [],
+        poll: CommentPoll.fromJson(json[r'poll']),
         flagCount: mapValueOfType<int>(json, r'flagCount'),
         domain: mapValueOfType<String>(json, r'domain'),
         url: mapValueOfType<String>(json, r'url')!,

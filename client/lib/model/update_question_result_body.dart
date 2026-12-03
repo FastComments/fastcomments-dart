@@ -17,6 +17,7 @@ class UpdateQuestionResultBody {
     this.anonUserId,
     this.userId,
     this.value,
+    this.values = const [],
     this.commentId,
     this.questionId,
     this.meta = const [],
@@ -54,6 +55,9 @@ class UpdateQuestionResultBody {
   ///
   double? value;
 
+  /// Selected option indexes for multi-choice questions.
+  List<double> values;
+
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
   /// does not include a default value (using the "default:" property), however, the generated
@@ -78,6 +82,7 @@ class UpdateQuestionResultBody {
       other.anonUserId == anonUserId &&
       other.userId == userId &&
       other.value == value &&
+      _deepEquality.equals(other.values, values) &&
       other.commentId == commentId &&
       other.questionId == questionId &&
       _deepEquality.equals(other.meta, meta);
@@ -90,13 +95,14 @@ class UpdateQuestionResultBody {
       (anonUserId == null ? 0 : anonUserId!.hashCode) +
       (userId == null ? 0 : userId!.hashCode) +
       (value == null ? 0 : value!.hashCode) +
+      (values.hashCode) +
       (commentId == null ? 0 : commentId!.hashCode) +
       (questionId == null ? 0 : questionId!.hashCode) +
       (meta == null ? 0 : meta!.hashCode);
   
 
   @override
-  String toString() => 'UpdateQuestionResultBody[urlId=$urlId, anonUserId=$anonUserId, userId=$userId, value=$value, commentId=$commentId, questionId=$questionId, meta=$meta]';
+  String toString() => 'UpdateQuestionResultBody[urlId=$urlId, anonUserId=$anonUserId, userId=$userId, value=$value, values=$values, commentId=$commentId, questionId=$questionId, meta=$meta]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -120,6 +126,7 @@ class UpdateQuestionResultBody {
     } else {
       json[r'value'] = null;
     }
+      json[r'values'] = this.values;
     if (this.commentId != null) {
       json[r'commentId'] = this.commentId;
     } else {
@@ -157,6 +164,9 @@ class UpdateQuestionResultBody {
         anonUserId: mapValueOfType<String>(json, r'anonUserId'),
         userId: mapValueOfType<String>(json, r'userId'),
         value: mapValueOfType<double>(json, r'value'),
+        values: json[r'values'] is Iterable
+            ? (json[r'values'] as Iterable).cast<double>().toList(growable: false)
+            : const [],
         commentId: mapValueOfType<String>(json, r'commentId'),
         questionId: mapValueOfType<String>(json, r'questionId'),
         meta: MetaItem.listFromJson(json[r'meta']),

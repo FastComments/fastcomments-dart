@@ -146,6 +146,11 @@ void main() {
       // TODO
     });
 
+    // CommentPoll poll
+    test('to test the property `poll`', () async {
+      // TODO
+    });
+
     // bool requiresVerification
     test('to test the property `requiresVerification`', () async {
       // TODO
@@ -163,6 +168,12 @@ void main() {
 
     // bool isUnread
     test('to test the property `isUnread`', () async {
+      // TODO
+    });
+
+    // Ids of the options the current viewer voted for on this comment's poll. Only set when polls are enabled and they have voted.
+    // List<String> myPollVotes (default value: const [])
+    test('to test the property `myPollVotes`', () async {
       // TODO
     });
 

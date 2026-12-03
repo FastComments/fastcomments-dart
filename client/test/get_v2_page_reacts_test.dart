@@ -16,6 +16,12 @@ void main() {
   // final instance = GetV2PageReacts();
 
   group('test GetV2PageReacts', () {
+    // One entry per react, most recent first. Present when includeUserInfo is passed. Capped at 100 reacts.
+    // List<PageCustomReactUser> users (default value: const [])
+    test('to test the property `users`', () async {
+      // TODO
+    });
+
     // List<String> reactedIds (default value: const [])
     test('to test the property `reactedIds`', () async {
       // TODO

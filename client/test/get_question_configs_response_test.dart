@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // List<QuestionConfig> questionConfigs (default value: const [])
+    // List<APIQuestionConfig> questionConfigs (default value: const [])
     test('to test the property `questionConfigs`', () async {
       // TODO
     });

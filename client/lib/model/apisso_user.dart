@@ -15,16 +15,16 @@ class APISSOUser {
   APISSOUser({
     required this.id,
     required this.username,
-    required this.websiteUrl,
-    required this.email,
-    required this.signUpDate,
-    required this.createdFromUrlId,
-    required this.loginCount,
-    required this.avatarSrc,
-    required this.optedInNotifications,
-    required this.optedInSubscriptionNotifications,
-    required this.displayLabel,
-    required this.displayName,
+    this.websiteUrl,
+    this.email,
+    this.signUpDate,
+    this.createdFromUrlId,
+    this.loginCount,
+    this.avatarSrc,
+    this.optedInNotifications,
+    this.optedInSubscriptionNotifications,
+    this.displayLabel,
+    this.displayName,
     this.isAccountOwner,
     this.isAdminAdmin,
     this.isCommentModeratorAdmin,
@@ -39,25 +39,9 @@ class APISSOUser {
 
   String username;
 
-  String websiteUrl;
+  String? websiteUrl;
 
-  String email;
-
-  int signUpDate;
-
-  String createdFromUrlId;
-
-  int loginCount;
-
-  String avatarSrc;
-
-  bool optedInNotifications;
-
-  bool optedInSubscriptionNotifications;
-
-  String displayLabel;
-
-  String displayName;
+  String? email;
 
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
@@ -65,57 +49,43 @@ class APISSOUser {
   /// source code must fall back to having a nullable type.
   /// Consider adding a "default:" property in the specification file to hide this note.
   ///
+  int? signUpDate;
+
+  String? createdFromUrlId;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  int? loginCount;
+
+  String? avatarSrc;
+
+  bool? optedInNotifications;
+
+  bool? optedInSubscriptionNotifications;
+
+  String? displayLabel;
+
+  String? displayName;
+
   bool? isAccountOwner;
 
-  ///
-  /// Please note: This property should have been non-nullable! Since the specification file
-  /// does not include a default value (using the "default:" property), however, the generated
-  /// source code must fall back to having a nullable type.
-  /// Consider adding a "default:" property in the specification file to hide this note.
-  ///
   bool? isAdminAdmin;
 
-  ///
-  /// Please note: This property should have been non-nullable! Since the specification file
-  /// does not include a default value (using the "default:" property), however, the generated
-  /// source code must fall back to having a nullable type.
-  /// Consider adding a "default:" property in the specification file to hide this note.
-  ///
   bool? isCommentModeratorAdmin;
 
-  ///
-  /// Please note: This property should have been non-nullable! Since the specification file
-  /// does not include a default value (using the "default:" property), however, the generated
-  /// source code must fall back to having a nullable type.
-  /// Consider adding a "default:" property in the specification file to hide this note.
-  ///
   bool? isProfileActivityPrivate;
 
-  ///
-  /// Please note: This property should have been non-nullable! Since the specification file
-  /// does not include a default value (using the "default:" property), however, the generated
-  /// source code must fall back to having a nullable type.
-  /// Consider adding a "default:" property in the specification file to hide this note.
-  ///
   bool? isProfileCommentsPrivate;
 
-  ///
-  /// Please note: This property should have been non-nullable! Since the specification file
-  /// does not include a default value (using the "default:" property), however, the generated
-  /// source code must fall back to having a nullable type.
-  /// Consider adding a "default:" property in the specification file to hide this note.
-  ///
   bool? isProfileDMDisabled;
 
-  ///
-  /// Please note: This property should have been non-nullable! Since the specification file
-  /// does not include a default value (using the "default:" property), however, the generated
-  /// source code must fall back to having a nullable type.
-  /// Consider adding a "default:" property in the specification file to hide this note.
-  ///
   bool? hasBlockedUsers;
 
-  List<String> groupIds;
+  List<String>? groupIds;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is APISSOUser &&
@@ -146,16 +116,16 @@ class APISSOUser {
     // ignore: unnecessary_parenthesis
     (id.hashCode) +
       (username.hashCode) +
-      (websiteUrl.hashCode) +
-      (email.hashCode) +
-      (signUpDate.hashCode) +
-      (createdFromUrlId.hashCode) +
-      (loginCount.hashCode) +
-      (avatarSrc.hashCode) +
-      (optedInNotifications.hashCode) +
-      (optedInSubscriptionNotifications.hashCode) +
-      (displayLabel.hashCode) +
-      (displayName.hashCode) +
+      (websiteUrl == null ? 0 : websiteUrl!.hashCode) +
+      (email == null ? 0 : email!.hashCode) +
+      (signUpDate == null ? 0 : signUpDate!.hashCode) +
+      (createdFromUrlId == null ? 0 : createdFromUrlId!.hashCode) +
+      (loginCount == null ? 0 : loginCount!.hashCode) +
+      (avatarSrc == null ? 0 : avatarSrc!.hashCode) +
+      (optedInNotifications == null ? 0 : optedInNotifications!.hashCode) +
+      (optedInSubscriptionNotifications == null ? 0 : optedInSubscriptionNotifications!.hashCode) +
+      (displayLabel == null ? 0 : displayLabel!.hashCode) +
+      (displayName == null ? 0 : displayName!.hashCode) +
       (isAccountOwner == null ? 0 : isAccountOwner!.hashCode) +
       (isAdminAdmin == null ? 0 : isAdminAdmin!.hashCode) +
       (isCommentModeratorAdmin == null ? 0 : isCommentModeratorAdmin!.hashCode) +
@@ -163,7 +133,7 @@ class APISSOUser {
       (isProfileCommentsPrivate == null ? 0 : isProfileCommentsPrivate!.hashCode) +
       (isProfileDMDisabled == null ? 0 : isProfileDMDisabled!.hashCode) +
       (hasBlockedUsers == null ? 0 : hasBlockedUsers!.hashCode) +
-      (groupIds.hashCode);
+      (groupIds == null ? 0 : groupIds!.hashCode);
   
 
   @override
@@ -173,16 +143,56 @@ class APISSOUser {
     final json = <String, dynamic>{};
       json[r'id'] = this.id;
       json[r'username'] = this.username;
+    if (this.websiteUrl != null) {
       json[r'websiteUrl'] = this.websiteUrl;
+    } else {
+      json[r'websiteUrl'] = null;
+    }
+    if (this.email != null) {
       json[r'email'] = this.email;
+    } else {
+      json[r'email'] = null;
+    }
+    if (this.signUpDate != null) {
       json[r'signUpDate'] = this.signUpDate;
+    } else {
+      json[r'signUpDate'] = null;
+    }
+    if (this.createdFromUrlId != null) {
       json[r'createdFromUrlId'] = this.createdFromUrlId;
+    } else {
+      json[r'createdFromUrlId'] = null;
+    }
+    if (this.loginCount != null) {
       json[r'loginCount'] = this.loginCount;
+    } else {
+      json[r'loginCount'] = null;
+    }
+    if (this.avatarSrc != null) {
       json[r'avatarSrc'] = this.avatarSrc;
+    } else {
+      json[r'avatarSrc'] = null;
+    }
+    if (this.optedInNotifications != null) {
       json[r'optedInNotifications'] = this.optedInNotifications;
+    } else {
+      json[r'optedInNotifications'] = null;
+    }
+    if (this.optedInSubscriptionNotifications != null) {
       json[r'optedInSubscriptionNotifications'] = this.optedInSubscriptionNotifications;
+    } else {
+      json[r'optedInSubscriptionNotifications'] = null;
+    }
+    if (this.displayLabel != null) {
       json[r'displayLabel'] = this.displayLabel;
+    } else {
+      json[r'displayLabel'] = null;
+    }
+    if (this.displayName != null) {
       json[r'displayName'] = this.displayName;
+    } else {
+      json[r'displayName'] = null;
+    }
     if (this.isAccountOwner != null) {
       json[r'isAccountOwner'] = this.isAccountOwner;
     } else {
@@ -218,7 +228,11 @@ class APISSOUser {
     } else {
       json[r'hasBlockedUsers'] = null;
     }
+    if (this.groupIds != null) {
       json[r'groupIds'] = this.groupIds;
+    } else {
+      json[r'groupIds'] = null;
+    }
     return json;
   }
 
@@ -237,42 +251,22 @@ class APISSOUser {
         assert(json[r'id'] != null, 'Required key "APISSOUser[id]" has a null value in JSON.');
         assert(json.containsKey(r'username'), 'Required key "APISSOUser[username]" is missing from JSON.');
         assert(json[r'username'] != null, 'Required key "APISSOUser[username]" has a null value in JSON.');
-        assert(json.containsKey(r'websiteUrl'), 'Required key "APISSOUser[websiteUrl]" is missing from JSON.');
-        assert(json[r'websiteUrl'] != null, 'Required key "APISSOUser[websiteUrl]" has a null value in JSON.');
-        assert(json.containsKey(r'email'), 'Required key "APISSOUser[email]" is missing from JSON.');
-        assert(json[r'email'] != null, 'Required key "APISSOUser[email]" has a null value in JSON.');
-        assert(json.containsKey(r'signUpDate'), 'Required key "APISSOUser[signUpDate]" is missing from JSON.');
-        assert(json[r'signUpDate'] != null, 'Required key "APISSOUser[signUpDate]" has a null value in JSON.');
-        assert(json.containsKey(r'createdFromUrlId'), 'Required key "APISSOUser[createdFromUrlId]" is missing from JSON.');
-        assert(json[r'createdFromUrlId'] != null, 'Required key "APISSOUser[createdFromUrlId]" has a null value in JSON.');
-        assert(json.containsKey(r'loginCount'), 'Required key "APISSOUser[loginCount]" is missing from JSON.');
-        assert(json[r'loginCount'] != null, 'Required key "APISSOUser[loginCount]" has a null value in JSON.');
-        assert(json.containsKey(r'avatarSrc'), 'Required key "APISSOUser[avatarSrc]" is missing from JSON.');
-        assert(json[r'avatarSrc'] != null, 'Required key "APISSOUser[avatarSrc]" has a null value in JSON.');
-        assert(json.containsKey(r'optedInNotifications'), 'Required key "APISSOUser[optedInNotifications]" is missing from JSON.');
-        assert(json[r'optedInNotifications'] != null, 'Required key "APISSOUser[optedInNotifications]" has a null value in JSON.');
-        assert(json.containsKey(r'optedInSubscriptionNotifications'), 'Required key "APISSOUser[optedInSubscriptionNotifications]" is missing from JSON.');
-        assert(json[r'optedInSubscriptionNotifications'] != null, 'Required key "APISSOUser[optedInSubscriptionNotifications]" has a null value in JSON.');
-        assert(json.containsKey(r'displayLabel'), 'Required key "APISSOUser[displayLabel]" is missing from JSON.');
-        assert(json[r'displayLabel'] != null, 'Required key "APISSOUser[displayLabel]" has a null value in JSON.');
-        assert(json.containsKey(r'displayName'), 'Required key "APISSOUser[displayName]" is missing from JSON.');
-        assert(json[r'displayName'] != null, 'Required key "APISSOUser[displayName]" has a null value in JSON.');
         return true;
       }());
 
       return APISSOUser(
         id: mapValueOfType<String>(json, r'id')!,
         username: mapValueOfType<String>(json, r'username')!,
-        websiteUrl: mapValueOfType<String>(json, r'websiteUrl')!,
-        email: mapValueOfType<String>(json, r'email')!,
-        signUpDate: mapValueOfType<int>(json, r'signUpDate')!,
-        createdFromUrlId: mapValueOfType<String>(json, r'createdFromUrlId')!,
-        loginCount: mapValueOfType<int>(json, r'loginCount')!,
-        avatarSrc: mapValueOfType<String>(json, r'avatarSrc')!,
-        optedInNotifications: mapValueOfType<bool>(json, r'optedInNotifications')!,
-        optedInSubscriptionNotifications: mapValueOfType<bool>(json, r'optedInSubscriptionNotifications')!,
-        displayLabel: mapValueOfType<String>(json, r'displayLabel')!,
-        displayName: mapValueOfType<String>(json, r'displayName')!,
+        websiteUrl: mapValueOfType<String>(json, r'websiteUrl'),
+        email: mapValueOfType<String>(json, r'email'),
+        signUpDate: mapValueOfType<int>(json, r'signUpDate'),
+        createdFromUrlId: mapValueOfType<String>(json, r'createdFromUrlId'),
+        loginCount: mapValueOfType<int>(json, r'loginCount'),
+        avatarSrc: mapValueOfType<String>(json, r'avatarSrc'),
+        optedInNotifications: mapValueOfType<bool>(json, r'optedInNotifications'),
+        optedInSubscriptionNotifications: mapValueOfType<bool>(json, r'optedInSubscriptionNotifications'),
+        displayLabel: mapValueOfType<String>(json, r'displayLabel'),
+        displayName: mapValueOfType<String>(json, r'displayName'),
         isAccountOwner: mapValueOfType<bool>(json, r'isAccountOwner'),
         isAdminAdmin: mapValueOfType<bool>(json, r'isAdminAdmin'),
         isCommentModeratorAdmin: mapValueOfType<bool>(json, r'isCommentModeratorAdmin'),
@@ -332,16 +326,6 @@ class APISSOUser {
   static const requiredKeys = <String>{
     'id',
     'username',
-    'websiteUrl',
-    'email',
-    'signUpDate',
-    'createdFromUrlId',
-    'loginCount',
-    'avatarSrc',
-    'optedInNotifications',
-    'optedInSubscriptionNotifications',
-    'displayLabel',
-    'displayName',
   };
 }
 

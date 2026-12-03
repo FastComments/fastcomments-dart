@@ -20,7 +20,6 @@ class UpdateTenantBody {
     this.paymentFrequency,
     this.billingInfoValid,
     this.billingHandledExternally,
-    this.createdBy,
     this.isSetup,
     this.domainConfiguration = const [],
     this.billingInfo,
@@ -94,14 +93,6 @@ class UpdateTenantBody {
   /// Consider adding a "default:" property in the specification file to hide this note.
   ///
   bool? billingHandledExternally;
-
-  ///
-  /// Please note: This property should have been non-nullable! Since the specification file
-  /// does not include a default value (using the "default:" property), however, the generated
-  /// source code must fall back to having a nullable type.
-  /// Consider adding a "default:" property in the specification file to hide this note.
-  ///
-  String? createdBy;
 
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
@@ -229,7 +220,6 @@ class UpdateTenantBody {
       other.paymentFrequency == paymentFrequency &&
       other.billingInfoValid == billingInfoValid &&
       other.billingHandledExternally == billingHandledExternally &&
-      other.createdBy == createdBy &&
       other.isSetup == isSetup &&
       _deepEquality.equals(other.domainConfiguration, domainConfiguration) &&
       other.billingInfo == billingInfo &&
@@ -258,7 +248,6 @@ class UpdateTenantBody {
       (paymentFrequency == null ? 0 : paymentFrequency!.hashCode) +
       (billingInfoValid == null ? 0 : billingInfoValid!.hashCode) +
       (billingHandledExternally == null ? 0 : billingHandledExternally!.hashCode) +
-      (createdBy == null ? 0 : createdBy!.hashCode) +
       (isSetup == null ? 0 : isSetup!.hashCode) +
       (domainConfiguration.hashCode) +
       (billingInfo == null ? 0 : billingInfo!.hashCode) +
@@ -278,7 +267,7 @@ class UpdateTenantBody {
   
 
   @override
-  String toString() => 'UpdateTenantBody[name=$name, email=$email, signUpDate=$signUpDate, packageId=$packageId, paymentFrequency=$paymentFrequency, billingInfoValid=$billingInfoValid, billingHandledExternally=$billingHandledExternally, createdBy=$createdBy, isSetup=$isSetup, domainConfiguration=$domainConfiguration, billingInfo=$billingInfo, stripeCustomerId=$stripeCustomerId, stripeSubscriptionId=$stripeSubscriptionId, stripePlanId=$stripePlanId, enableProfanityFilter=$enableProfanityFilter, enableSpamFilter=$enableSpamFilter, removeUnverifiedComments=$removeUnverifiedComments, unverifiedCommentsTTLms=$unverifiedCommentsTTLms, commentsRequireApproval=$commentsRequireApproval, autoApproveCommentOnVerification=$autoApproveCommentOnVerification, sendProfaneToSpam=$sendProfaneToSpam, deAnonIpAddr=$deAnonIpAddr, meta=$meta, managedByTenantId=$managedByTenantId]';
+  String toString() => 'UpdateTenantBody[name=$name, email=$email, signUpDate=$signUpDate, packageId=$packageId, paymentFrequency=$paymentFrequency, billingInfoValid=$billingInfoValid, billingHandledExternally=$billingHandledExternally, isSetup=$isSetup, domainConfiguration=$domainConfiguration, billingInfo=$billingInfo, stripeCustomerId=$stripeCustomerId, stripeSubscriptionId=$stripeSubscriptionId, stripePlanId=$stripePlanId, enableProfanityFilter=$enableProfanityFilter, enableSpamFilter=$enableSpamFilter, removeUnverifiedComments=$removeUnverifiedComments, unverifiedCommentsTTLms=$unverifiedCommentsTTLms, commentsRequireApproval=$commentsRequireApproval, autoApproveCommentOnVerification=$autoApproveCommentOnVerification, sendProfaneToSpam=$sendProfaneToSpam, deAnonIpAddr=$deAnonIpAddr, meta=$meta, managedByTenantId=$managedByTenantId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -316,11 +305,6 @@ class UpdateTenantBody {
       json[r'billingHandledExternally'] = this.billingHandledExternally;
     } else {
       json[r'billingHandledExternally'] = null;
-    }
-    if (this.createdBy != null) {
-      json[r'createdBy'] = this.createdBy;
-    } else {
-      json[r'createdBy'] = null;
     }
     if (this.isSetup != null) {
       json[r'isSetup'] = this.isSetup;
@@ -419,7 +403,6 @@ class UpdateTenantBody {
         paymentFrequency: mapValueOfType<double>(json, r'paymentFrequency'),
         billingInfoValid: mapValueOfType<bool>(json, r'billingInfoValid'),
         billingHandledExternally: mapValueOfType<bool>(json, r'billingHandledExternally'),
-        createdBy: mapValueOfType<String>(json, r'createdBy'),
         isSetup: mapValueOfType<bool>(json, r'isSetup'),
         domainConfiguration: APIDomainConfiguration.listFromJson(json[r'domainConfiguration']),
         billingInfo: BillingInfo.fromJson(json[r'billingInfo']),

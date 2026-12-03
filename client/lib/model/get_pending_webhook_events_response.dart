@@ -19,7 +19,7 @@ class GetPendingWebhookEventsResponse {
 
   APIStatus status;
 
-  List<PendingCommentToSyncOutbound> pendingWebhookEvents;
+  List<APIPendingWebhookEvent> pendingWebhookEvents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetPendingWebhookEventsResponse &&
@@ -64,7 +64,7 @@ class GetPendingWebhookEventsResponse {
 
       return GetPendingWebhookEventsResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        pendingWebhookEvents: PendingCommentToSyncOutbound.listFromJson(json[r'pendingWebhookEvents']),
+        pendingWebhookEvents: APIPendingWebhookEvent.listFromJson(json[r'pendingWebhookEvents']),
       );
     }
     return null;

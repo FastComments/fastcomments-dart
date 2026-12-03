@@ -36,6 +36,8 @@ class NotificationType {
   static const number82 = NotificationType._(82);
   static const number9 = NotificationType._(9);
   static const number10 = NotificationType._(10);
+  static const number11 = NotificationType._(11);
+  static const number12 = NotificationType._(12);
 
   /// List of all possible values in this [enum][NotificationType].
   static const values = <NotificationType>[
@@ -52,6 +54,8 @@ class NotificationType {
     number82,
     number9,
     number10,
+    number11,
+    number12,
   ];
 
   static NotificationType? fromJson(dynamic value) => NotificationTypeTypeTransformer().decode(value);
@@ -103,6 +107,8 @@ class NotificationTypeTypeTransformer {
         case 82: return NotificationType.number82;
         case 9: return NotificationType.number9;
         case 10: return NotificationType.number10;
+        case 11: return NotificationType.number11;
+        case 12: return NotificationType.number12;
         default:
           if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');

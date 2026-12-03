@@ -51,11 +51,6 @@ void main() {
       // TODO
     });
 
-    // String createdBy
-    test('to test the property `createdBy`', () async {
-      // TODO
-    });
-
     // bool isSetup
     test('to test the property `isSetup`', () async {
       // TODO

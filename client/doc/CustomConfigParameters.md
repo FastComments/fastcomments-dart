@@ -14,10 +14,16 @@ Name | Type | Description | Notes
 **allowAnonFlag** | **bool** |  | [optional] 
 **allowAnonVotes** | **bool** |  | [optional] 
 **allowedLanguages** | **List<String>** |  | [optional] [default to const []]
+**allowSimpleSSOAdmins** | **bool** | Simple SSO users on this page or domain can be admins and moderators: they keep those flags and pick them up from a matching email. | [optional] 
+**autoGenerateUsername** | **bool** | Serve each new visitor a unique generated username as the prefilled defaultUsername. | [optional] 
+**autoVerifySimpleSSOComments** | **bool** | Comments from Simple SSO users on this page or domain are verified right away, instead of through an emailed link. | [optional] 
 **collapseReplies** | **bool** |  | [optional] 
 **commentCountFormat** | **String** |  | [optional] 
 **commentHTMLRenderingMode** | [**CommentHTMLRenderingMode**](CommentHTMLRenderingMode.md) |  | [optional] 
+**commentsRequireApproval** | **bool** | Hold every new or edited comment on this page or domain for moderation, like the tenant-wide setting but scoped. | [optional] 
 **commentThreadDeleteMode** | [**CommentThreadDeletionMode**](CommentThreadDeletionMode.md) |  | [optional] 
+**pollCreation** | [**PollCreationMode**](PollCreationMode.md) |  | [optional] 
+**pollVoting** | [**PollVotingMode**](PollVotingMode.md) |  | [optional] 
 **commenterNameFormat** | [**CommenterNameFormats**](CommenterNameFormats.md) |  | [optional] 
 **countAboveToggle** | **int** |  | [optional] 
 **customCSS** | **String** |  | [optional] 
@@ -96,6 +102,7 @@ Name | Type | Description | Notes
 **ticketMaxFileSize** | **int** |  | [optional] 
 **ticketAutoAssignUserIds** | **List<String>** |  | [optional] [default to const []]
 **tos** | [**TOSConfig**](TOSConfig.md) |  | [optional] 
+**commentTranslation** | [**CommentTranslationMode**](CommentTranslationMode.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

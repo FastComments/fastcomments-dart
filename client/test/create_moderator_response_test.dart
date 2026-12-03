@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // Moderator moderator
+    // APIModerator moderator
     test('to test the property `moderator`', () async {
       // TODO
     });

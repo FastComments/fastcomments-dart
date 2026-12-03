@@ -158,9 +158,12 @@ class PublicApi {
   /// * [String] sessionId:
   ///
   /// * [String] sso:
+  ///
+  /// * [String] locale:
   Future<Response> createCommentPublicWithHttpInfo(String tenantId, String urlId, String broadcastId, CommentData commentData, [ CreateCommentPublicOptions? options ]) async {
     final sessionId = options?.sessionId;
     final sso = options?.sso;
+    final locale = options?.locale;
     // ignore: prefer_const_declarations
     final path = r'/comments/{tenantId}'
       .replaceAll('{tenantId}', tenantId);
@@ -179,6 +182,9 @@ class PublicApi {
     }
     if (sso != null) {
       queryParams.addAll(_queryParams('', 'sso', sso));
+    }
+    if (locale != null) {
+      queryParams.addAll(_queryParams('', 'locale', locale));
     }
 
     const contentTypes = <String>['application/json'];
@@ -208,6 +214,8 @@ class PublicApi {
   /// * [String] sessionId:
   ///
   /// * [String] sso:
+  ///
+  /// * [String] locale:
   Future<SaveCommentsResponseWithPresence?> createCommentPublic(String tenantId, String urlId, String broadcastId, CommentData commentData, [ CreateCommentPublicOptions? options ]) async {
     final response = await createCommentPublicWithHttpInfo(tenantId, urlId, broadcastId, commentData, options);
     if (response.statusCode >= HttpStatus.badRequest) {
@@ -300,7 +308,11 @@ class PublicApi {
   /// * [String] urlId (required):
   ///
   /// * [String] title:
-  Future<Response> createV1PageReactWithHttpInfo(String tenantId, String urlId, [ String? title ]) async {
+  ///
+  /// * [String] sso:
+  Future<Response> createV1PageReactWithHttpInfo(String tenantId, String urlId, [ CreateV1PageReactOptions? options ]) async {
+    final title = options?.title;
+    final sso = options?.sso;
     // ignore: prefer_const_declarations
     final path = r'/page-reacts/v1/likes/{tenantId}'
       .replaceAll('{tenantId}', tenantId);
@@ -315,6 +327,9 @@ class PublicApi {
       queryParams.addAll(_queryParams('', 'urlId', urlId));
     if (title != null) {
       queryParams.addAll(_queryParams('', 'title', title));
+    }
+    if (sso != null) {
+      queryParams.addAll(_queryParams('', 'sso', sso));
     }
 
     const contentTypes = <String>[];
@@ -338,8 +353,10 @@ class PublicApi {
   /// * [String] urlId (required):
   ///
   /// * [String] title:
-  Future<CreateV1PageReact?> createV1PageReact(String tenantId, String urlId, [ String? title ]) async {
-    final response = await createV1PageReactWithHttpInfo(tenantId, urlId, title);
+  ///
+  /// * [String] sso:
+  Future<CreateV1PageReact?> createV1PageReact(String tenantId, String urlId, [ CreateV1PageReactOptions? options ]) async {
+    final response = await createV1PageReactWithHttpInfo(tenantId, urlId, options);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -363,7 +380,11 @@ class PublicApi {
   /// * [String] id (required):
   ///
   /// * [String] title:
-  Future<Response> createV2PageReactWithHttpInfo(String tenantId, String urlId, String id, [ String? title ]) async {
+  ///
+  /// * [String] sso:
+  Future<Response> createV2PageReactWithHttpInfo(String tenantId, String urlId, String id, [ CreateV2PageReactOptions? options ]) async {
+    final title = options?.title;
+    final sso = options?.sso;
     // ignore: prefer_const_declarations
     final path = r'/page-reacts/v2/{tenantId}'
       .replaceAll('{tenantId}', tenantId);
@@ -379,6 +400,9 @@ class PublicApi {
       queryParams.addAll(_queryParams('', 'id', id));
     if (title != null) {
       queryParams.addAll(_queryParams('', 'title', title));
+    }
+    if (sso != null) {
+      queryParams.addAll(_queryParams('', 'sso', sso));
     }
 
     const contentTypes = <String>[];
@@ -404,8 +428,10 @@ class PublicApi {
   /// * [String] id (required):
   ///
   /// * [String] title:
-  Future<CreateV1PageReact?> createV2PageReact(String tenantId, String urlId, String id, [ String? title ]) async {
-    final response = await createV2PageReactWithHttpInfo(tenantId, urlId, id, title);
+  ///
+  /// * [String] sso:
+  Future<CreateV1PageReact?> createV2PageReact(String tenantId, String urlId, String id, [ CreateV2PageReactOptions? options ]) async {
+    final response = await createV2PageReactWithHttpInfo(tenantId, urlId, id, options);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -655,7 +681,9 @@ class PublicApi {
   /// * [String] tenantId (required):
   ///
   /// * [String] urlId (required):
-  Future<Response> deleteV1PageReactWithHttpInfo(String tenantId, String urlId) async {
+  ///
+  /// * [String] sso:
+  Future<Response> deleteV1PageReactWithHttpInfo(String tenantId, String urlId, [ String? sso ]) async {
     // ignore: prefer_const_declarations
     final path = r'/page-reacts/v1/likes/{tenantId}'
       .replaceAll('{tenantId}', tenantId);
@@ -668,6 +696,9 @@ class PublicApi {
     final formParams = <String, String>{};
 
       queryParams.addAll(_queryParams('', 'urlId', urlId));
+    if (sso != null) {
+      queryParams.addAll(_queryParams('', 'sso', sso));
+    }
 
     const contentTypes = <String>[];
 
@@ -688,8 +719,10 @@ class PublicApi {
   /// * [String] tenantId (required):
   ///
   /// * [String] urlId (required):
-  Future<CreateV1PageReact?> deleteV1PageReact(String tenantId, String urlId) async {
-    final response = await deleteV1PageReactWithHttpInfo(tenantId, urlId);
+  ///
+  /// * [String] sso:
+  Future<CreateV1PageReact?> deleteV1PageReact(String tenantId, String urlId, [ String? sso ]) async {
+    final response = await deleteV1PageReactWithHttpInfo(tenantId, urlId, sso);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -711,7 +744,9 @@ class PublicApi {
   /// * [String] urlId (required):
   ///
   /// * [String] id (required):
-  Future<Response> deleteV2PageReactWithHttpInfo(String tenantId, String urlId, String id) async {
+  ///
+  /// * [String] sso:
+  Future<Response> deleteV2PageReactWithHttpInfo(String tenantId, String urlId, String id, [ String? sso ]) async {
     // ignore: prefer_const_declarations
     final path = r'/page-reacts/v2/{tenantId}'
       .replaceAll('{tenantId}', tenantId);
@@ -725,6 +760,9 @@ class PublicApi {
 
       queryParams.addAll(_queryParams('', 'urlId', urlId));
       queryParams.addAll(_queryParams('', 'id', id));
+    if (sso != null) {
+      queryParams.addAll(_queryParams('', 'sso', sso));
+    }
 
     const contentTypes = <String>[];
 
@@ -747,8 +785,10 @@ class PublicApi {
   /// * [String] urlId (required):
   ///
   /// * [String] id (required):
-  Future<CreateV1PageReact?> deleteV2PageReact(String tenantId, String urlId, String id) async {
-    final response = await deleteV2PageReactWithHttpInfo(tenantId, urlId, id);
+  ///
+  /// * [String] sso:
+  Future<CreateV1PageReact?> deleteV2PageReact(String tenantId, String urlId, String id, [ String? sso ]) async {
+    final response = await deleteV2PageReactWithHttpInfo(tenantId, urlId, id, sso);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -1125,6 +1165,10 @@ class PublicApi {
   /// * [String] afterCommentId:
   ///
   /// * [String] beforeCommentId:
+  ///
+  /// * [String] questionId:
+  ///
+  /// * [int] questionValue:
   Future<Response> getCommentsPublicWithHttpInfo(String tenantId, String urlId, [ GetCommentsPublicOptions? options ]) async {
     final page = options?.page;
     final direction = options?.direction;
@@ -1152,6 +1196,8 @@ class PublicApi {
     final customConfigStr = options?.customConfigStr;
     final afterCommentId = options?.afterCommentId;
     final beforeCommentId = options?.beforeCommentId;
+    final questionId = options?.questionId;
+    final questionValue = options?.questionValue;
     // ignore: prefer_const_declarations
     final path = r'/comments/{tenantId}'
       .replaceAll('{tenantId}', tenantId);
@@ -1242,6 +1288,12 @@ class PublicApi {
     if (beforeCommentId != null) {
       queryParams.addAll(_queryParams('', 'beforeCommentId', beforeCommentId));
     }
+    if (questionId != null) {
+      queryParams.addAll(_queryParams('', 'questionId', questionId));
+    }
+    if (questionValue != null) {
+      queryParams.addAll(_queryParams('', 'questionValue', questionValue));
+    }
 
     const contentTypes = <String>[];
 
@@ -1316,6 +1368,10 @@ class PublicApi {
   /// * [String] afterCommentId:
   ///
   /// * [String] beforeCommentId:
+  ///
+  /// * [String] questionId:
+  ///
+  /// * [int] questionValue:
   Future<GetCommentsResponseWithPresencePublicComment?> getCommentsPublic(String tenantId, String urlId, [ GetCommentsPublicOptions? options ]) async {
     final response = await getCommentsPublicWithHttpInfo(tenantId, urlId, options);
     if (response.statusCode >= HttpStatus.badRequest) {
@@ -2117,6 +2173,97 @@ class PublicApi {
     return null;
   }
 
+  /// Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  ///
+  /// * [String] urlId:
+  ///
+  /// * [int] page:
+  ///
+  /// * [String] search:
+  ///
+  /// * [String] sso:
+  Future<Response> getPollVotersWithHttpInfo(String tenantId, String commentId, [ GetPollVotersOptions? options ]) async {
+    final urlId = options?.urlId;
+    final page = options?.page;
+    final search = options?.search;
+    final sso = options?.sso;
+    // ignore: prefer_const_declarations
+    final path = r'/polls/{tenantId}/{commentId}/voters'
+      .replaceAll('{tenantId}', tenantId)
+      .replaceAll('{commentId}', commentId);
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (urlId != null) {
+      queryParams.addAll(_queryParams('', 'urlId', urlId));
+    }
+    if (page != null) {
+      queryParams.addAll(_queryParams('', 'page', page));
+    }
+    if (search != null) {
+      queryParams.addAll(_queryParams('', 'search', search));
+    }
+    if (sso != null) {
+      queryParams.addAll(_queryParams('', 'sso', sso));
+    }
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  ///
+  /// * [String] urlId:
+  ///
+  /// * [int] page:
+  ///
+  /// * [String] search:
+  ///
+  /// * [String] sso:
+  Future<GetPollVoterNamesSuccessResponse?> getPollVoters(String tenantId, String commentId, [ GetPollVotersOptions? options ]) async {
+    final response = await getPollVotersWithHttpInfo(tenantId, commentId, options);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPollVoterNamesSuccessResponse',) as GetPollVoterNamesSuccessResponse;
+    
+    }
+    return null;
+  }
+
   /// Performs an HTTP 'GET /translations/{namespace}/{component}' operation and returns the [Response].
   /// Parameters:
   ///
@@ -2573,7 +2720,14 @@ class PublicApi {
   /// * [String] tenantId (required):
   ///
   /// * [String] urlId (required):
-  Future<Response> getV1PageLikesWithHttpInfo(String tenantId, String urlId) async {
+  ///
+  /// * [String] sso:
+  ///
+  /// * [PageReactIncludeUserInfo] includeUserInfo:
+  ///   When set, returns the users who liked the page (avatars and usernames). Only \"public\" is accepted, which omits private profiles.
+  Future<Response> getV1PageLikesWithHttpInfo(String tenantId, String urlId, [ GetV1PageLikesOptions? options ]) async {
+    final sso = options?.sso;
+    final includeUserInfo = options?.includeUserInfo;
     // ignore: prefer_const_declarations
     final path = r'/page-reacts/v1/likes/{tenantId}'
       .replaceAll('{tenantId}', tenantId);
@@ -2586,6 +2740,12 @@ class PublicApi {
     final formParams = <String, String>{};
 
       queryParams.addAll(_queryParams('', 'urlId', urlId));
+    if (sso != null) {
+      queryParams.addAll(_queryParams('', 'sso', sso));
+    }
+    if (includeUserInfo != null) {
+      queryParams.addAll(_queryParams('', 'includeUserInfo', includeUserInfo));
+    }
 
     const contentTypes = <String>[];
 
@@ -2606,8 +2766,13 @@ class PublicApi {
   /// * [String] tenantId (required):
   ///
   /// * [String] urlId (required):
-  Future<GetV1PageLikes?> getV1PageLikes(String tenantId, String urlId) async {
-    final response = await getV1PageLikesWithHttpInfo(tenantId, urlId);
+  ///
+  /// * [String] sso:
+  ///
+  /// * [PageReactIncludeUserInfo] includeUserInfo:
+  ///   When set, returns the users who liked the page (avatars and usernames). Only \"public\" is accepted, which omits private profiles.
+  Future<GetV1PageLikes?> getV1PageLikes(String tenantId, String urlId, [ GetV1PageLikesOptions? options ]) async {
+    final response = await getV1PageLikesWithHttpInfo(tenantId, urlId, options);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2629,7 +2794,9 @@ class PublicApi {
   /// * [String] urlId (required):
   ///
   /// * [String] id (required):
-  Future<Response> getV2PageReactUsersWithHttpInfo(String tenantId, String urlId, String id) async {
+  ///
+  /// * [String] sso:
+  Future<Response> getV2PageReactUsersWithHttpInfo(String tenantId, String urlId, String id, [ String? sso ]) async {
     // ignore: prefer_const_declarations
     final path = r'/page-reacts/v2/{tenantId}/list'
       .replaceAll('{tenantId}', tenantId);
@@ -2643,6 +2810,9 @@ class PublicApi {
 
       queryParams.addAll(_queryParams('', 'urlId', urlId));
       queryParams.addAll(_queryParams('', 'id', id));
+    if (sso != null) {
+      queryParams.addAll(_queryParams('', 'sso', sso));
+    }
 
     const contentTypes = <String>[];
 
@@ -2665,8 +2835,10 @@ class PublicApi {
   /// * [String] urlId (required):
   ///
   /// * [String] id (required):
-  Future<GetV2PageReactUsersResponse?> getV2PageReactUsers(String tenantId, String urlId, String id) async {
-    final response = await getV2PageReactUsersWithHttpInfo(tenantId, urlId, id);
+  ///
+  /// * [String] sso:
+  Future<GetV2PageReactUsersResponse?> getV2PageReactUsers(String tenantId, String urlId, String id, [ String? sso ]) async {
+    final response = await getV2PageReactUsersWithHttpInfo(tenantId, urlId, id, sso);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -2686,7 +2858,14 @@ class PublicApi {
   /// * [String] tenantId (required):
   ///
   /// * [String] urlId (required):
-  Future<Response> getV2PageReactsWithHttpInfo(String tenantId, String urlId) async {
+  ///
+  /// * [String] sso:
+  ///
+  /// * [PageReactIncludeUserInfo] includeUserInfo:
+  ///   When set, returns the users for each react id (avatars and usernames). Only \"public\" is accepted, which omits private profiles.
+  Future<Response> getV2PageReactsWithHttpInfo(String tenantId, String urlId, [ GetV2PageReactsOptions? options ]) async {
+    final sso = options?.sso;
+    final includeUserInfo = options?.includeUserInfo;
     // ignore: prefer_const_declarations
     final path = r'/page-reacts/v2/{tenantId}'
       .replaceAll('{tenantId}', tenantId);
@@ -2699,6 +2878,12 @@ class PublicApi {
     final formParams = <String, String>{};
 
       queryParams.addAll(_queryParams('', 'urlId', urlId));
+    if (sso != null) {
+      queryParams.addAll(_queryParams('', 'sso', sso));
+    }
+    if (includeUserInfo != null) {
+      queryParams.addAll(_queryParams('', 'includeUserInfo', includeUserInfo));
+    }
 
     const contentTypes = <String>[];
 
@@ -2719,8 +2904,13 @@ class PublicApi {
   /// * [String] tenantId (required):
   ///
   /// * [String] urlId (required):
-  Future<GetV2PageReacts?> getV2PageReacts(String tenantId, String urlId) async {
-    final response = await getV2PageReactsWithHttpInfo(tenantId, urlId);
+  ///
+  /// * [String] sso:
+  ///
+  /// * [PageReactIncludeUserInfo] includeUserInfo:
+  ///   When set, returns the users for each react id (avatars and usernames). Only \"public\" is accepted, which omits private profiles.
+  Future<GetV2PageReacts?> getV2PageReacts(String tenantId, String urlId, [ GetV2PageReactsOptions? options ]) async {
+    final response = await getV2PageReactsWithHttpInfo(tenantId, urlId, options);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -3302,6 +3492,85 @@ class PublicApi {
     // FormatException when trying to decode an empty string.
     if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'PublicAPISetCommentTextResponse',) as PublicAPISetCommentTextResponse;
+    
+    }
+    return null;
+  }
+
+  /// Translates the given comments into the widget locale. Only available when the matching widget customization rule has Comment Translation set to Automatic or Manual.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] urlId (required):
+  ///
+  /// * [CommentTranslationsRequest] commentTranslationsRequest (required):
+  ///
+  /// * [String] sso:
+  ///
+  /// * [String] locale:
+  Future<Response> translateCommentsWithHttpInfo(String tenantId, String urlId, CommentTranslationsRequest commentTranslationsRequest, [ TranslateCommentsOptions? options ]) async {
+    final sso = options?.sso;
+    final locale = options?.locale;
+    // ignore: prefer_const_declarations
+    final path = r'/comments/{tenantId}/translations'
+      .replaceAll('{tenantId}', tenantId);
+
+    // ignore: prefer_final_locals
+    Object? postBody = commentTranslationsRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'urlId', urlId));
+    if (sso != null) {
+      queryParams.addAll(_queryParams('', 'sso', sso));
+    }
+    if (locale != null) {
+      queryParams.addAll(_queryParams('', 'locale', locale));
+    }
+
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Translates the given comments into the widget locale. Only available when the matching widget customization rule has Comment Translation set to Automatic or Manual.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] urlId (required):
+  ///
+  /// * [CommentTranslationsRequest] commentTranslationsRequest (required):
+  ///
+  /// * [String] sso:
+  ///
+  /// * [String] locale:
+  Future<CommentTranslationsResponse?> translateComments(String tenantId, String urlId, CommentTranslationsRequest commentTranslationsRequest, [ TranslateCommentsOptions? options ]) async {
+    final response = await translateCommentsWithHttpInfo(tenantId, urlId, commentTranslationsRequest, options);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CommentTranslationsResponse',) as CommentTranslationsResponse;
     
     }
     return null;
@@ -3972,6 +4241,88 @@ class PublicApi {
     }
     return null;
   }
+
+  /// Performs an HTTP 'PUT /polls/{tenantId}/{commentId}/vote' operation and returns the [Response].
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  ///
+  /// * [VotePollBody] votePollBody (required):
+  ///
+  /// * [String] urlId:
+  ///
+  /// * [String] broadcastId:
+  ///
+  /// * [String] sso:
+  Future<Response> votePollWithHttpInfo(String tenantId, String commentId, VotePollBody votePollBody, [ VotePollOptions? options ]) async {
+    final urlId = options?.urlId;
+    final broadcastId = options?.broadcastId;
+    final sso = options?.sso;
+    // ignore: prefer_const_declarations
+    final path = r'/polls/{tenantId}/{commentId}/vote'
+      .replaceAll('{tenantId}', tenantId)
+      .replaceAll('{commentId}', commentId);
+
+    // ignore: prefer_final_locals
+    Object? postBody = votePollBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (urlId != null) {
+      queryParams.addAll(_queryParams('', 'urlId', urlId));
+    }
+    if (broadcastId != null) {
+      queryParams.addAll(_queryParams('', 'broadcastId', broadcastId));
+    }
+    if (sso != null) {
+      queryParams.addAll(_queryParams('', 'sso', sso));
+    }
+
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  ///
+  /// * [VotePollBody] votePollBody (required):
+  ///
+  /// * [String] urlId:
+  ///
+  /// * [String] broadcastId:
+  ///
+  /// * [String] sso:
+  Future<VotePollResponse?> votePoll(String tenantId, String commentId, VotePollBody votePollBody, [ VotePollOptions? options ]) async {
+    final response = await votePollWithHttpInfo(tenantId, commentId, votePollBody, options);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'VotePollResponse',) as VotePollResponse;
+    
+    }
+    return null;
+  }
 }
 
 /// Optional parameters for [PublicApi.createCommentPublic].
@@ -3979,9 +4330,11 @@ class CreateCommentPublicOptions {
   const CreateCommentPublicOptions({
     this.sessionId,
     this.sso,
+    this.locale,
   });
   final String? sessionId;
   final String? sso;
+  final String? locale;
 }
 
 /// Optional parameters for [PublicApi.createFeedPostPublic].
@@ -3991,6 +4344,26 @@ class CreateFeedPostPublicOptions {
     this.sso,
   });
   final String? broadcastId;
+  final String? sso;
+}
+
+/// Optional parameters for [PublicApi.createV1PageReact].
+class CreateV1PageReactOptions {
+  const CreateV1PageReactOptions({
+    this.title,
+    this.sso,
+  });
+  final String? title;
+  final String? sso;
+}
+
+/// Optional parameters for [PublicApi.createV2PageReact].
+class CreateV2PageReactOptions {
+  const CreateV2PageReactOptions({
+    this.title,
+    this.sso,
+  });
+  final String? title;
   final String? sso;
 }
 
@@ -4083,6 +4456,8 @@ class GetCommentsPublicOptions {
     this.customConfigStr,
     this.afterCommentId,
     this.beforeCommentId,
+    this.questionId,
+    this.questionValue,
   });
   final int? page;
   final SortDirections? direction;
@@ -4110,6 +4485,8 @@ class GetCommentsPublicOptions {
   final String? customConfigStr;
   final String? afterCommentId;
   final String? beforeCommentId;
+  final String? questionId;
+  final int? questionValue;
 }
 
 /// Optional parameters for [PublicApi.getFeedPostsPublic].
@@ -4190,6 +4567,20 @@ class GetPagesPublicOptions {
   final bool? hasComments;
 }
 
+/// Optional parameters for [PublicApi.getPollVoters].
+class GetPollVotersOptions {
+  const GetPollVotersOptions({
+    this.urlId,
+    this.page,
+    this.search,
+    this.sso,
+  });
+  final String? urlId;
+  final int? page;
+  final String? search;
+  final String? sso;
+}
+
 /// Optional parameters for [PublicApi.getTranslations].
 class GetTranslationsOptions {
   const GetTranslationsOptions({
@@ -4236,6 +4627,26 @@ class GetUserReactsPublicOptions {
   });
   final List<String>? postIds;
   final String? sso;
+}
+
+/// Optional parameters for [PublicApi.getV1PageLikes].
+class GetV1PageLikesOptions {
+  const GetV1PageLikesOptions({
+    this.sso,
+    this.includeUserInfo,
+  });
+  final String? sso;
+  final PageReactIncludeUserInfo? includeUserInfo;
+}
+
+/// Optional parameters for [PublicApi.getV2PageReacts].
+class GetV2PageReactsOptions {
+  const GetV2PageReactsOptions({
+    this.sso,
+    this.includeUserInfo,
+  });
+  final String? sso;
+  final PageReactIncludeUserInfo? includeUserInfo;
 }
 
 /// Optional parameters for [PublicApi.reactFeedPostPublic].
@@ -4292,6 +4703,16 @@ class SetCommentTextOptions {
   final String? sso;
 }
 
+/// Optional parameters for [PublicApi.translateComments].
+class TranslateCommentsOptions {
+  const TranslateCommentsOptions({
+    this.sso,
+    this.locale,
+  });
+  final String? sso;
+  final String? locale;
+}
+
 /// Optional parameters for [PublicApi.updateFeedPostPublic].
 class UpdateFeedPostPublicOptions {
   const UpdateFeedPostPublicOptions({
@@ -4319,5 +4740,17 @@ class VoteCommentOptions {
     this.sso,
   });
   final String? sessionId;
+  final String? sso;
+}
+
+/// Optional parameters for [PublicApi.votePoll].
+class VotePollOptions {
+  const VotePollOptions({
+    this.urlId,
+    this.broadcastId,
+    this.sso,
+  });
+  final String? urlId;
+  final String? broadcastId;
   final String? sso;
 }

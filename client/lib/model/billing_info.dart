@@ -21,6 +21,7 @@ class BillingInfo {
     required this.country,
     this.currency,
     this.email,
+    this.vatId,
   });
 
   String name;
@@ -47,6 +48,9 @@ class BillingInfo {
   ///
   String? email;
 
+  /// VAT / Tax ID for invoices. Only persisted once Stripe has accepted it.
+  String? vatId;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is BillingInfo &&
     other.name == name &&
@@ -56,7 +60,8 @@ class BillingInfo {
       other.zip == zip &&
       other.country == country &&
       other.currency == currency &&
-      other.email == email;
+      other.email == email &&
+      other.vatId == vatId;
   
 
   @override
@@ -69,11 +74,12 @@ class BillingInfo {
       (zip.hashCode) +
       (country.hashCode) +
       (currency == null ? 0 : currency!.hashCode) +
-      (email == null ? 0 : email!.hashCode);
+      (email == null ? 0 : email!.hashCode) +
+      (vatId == null ? 0 : vatId!.hashCode);
   
 
   @override
-  String toString() => 'BillingInfo[name=$name, address=$address, city=$city, state=$state, zip=$zip, country=$country, currency=$currency, email=$email]';
+  String toString() => 'BillingInfo[name=$name, address=$address, city=$city, state=$state, zip=$zip, country=$country, currency=$currency, email=$email, vatId=$vatId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -92,6 +98,11 @@ class BillingInfo {
       json[r'email'] = this.email;
     } else {
       json[r'email'] = null;
+    }
+    if (this.vatId != null) {
+      json[r'vatId'] = this.vatId;
+    } else {
+      json[r'vatId'] = null;
     }
     return json;
   }
@@ -131,6 +142,7 @@ class BillingInfo {
         country: mapValueOfType<String>(json, r'country')!,
         currency: mapValueOfType<String>(json, r'currency'),
         email: mapValueOfType<String>(json, r'email'),
+        vatId: mapValueOfType<String>(json, r'vatId'),
       );
     }
     return null;

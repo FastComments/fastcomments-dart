@@ -19,7 +19,7 @@ class GetNotificationsResponse {
 
   APIStatus status;
 
-  List<UserNotification> notifications;
+  List<APIUserNotification> notifications;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetNotificationsResponse &&
@@ -64,7 +64,7 @@ class GetNotificationsResponse {
 
       return GetNotificationsResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        notifications: UserNotification.listFromJson(json[r'notifications']),
+        notifications: APIUserNotification.listFromJson(json[r'notifications']),
       );
     }
     return null;

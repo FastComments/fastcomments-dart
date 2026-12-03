@@ -19,7 +19,7 @@ class GetModeratorsResponse {
 
   APIStatus status;
 
-  List<Moderator> moderators;
+  List<APIModerator> moderators;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetModeratorsResponse &&
@@ -64,7 +64,7 @@ class GetModeratorsResponse {
 
       return GetModeratorsResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        moderators: Moderator.listFromJson(json[r'moderators']),
+        moderators: APIModerator.listFromJson(json[r'moderators']),
       );
     }
     return null;

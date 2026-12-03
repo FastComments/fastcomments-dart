@@ -37,6 +37,7 @@ class CreateCommentParams {
     this.autoplayDelayMS,
     this.feedbackIds = const [],
     this.questionValues = const {},
+    this.poll,
     this.tos,
     this.botId,
     this.approved,
@@ -158,7 +159,15 @@ class CreateCommentParams {
   List<String> feedbackIds;
 
   /// Construct a type with a set of properties K of type T
-  Map<String, GifSearchResponseImagesInnerInner> questionValues;
+  Map<String, RecordStringStringOrNumberOrNumberArrayValue> questionValues;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CommentPollInput? poll;
 
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
@@ -277,6 +286,7 @@ class CreateCommentParams {
       other.autoplayDelayMS == autoplayDelayMS &&
       _deepEquality.equals(other.feedbackIds, feedbackIds) &&
       _deepEquality.equals(other.questionValues, questionValues) &&
+      other.poll == poll &&
       other.tos == tos &&
       other.botId == botId &&
       other.approved == approved &&
@@ -318,6 +328,7 @@ class CreateCommentParams {
       (autoplayDelayMS == null ? 0 : autoplayDelayMS!.hashCode) +
       (feedbackIds.hashCode) +
       (questionValues.hashCode) +
+      (poll == null ? 0 : poll!.hashCode) +
       (tos == null ? 0 : tos!.hashCode) +
       (botId == null ? 0 : botId!.hashCode) +
       (approved == null ? 0 : approved!.hashCode) +
@@ -333,7 +344,7 @@ class CreateCommentParams {
   
 
   @override
-  String toString() => 'CreateCommentParams[date=$date, localDateString=$localDateString, localDateHours=$localDateHours, commenterName=$commenterName, commenterEmail=$commenterEmail, commenterLink=$commenterLink, comment=$comment, productId=$productId, userId=$userId, avatarSrc=$avatarSrc, parentId=$parentId, mentions=$mentions, hashTags=$hashTags, pageTitle=$pageTitle, isFromMyAccountPage=$isFromMyAccountPage, url=$url, urlId=$urlId, meta=$meta, moderationGroupIds=$moderationGroupIds, rating=$rating, fromOfflineRestore=$fromOfflineRestore, autoplayDelayMS=$autoplayDelayMS, feedbackIds=$feedbackIds, questionValues=$questionValues, tos=$tos, botId=$botId, approved=$approved, domain=$domain, ip=$ip, isPinned=$isPinned, locale=$locale, reviewed=$reviewed, verified=$verified, votes=$votes, votesDown=$votesDown, votesUp=$votesUp]';
+  String toString() => 'CreateCommentParams[date=$date, localDateString=$localDateString, localDateHours=$localDateHours, commenterName=$commenterName, commenterEmail=$commenterEmail, commenterLink=$commenterLink, comment=$comment, productId=$productId, userId=$userId, avatarSrc=$avatarSrc, parentId=$parentId, mentions=$mentions, hashTags=$hashTags, pageTitle=$pageTitle, isFromMyAccountPage=$isFromMyAccountPage, url=$url, urlId=$urlId, meta=$meta, moderationGroupIds=$moderationGroupIds, rating=$rating, fromOfflineRestore=$fromOfflineRestore, autoplayDelayMS=$autoplayDelayMS, feedbackIds=$feedbackIds, questionValues=$questionValues, poll=$poll, tos=$tos, botId=$botId, approved=$approved, domain=$domain, ip=$ip, isPinned=$isPinned, locale=$locale, reviewed=$reviewed, verified=$verified, votes=$votes, votesDown=$votesDown, votesUp=$votesUp]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -421,6 +432,11 @@ class CreateCommentParams {
     }
       json[r'feedbackIds'] = this.feedbackIds;
       json[r'questionValues'] = this.questionValues;
+    if (this.poll != null) {
+      json[r'poll'] = this.poll;
+    } else {
+      json[r'poll'] = null;
+    }
     if (this.tos != null) {
       json[r'tos'] = this.tos;
     } else {
@@ -532,7 +548,8 @@ class CreateCommentParams {
         feedbackIds: json[r'feedbackIds'] is Iterable
             ? (json[r'feedbackIds'] as Iterable).cast<String>().toList(growable: false)
             : const [],
-        questionValues: GifSearchResponseImagesInnerInner.mapFromJson(json[r'questionValues']),
+        questionValues: RecordStringStringOrNumberOrNumberArrayValue.mapFromJson(json[r'questionValues']),
+        poll: CommentPollInput.fromJson(json[r'poll']),
         tos: mapValueOfType<bool>(json, r'tos'),
         botId: mapValueOfType<String>(json, r'botId'),
         approved: mapValueOfType<bool>(json, r'approved'),

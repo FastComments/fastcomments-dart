@@ -13,10 +13,14 @@ part of openapi.api;
 class GetV2PageReacts {
   /// Returns a new [GetV2PageReacts] instance.
   GetV2PageReacts({
+    this.users = const [],
     this.reactedIds = const [],
     this.counts = const {},
     required this.status,
   });
+
+  /// One entry per react, most recent first. Present when includeUserInfo is passed. Capped at 100 reacts.
+  List<PageCustomReactUser> users;
 
   List<String> reactedIds;
 
@@ -27,7 +31,8 @@ class GetV2PageReacts {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetV2PageReacts &&
-    _deepEquality.equals(other.reactedIds, reactedIds) &&
+    _deepEquality.equals(other.users, users) &&
+      _deepEquality.equals(other.reactedIds, reactedIds) &&
       _deepEquality.equals(other.counts, counts) &&
       other.status == status;
   
@@ -35,16 +40,18 @@ class GetV2PageReacts {
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
-    (reactedIds.hashCode) +
+    (users.hashCode) +
+      (reactedIds.hashCode) +
       (counts.hashCode) +
       (status.hashCode);
   
 
   @override
-  String toString() => 'GetV2PageReacts[reactedIds=$reactedIds, counts=$counts, status=$status]';
+  String toString() => 'GetV2PageReacts[users=$users, reactedIds=$reactedIds, counts=$counts, status=$status]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+      json[r'users'] = this.users;
       json[r'reactedIds'] = this.reactedIds;
       json[r'counts'] = this.counts;
       json[r'status'] = this.status;
@@ -68,6 +75,7 @@ class GetV2PageReacts {
       }());
 
       return GetV2PageReacts(
+        users: PageCustomReactUser.listFromJson(json[r'users']),
         reactedIds: json[r'reactedIds'] is Iterable
             ? (json[r'reactedIds'] as Iterable).cast<String>().toList(growable: false)
             : const [],

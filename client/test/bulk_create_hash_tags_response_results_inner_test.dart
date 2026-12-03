@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // TenantHashTag hashTag
+    // APIHashTag hashTag
     test('to test the property `hashTag`', () async {
       // TODO
     });

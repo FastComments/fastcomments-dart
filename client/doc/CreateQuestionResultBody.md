@@ -9,7 +9,8 @@ import 'package:fastcomments_dart/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **urlId** | **String** |  | 
-**value** | **double** |  | 
+**value** | **double** | Required unless values is given. For multi-choice questions this is derived from values. | [optional] 
+**values** | **List<double>** | Selected option indexes for multi-choice questions. | [optional] [default to const []]
 **questionId** | **String** |  | 
 **anonUserId** | **String** |  | [optional] 
 **userId** | **String** |  | [optional] 

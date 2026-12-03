@@ -39,10 +39,12 @@ class PublicComment {
     this.isSpam,
     this.anonUserId,
     this.feedbackIds = const [],
+    this.poll,
     this.requiresVerification,
     this.editKey,
     this.approved,
     this.isUnread,
+    this.myPollVotes = const [],
     this.myVoteId,
     this.isVotedDown,
     this.isVotedUp,
@@ -142,6 +144,8 @@ class PublicComment {
 
   List<String> feedbackIds;
 
+  CommentPoll? poll;
+
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
   /// does not include a default value (using the "default:" property), however, the generated
@@ -173,6 +177,9 @@ class PublicComment {
   /// Consider adding a "default:" property in the specification file to hide this note.
   ///
   bool? isUnread;
+
+  /// Ids of the options the current viewer voted for on this comment's poll. Only set when polls are enabled and they have voted.
+  List<String> myPollVotes;
 
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
@@ -271,10 +278,12 @@ class PublicComment {
       other.isSpam == isSpam &&
       other.anonUserId == anonUserId &&
       _deepEquality.equals(other.feedbackIds, feedbackIds) &&
+      other.poll == poll &&
       other.requiresVerification == requiresVerification &&
       other.editKey == editKey &&
       other.approved == approved &&
       other.isUnread == isUnread &&
+      _deepEquality.equals(other.myPollVotes, myPollVotes) &&
       other.myVoteId == myVoteId &&
       other.isVotedDown == isVotedDown &&
       other.isVotedUp == isVotedUp &&
@@ -315,10 +324,12 @@ class PublicComment {
       (isSpam == null ? 0 : isSpam!.hashCode) +
       (anonUserId == null ? 0 : anonUserId!.hashCode) +
       (feedbackIds.hashCode) +
+      (poll == null ? 0 : poll!.hashCode) +
       (requiresVerification == null ? 0 : requiresVerification!.hashCode) +
       (editKey == null ? 0 : editKey!.hashCode) +
       (approved == null ? 0 : approved!.hashCode) +
       (isUnread == null ? 0 : isUnread!.hashCode) +
+      (myPollVotes.hashCode) +
       (myVoteId == null ? 0 : myVoteId!.hashCode) +
       (isVotedDown == null ? 0 : isVotedDown!.hashCode) +
       (isVotedUp == null ? 0 : isVotedUp!.hashCode) +
@@ -331,7 +342,7 @@ class PublicComment {
   
 
   @override
-  String toString() => 'PublicComment[id=$id, userId=$userId, commenterName=$commenterName, commenterLink=$commenterLink, commentHTML=$commentHTML, parentId=$parentId, date=$date, votes=$votes, votesUp=$votesUp, votesDown=$votesDown, verified=$verified, avatarSrc=$avatarSrc, hasImages=$hasImages, isByAdmin=$isByAdmin, isByModerator=$isByModerator, isPinned=$isPinned, isLocked=$isLocked, displayLabel=$displayLabel, rating=$rating, badges=$badges, viewCount=$viewCount, isDeleted=$isDeleted, isDeletedUser=$isDeletedUser, isSpam=$isSpam, anonUserId=$anonUserId, feedbackIds=$feedbackIds, requiresVerification=$requiresVerification, editKey=$editKey, approved=$approved, isUnread=$isUnread, myVoteId=$myVoteId, isVotedDown=$isVotedDown, isVotedUp=$isVotedUp, hasChildren=$hasChildren, nestedChildrenCount=$nestedChildrenCount, childCount=$childCount, children=$children, isFlagged=$isFlagged, isBlocked=$isBlocked]';
+  String toString() => 'PublicComment[id=$id, userId=$userId, commenterName=$commenterName, commenterLink=$commenterLink, commentHTML=$commentHTML, parentId=$parentId, date=$date, votes=$votes, votesUp=$votesUp, votesDown=$votesDown, verified=$verified, avatarSrc=$avatarSrc, hasImages=$hasImages, isByAdmin=$isByAdmin, isByModerator=$isByModerator, isPinned=$isPinned, isLocked=$isLocked, displayLabel=$displayLabel, rating=$rating, badges=$badges, viewCount=$viewCount, isDeleted=$isDeleted, isDeletedUser=$isDeletedUser, isSpam=$isSpam, anonUserId=$anonUserId, feedbackIds=$feedbackIds, poll=$poll, requiresVerification=$requiresVerification, editKey=$editKey, approved=$approved, isUnread=$isUnread, myPollVotes=$myPollVotes, myVoteId=$myVoteId, isVotedDown=$isVotedDown, isVotedUp=$isVotedUp, hasChildren=$hasChildren, nestedChildrenCount=$nestedChildrenCount, childCount=$childCount, children=$children, isFlagged=$isFlagged, isBlocked=$isBlocked]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -445,6 +456,11 @@ class PublicComment {
       json[r'anonUserId'] = null;
     }
       json[r'feedbackIds'] = this.feedbackIds;
+    if (this.poll != null) {
+      json[r'poll'] = this.poll;
+    } else {
+      json[r'poll'] = null;
+    }
     if (this.requiresVerification != null) {
       json[r'requiresVerification'] = this.requiresVerification;
     } else {
@@ -465,6 +481,7 @@ class PublicComment {
     } else {
       json[r'isUnread'] = null;
     }
+      json[r'myPollVotes'] = this.myPollVotes;
     if (this.myVoteId != null) {
       json[r'myVoteId'] = this.myVoteId;
     } else {
@@ -561,10 +578,14 @@ class PublicComment {
         feedbackIds: json[r'feedbackIds'] is Iterable
             ? (json[r'feedbackIds'] as Iterable).cast<String>().toList(growable: false)
             : const [],
+        poll: CommentPoll.fromJson(json[r'poll']),
         requiresVerification: mapValueOfType<bool>(json, r'requiresVerification'),
         editKey: mapValueOfType<String>(json, r'editKey'),
         approved: mapValueOfType<bool>(json, r'approved'),
         isUnread: mapValueOfType<bool>(json, r'isUnread'),
+        myPollVotes: json[r'myPollVotes'] is Iterable
+            ? (json[r'myPollVotes'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         myVoteId: mapValueOfType<String>(json, r'myVoteId'),
         isVotedDown: mapValueOfType<bool>(json, r'isVotedDown'),
         isVotedUp: mapValueOfType<bool>(json, r'isVotedUp'),

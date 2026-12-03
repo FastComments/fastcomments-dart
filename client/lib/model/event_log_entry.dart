@@ -19,6 +19,7 @@ class EventLogEntry {
     required this.urlId,
     required this.broadcastId,
     required this.data,
+    this.domain,
   });
 
   String id;
@@ -33,6 +34,8 @@ class EventLogEntry {
 
   String data;
 
+  String? domain;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is EventLogEntry &&
     other.id == id &&
@@ -40,7 +43,8 @@ class EventLogEntry {
       other.tenantId == tenantId &&
       other.urlId == urlId &&
       other.broadcastId == broadcastId &&
-      other.data == data;
+      other.data == data &&
+      other.domain == domain;
   
 
   @override
@@ -51,11 +55,12 @@ class EventLogEntry {
       (tenantId.hashCode) +
       (urlId.hashCode) +
       (broadcastId.hashCode) +
-      (data.hashCode);
+      (data.hashCode) +
+      (domain == null ? 0 : domain!.hashCode);
   
 
   @override
-  String toString() => 'EventLogEntry[id=$id, createdAt=$createdAt, tenantId=$tenantId, urlId=$urlId, broadcastId=$broadcastId, data=$data]';
+  String toString() => 'EventLogEntry[id=$id, createdAt=$createdAt, tenantId=$tenantId, urlId=$urlId, broadcastId=$broadcastId, data=$data, domain=$domain]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -65,6 +70,11 @@ class EventLogEntry {
       json[r'urlId'] = this.urlId;
       json[r'broadcastId'] = this.broadcastId;
       json[r'data'] = this.data;
+    if (this.domain != null) {
+      json[r'domain'] = this.domain;
+    } else {
+      json[r'domain'] = null;
+    }
     return json;
   }
 
@@ -101,6 +111,7 @@ class EventLogEntry {
         urlId: mapValueOfType<String>(json, r'urlId')!,
         broadcastId: mapValueOfType<String>(json, r'broadcastId')!,
         data: mapValueOfType<String>(json, r'data')!,
+        domain: mapValueOfType<String>(json, r'domain'),
       );
     }
     return null;

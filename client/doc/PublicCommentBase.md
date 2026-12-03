@@ -34,6 +34,7 @@ Name | Type | Description | Notes
 **isSpam** | **bool** |  | [optional] 
 **anonUserId** | **String** |  | [optional] 
 **feedbackIds** | **List<String>** |  | [optional] [default to const []]
+**poll** | [**CommentPoll**](CommentPoll.md) |  | [optional] 
 **requiresVerification** | **bool** |  | [optional] 
 **editKey** | **String** |  | [optional] 
 **approved** | **bool** |  | [optional] 

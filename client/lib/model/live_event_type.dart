@@ -46,6 +46,7 @@ class LiveEventType {
   static const deletedTicket = LiveEventType._(r'deleted-ticket');
   static const pageReact = LiveEventType._(r'page-react');
   static const questionResult = LiveEventType._(r'question-result');
+  static const pollUpdate = LiveEventType._(r'poll-update');
 
   /// List of all possible values in this [enum][LiveEventType].
   static const values = <LiveEventType>[
@@ -72,6 +73,7 @@ class LiveEventType {
     deletedTicket,
     pageReact,
     questionResult,
+    pollUpdate,
   ];
 
   static LiveEventType? fromJson(dynamic value) => LiveEventTypeTypeTransformer().decode(value);
@@ -133,6 +135,7 @@ class LiveEventTypeTypeTransformer {
         case r'deleted-ticket': return LiveEventType.deletedTicket;
         case r'page-react': return LiveEventType.pageReact;
         case r'question-result': return LiveEventType.questionResult;
+        case r'poll-update': return LiveEventType.pollUpdate;
         default:
           if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');

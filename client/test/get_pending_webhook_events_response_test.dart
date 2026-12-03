@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // List<PendingCommentToSyncOutbound> pendingWebhookEvents (default value: const [])
+    // List<APIPendingWebhookEvent> pendingWebhookEvents (default value: const [])
     test('to test the property `pendingWebhookEvents`', () async {
       // TODO
     });

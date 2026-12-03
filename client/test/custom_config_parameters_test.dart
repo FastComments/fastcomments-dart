@@ -46,6 +46,24 @@ void main() {
       // TODO
     });
 
+    // Simple SSO users on this page or domain can be admins and moderators: they keep those flags and pick them up from a matching email.
+    // bool allowSimpleSSOAdmins
+    test('to test the property `allowSimpleSSOAdmins`', () async {
+      // TODO
+    });
+
+    // Serve each new visitor a unique generated username as the prefilled defaultUsername.
+    // bool autoGenerateUsername
+    test('to test the property `autoGenerateUsername`', () async {
+      // TODO
+    });
+
+    // Comments from Simple SSO users on this page or domain are verified right away, instead of through an emailed link.
+    // bool autoVerifySimpleSSOComments
+    test('to test the property `autoVerifySimpleSSOComments`', () async {
+      // TODO
+    });
+
     // bool collapseReplies
     test('to test the property `collapseReplies`', () async {
       // TODO
@@ -61,8 +79,24 @@ void main() {
       // TODO
     });
 
+    // Hold every new or edited comment on this page or domain for moderation, like the tenant-wide setting but scoped.
+    // bool commentsRequireApproval
+    test('to test the property `commentsRequireApproval`', () async {
+      // TODO
+    });
+
     // CommentThreadDeletionMode commentThreadDeleteMode
     test('to test the property `commentThreadDeleteMode`', () async {
+      // TODO
+    });
+
+    // PollCreationMode pollCreation
+    test('to test the property `pollCreation`', () async {
+      // TODO
+    });
+
+    // PollVotingMode pollVoting
+    test('to test the property `pollVoting`', () async {
       // TODO
     });
 
@@ -454,6 +488,11 @@ void main() {
 
     // TOSConfig tos
     test('to test the property `tos`', () async {
+      // TODO
+    });
+
+    // CommentTranslationMode commentTranslation
+    test('to test the property `commentTranslation`', () async {
       // TODO
     });
 

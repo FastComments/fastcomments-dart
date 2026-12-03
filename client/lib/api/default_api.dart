@@ -762,6 +762,58 @@ class DefaultApi {
     return null;
   }
 
+  /// Creates a new trial account for an AI agent without a human signup. No API key is needed to call this.  The response contains the tenant id, an API key that works immediately against the REST API and the MCP server, and a claim URL. Give the claim URL to the human you are working for: opening it while logged in to FastComments attaches the account to them. Unclaimed accounts, and their keys, are deleted 72 hours after creation. Until claimed, the account has the standard trial limits.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAgentTenantBody] createAgentTenantBody (required):
+  Future<Response> createAgentTenantWithHttpInfo(CreateAgentTenantBody createAgentTenantBody) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/agent-tenants';
+
+    // ignore: prefer_final_locals
+    Object? postBody = createAgentTenantBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Creates a new trial account for an AI agent without a human signup. No API key is needed to call this.  The response contains the tenant id, an API key that works immediately against the REST API and the MCP server, and a claim URL. Give the claim URL to the human you are working for: opening it while logged in to FastComments attaches the account to them. Unclaimed accounts, and their keys, are deleted 72 hours after creation. Until claimed, the account has the standard trial limits.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateAgentTenantBody] createAgentTenantBody (required):
+  Future<CreateAgentTenantResponse?> createAgentTenant(CreateAgentTenantBody createAgentTenantBody) async {
+    final response = await createAgentTenantWithHttpInfo(createAgentTenantBody);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAgentTenantResponse',) as CreateAgentTenantResponse;
+    
+    }
+    return null;
+  }
+
   /// Performs an HTTP 'POST /api/v1/email-templates' operation and returns the [Response].
   /// Parameters:
   ///
@@ -948,6 +1000,64 @@ class DefaultApi {
     // FormatException when trying to decode an empty string.
     if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateModeratorResponse',) as CreateModeratorResponse;
+    
+    }
+    return null;
+  }
+
+  /// Record a vote on a poll, or move an existing one to a different option. A voter has at most one vote per poll, so calling this again for the same voter moves their vote rather than adding one.  This obeys the site's poll settings: if voting is set to logged-in users only, a vote with just an anonUserId is rejected, and anonymous votes are rate limited per IP per poll.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [CreatePollVoteBody] createPollVoteBody (required):
+  Future<Response> createPollVoteWithHttpInfo(String tenantId, CreatePollVoteBody createPollVoteBody) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/poll-votes';
+
+    // ignore: prefer_final_locals
+    Object? postBody = createPollVoteBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Record a vote on a poll, or move an existing one to a different option. A voter has at most one vote per poll, so calling this again for the same voter moves their vote rather than adding one.  This obeys the site's poll settings: if voting is set to logged-in users only, a vote with just an anonUserId is rejected, and anonymous votes are rate limited per IP per poll.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [CreatePollVoteBody] createPollVoteBody (required):
+  Future<CreatePollVoteResponse?> createPollVote(String tenantId, CreatePollVoteBody createPollVoteBody) async {
+    final response = await createPollVoteWithHttpInfo(tenantId, createPollVoteBody);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePollVoteResponse',) as CreatePollVoteResponse;
     
     }
     return null;
@@ -1452,6 +1562,64 @@ class DefaultApi {
     // FormatException when trying to decode an empty string.
     if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'VoteResponse',) as VoteResponse;
+    
+    }
+    return null;
+  }
+
+  /// Subscribes a URL to a comment event (REST hook subscribe). Subscribing the same URL to the same event and domain again returns the existing subscription. Deliveries are HMAC signed, see the webhooks guide; the legacy `token` header is never sent to API subscriptions.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [CreateWebhookParams] createWebhookParams (required):
+  Future<Response> createWebhookWithHttpInfo(String tenantId, CreateWebhookParams createWebhookParams) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/webhooks';
+
+    // ignore: prefer_final_locals
+    Object? postBody = createWebhookParams;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Subscribes a URL to a comment event (REST hook subscribe). Subscribing the same URL to the same event and domain again returns the existing subscription. Deliveries are HMAC signed, see the webhooks guide; the legacy `token` header is never sent to API subscriptions.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [CreateWebhookParams] createWebhookParams (required):
+  Future<CreateWebhookResponse?> createWebhook(String tenantId, CreateWebhookParams createWebhookParams) async {
+    final response = await createWebhookWithHttpInfo(tenantId, createWebhookParams);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWebhookResponse',) as CreateWebhookResponse;
     
     }
     return null;
@@ -1970,6 +2138,124 @@ class DefaultApi {
     // FormatException when trying to decode an empty string.
     if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'APIEmptyResponse',) as APIEmptyResponse;
+    
+    }
+    return null;
+  }
+
+  /// Remove a poll from its comment, along with every vote cast on it. The comment itself is left alone.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  Future<Response> deletePollWithHttpInfo(String tenantId, String commentId) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/polls/{commentId}'
+      .replaceAll('{commentId}', commentId);
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'DELETE',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Remove a poll from its comment, along with every vote cast on it. The comment itself is left alone.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  Future<APIEmptyResponse?> deletePoll(String tenantId, String commentId) async {
+    final response = await deletePollWithHttpInfo(tenantId, commentId);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'APIEmptyResponse',) as APIEmptyResponse;
+    
+    }
+    return null;
+  }
+
+  /// Retract a vote. The option it was cast on gives its tally back.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] id (required):
+  Future<Response> deletePollVoteWithHttpInfo(String tenantId, String id) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/poll-votes/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'DELETE',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Retract a vote. The option it was cast on gives its tally back.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] id (required):
+  Future<DeletePollVoteResponse?> deletePollVote(String tenantId, String id) async {
+    final response = await deletePollVoteWithHttpInfo(tenantId, id);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeletePollVoteResponse',) as DeletePollVoteResponse;
     
     }
     return null;
@@ -2514,6 +2800,65 @@ class DefaultApi {
     return null;
   }
 
+  /// Unsubscribes (REST hook unsubscribe). Only subscriptions created through this API can be deleted here; dashboard-managed webhooks are edited in the dashboard.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] id (required):
+  Future<Response> deleteWebhookWithHttpInfo(String tenantId, String id) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/webhooks/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'DELETE',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Unsubscribes (REST hook unsubscribe). Only subscriptions created through this API can be deleted here; dashboard-managed webhooks are edited in the dashboard.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] id (required):
+  Future<APIEmptyResponse?> deleteWebhook(String tenantId, String id) async {
+    final response = await deleteWebhookWithHttpInfo(tenantId, id);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'APIEmptyResponse',) as APIEmptyResponse;
+    
+    }
+    return null;
+  }
+
   /// Performs an HTTP 'POST /api/v1/comments/{id}/flag' operation and returns the [Response].
   /// Parameters:
   ///
@@ -2588,22 +2933,54 @@ class DefaultApi {
   /// Parameters:
   ///
   /// * [String] tenantId (required):
+  ///   The tenant to read audit logs for.
   ///
-  /// * [double] limit:
+  /// * [int] limit:
+  ///   How many logs to return. Max 10000, defaults to 1000.
   ///
-  /// * [double] skip:
+  /// * [int] skip:
+  ///   How many logs to skip, for paging.
   ///
   /// * [SORTDIR] order:
+  ///   Sort direction on the event time. Defaults to DESC (newest first).
   ///
-  /// * [double] after:
+  /// * [int] after:
   ///
-  /// * [double] before:
+  /// * [int] before:
+  ///
+  /// * [String] username:
+  ///   Only return events performed by this username.
+  ///
+  /// * [String] ip:
+  ///   Only return events from this IP address.
+  ///
+  /// * [String] crudType:
+  ///   Only return events of this type: c, r, u, d, or login.
+  ///
+  /// * [String] resourceName:
+  ///   Only return events for this resource, e.g. User or Moderator.
+  ///
+  /// * [String] targetId:
+  ///   Only return events whose affected object has this id.
+  ///
+  /// * [String] target:
+  ///   Case-insensitive substring match on the affected object's label, e.g. a username or email.
+  ///
+  /// * [bool] includeManagedTenants:
+  ///   Also return events from tenants this tenant manages.
   Future<Response> getAuditLogsWithHttpInfo(String tenantId, [ GetAuditLogsOptions? options ]) async {
     final limit = options?.limit;
     final skip = options?.skip;
     final order = options?.order;
     final after = options?.after;
     final before = options?.before;
+    final username = options?.username;
+    final ip = options?.ip;
+    final crudType = options?.crudType;
+    final resourceName = options?.resourceName;
+    final targetId = options?.targetId;
+    final target = options?.target;
+    final includeManagedTenants = options?.includeManagedTenants;
     // ignore: prefer_const_declarations
     final path = r'/api/v1/audit-logs';
 
@@ -2630,6 +3007,27 @@ class DefaultApi {
     if (before != null) {
       queryParams.addAll(_queryParams('', 'before', before));
     }
+    if (username != null) {
+      queryParams.addAll(_queryParams('', 'username', username));
+    }
+    if (ip != null) {
+      queryParams.addAll(_queryParams('', 'ip', ip));
+    }
+    if (crudType != null) {
+      queryParams.addAll(_queryParams('', 'crudType', crudType));
+    }
+    if (resourceName != null) {
+      queryParams.addAll(_queryParams('', 'resourceName', resourceName));
+    }
+    if (targetId != null) {
+      queryParams.addAll(_queryParams('', 'targetId', targetId));
+    }
+    if (target != null) {
+      queryParams.addAll(_queryParams('', 'target', target));
+    }
+    if (includeManagedTenants != null) {
+      queryParams.addAll(_queryParams('', 'includeManagedTenants', includeManagedTenants));
+    }
 
     const contentTypes = <String>[];
 
@@ -2648,16 +3046,41 @@ class DefaultApi {
   /// Parameters:
   ///
   /// * [String] tenantId (required):
+  ///   The tenant to read audit logs for.
   ///
-  /// * [double] limit:
+  /// * [int] limit:
+  ///   How many logs to return. Max 10000, defaults to 1000.
   ///
-  /// * [double] skip:
+  /// * [int] skip:
+  ///   How many logs to skip, for paging.
   ///
   /// * [SORTDIR] order:
+  ///   Sort direction on the event time. Defaults to DESC (newest first).
   ///
-  /// * [double] after:
+  /// * [int] after:
   ///
-  /// * [double] before:
+  /// * [int] before:
+  ///
+  /// * [String] username:
+  ///   Only return events performed by this username.
+  ///
+  /// * [String] ip:
+  ///   Only return events from this IP address.
+  ///
+  /// * [String] crudType:
+  ///   Only return events of this type: c, r, u, d, or login.
+  ///
+  /// * [String] resourceName:
+  ///   Only return events for this resource, e.g. User or Moderator.
+  ///
+  /// * [String] targetId:
+  ///   Only return events whose affected object has this id.
+  ///
+  /// * [String] target:
+  ///   Case-insensitive substring match on the affected object's label, e.g. a username or email.
+  ///
+  /// * [bool] includeManagedTenants:
+  ///   Also return events from tenants this tenant manages.
   Future<GetAuditLogsResponse?> getAuditLogs(String tenantId, [ GetAuditLogsOptions? options ]) async {
     final response = await getAuditLogsWithHttpInfo(tenantId, options);
     if (response.statusCode >= HttpStatus.badRequest) {
@@ -2668,6 +3091,149 @@ class DefaultApi {
     // FormatException when trying to decode an empty string.
     if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAuditLogsResponse',) as GetAuditLogsResponse;
+    
+    }
+    return null;
+  }
+
+  /// Status, progress and, once done, the result of one batch job.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] id (required):
+  Future<Response> getBatchJobWithHttpInfo(String tenantId, String id) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/batch-jobs/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Status, progress and, once done, the result of one batch job.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] id (required):
+  Future<GetBatchJobAPIResponse?> getBatchJob(String tenantId, String id) async {
+    final response = await getBatchJobWithHttpInfo(tenantId, id);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBatchJobAPIResponse',) as GetBatchJobAPIResponse;
+    
+    }
+    return null;
+  }
+
+  /// The tenant's batch jobs (imports, exports, page migrations...), newest first.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] type:
+  ///   Only jobs of this type, for example migrate-pages.
+  ///
+  /// * [String] status:
+  ///   Only jobs in this status: requested, running, success or failed.
+  ///
+  /// * [int] skip:
+  ///   How many jobs to skip, for paging.
+  Future<Response> getBatchJobsWithHttpInfo(String tenantId, [ GetBatchJobsOptions? options ]) async {
+    final type = options?.type;
+    final status = options?.status;
+    final skip = options?.skip;
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/batch-jobs';
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+    if (type != null) {
+      queryParams.addAll(_queryParams('', 'type', type));
+    }
+    if (status != null) {
+      queryParams.addAll(_queryParams('', 'status', status));
+    }
+    if (skip != null) {
+      queryParams.addAll(_queryParams('', 'skip', skip));
+    }
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// The tenant's batch jobs (imports, exports, page migrations...), newest first.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] type:
+  ///   Only jobs of this type, for example migrate-pages.
+  ///
+  /// * [String] status:
+  ///   Only jobs in this status: requested, running, success or failed.
+  ///
+  /// * [int] skip:
+  ///   How many jobs to skip, for paging.
+  Future<GetBatchJobsAPIResponse?> getBatchJobs(String tenantId, [ GetBatchJobsOptions? options ]) async {
+    final response = await getBatchJobsWithHttpInfo(tenantId, options);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBatchJobsAPIResponse',) as GetBatchJobsAPIResponse;
     
     }
     return null;
@@ -3415,6 +3981,60 @@ class DefaultApi {
     return null;
   }
 
+  /// Identifies the credential in use: the tenant it belongs to and, for OAuth tokens, the user who authorized it. Integrations use this to test a connection and label it.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  Future<Response> getMeWithHttpInfo(String tenantId) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/me';
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Identifies the credential in use: the tenant it belongs to and, for OAuth tokens, the user who authorized it. Integrations use this to test a connection and label it.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  Future<GetMeResponse?> getMe(String tenantId) async {
+    final response = await getMeWithHttpInfo(tenantId);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetMeResponse',) as GetMeResponse;
+    
+    }
+    return null;
+  }
+
   /// Performs an HTTP 'GET /api/v1/moderators/{id}' operation and returns the [Response].
   /// Parameters:
   ///
@@ -3765,6 +4385,142 @@ class DefaultApi {
     return null;
   }
 
+  /// Like count for a page, optionally with the users who liked it.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] urlId (required):
+  ///
+  /// * [PageReactIncludeUserInfo] includeUserInfo:
+  ///   \"public\" omits users with private profiles, \"include-private\" includes them.
+  Future<Response> getPageLikesWithHttpInfo(String tenantId, String urlId, [ PageReactIncludeUserInfo? includeUserInfo ]) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/pages/likes';
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+      queryParams.addAll(_queryParams('', 'urlId', urlId));
+    if (includeUserInfo != null) {
+      queryParams.addAll(_queryParams('', 'includeUserInfo', includeUserInfo));
+    }
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Like count for a page, optionally with the users who liked it.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] urlId (required):
+  ///
+  /// * [PageReactIncludeUserInfo] includeUserInfo:
+  ///   \"public\" omits users with private profiles, \"include-private\" includes them.
+  Future<GetPageLikesAPIResponse?> getPageLikes(String tenantId, String urlId, [ PageReactIncludeUserInfo? includeUserInfo ]) async {
+    final response = await getPageLikesWithHttpInfo(tenantId, urlId, includeUserInfo);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPageLikesAPIResponse',) as GetPageLikesAPIResponse;
+    
+    }
+    return null;
+  }
+
+  /// Custom react counts for a page, optionally with the users who reacted.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] urlId (required):
+  ///
+  /// * [PageReactIncludeUserInfo] includeUserInfo:
+  ///   \"public\" omits users with private profiles, \"include-private\" includes them.
+  Future<Response> getPageReactsWithHttpInfo(String tenantId, String urlId, [ PageReactIncludeUserInfo? includeUserInfo ]) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/pages/reacts';
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+      queryParams.addAll(_queryParams('', 'urlId', urlId));
+    if (includeUserInfo != null) {
+      queryParams.addAll(_queryParams('', 'includeUserInfo', includeUserInfo));
+    }
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Custom react counts for a page, optionally with the users who reacted.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] urlId (required):
+  ///
+  /// * [PageReactIncludeUserInfo] includeUserInfo:
+  ///   \"public\" omits users with private profiles, \"include-private\" includes them.
+  Future<GetPageReactsAPIResponse?> getPageReacts(String tenantId, String urlId, [ PageReactIncludeUserInfo? includeUserInfo ]) async {
+    final response = await getPageReactsWithHttpInfo(tenantId, urlId, includeUserInfo);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPageReactsAPIResponse',) as GetPageReactsAPIResponse;
+    
+    }
+    return null;
+  }
+
   /// Performs an HTTP 'GET /api/v1/pages' operation and returns the [Response].
   /// Parameters:
   ///
@@ -4011,6 +4767,197 @@ class DefaultApi {
     // FormatException when trying to decode an empty string.
     if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPendingWebhookEventsResponse',) as GetPendingWebhookEventsResponse;
+    
+    }
+    return null;
+  }
+
+  /// Performs an HTTP 'GET /api/v1/polls/{commentId}' operation and returns the [Response].
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  Future<Response> getPollWithHttpInfo(String tenantId, String commentId) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/polls/{commentId}'
+      .replaceAll('{commentId}', commentId);
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  Future<GetPollResponse?> getPoll(String tenantId, String commentId) async {
+    final response = await getPollWithHttpInfo(tenantId, commentId);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPollResponse',) as GetPollResponse;
+    
+    }
+    return null;
+  }
+
+  /// Performs an HTTP 'GET /api/v1/poll-votes/{id}' operation and returns the [Response].
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] id (required):
+  Future<Response> getPollVoteWithHttpInfo(String tenantId, String id) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/poll-votes/{id}'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] id (required):
+  Future<GetPollVoteResponse?> getPollVote(String tenantId, String id) async {
+    final response = await getPollVoteWithHttpInfo(tenantId, id);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPollVoteResponse',) as GetPollVoteResponse;
+    
+    }
+    return null;
+  }
+
+  /// The individual votes behind one poll's tallies, oldest first.  A poll belongs to a comment, so votes are always read one poll at a time - commentId is required. That keeps every query on the indexes the collection already has.  Obeys the poll's privacy: an anonymous poll's votes cannot be read (poll-anonymous), here or by id.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  ///
+  /// * [String] voterId:
+  ///
+  /// * [String] optionId:
+  ///
+  /// * [int] skip:
+  Future<Response> getPollVotesWithHttpInfo(String tenantId, String commentId, [ GetPollVotesOptions? options ]) async {
+    final voterId = options?.voterId;
+    final optionId = options?.optionId;
+    final skip = options?.skip;
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/poll-votes';
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+      queryParams.addAll(_queryParams('', 'commentId', commentId));
+    if (voterId != null) {
+      queryParams.addAll(_queryParams('', 'voterId', voterId));
+    }
+    if (optionId != null) {
+      queryParams.addAll(_queryParams('', 'optionId', optionId));
+    }
+    if (skip != null) {
+      queryParams.addAll(_queryParams('', 'skip', skip));
+    }
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// The individual votes behind one poll's tallies, oldest first.  A poll belongs to a comment, so votes are always read one poll at a time - commentId is required. That keeps every query on the indexes the collection already has.  Obeys the poll's privacy: an anonymous poll's votes cannot be read (poll-anonymous), here or by id.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  ///
+  /// * [String] voterId:
+  ///
+  /// * [String] optionId:
+  ///
+  /// * [int] skip:
+  Future<GetPollVotesResponse?> getPollVotes(String tenantId, String commentId, [ GetPollVotesOptions? options ]) async {
+    final response = await getPollVotesWithHttpInfo(tenantId, commentId, options);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPollVotesResponse',) as GetPollVotesResponse;
     
     }
     return null;
@@ -5569,6 +6516,220 @@ class DefaultApi {
     return null;
   }
 
+  /// Recent comments in exactly the shape webhook deliveries use, for building integrations (for example Zapier sample data). Every event delivers the same comment object, so `event` only has to be valid.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [WebhookEventName] event:
+  ///
+  /// * [double] limit:
+  Future<Response> getWebhookSamplePayloadsWithHttpInfo(String tenantId, [ GetWebhookSamplePayloadsOptions? options ]) async {
+    final event = options?.event;
+    final limit = options?.limit;
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/webhooks/sample-payloads';
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+    if (event != null) {
+      queryParams.addAll(_queryParams('', 'event', event));
+    }
+    if (limit != null) {
+      queryParams.addAll(_queryParams('', 'limit', limit));
+    }
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Recent comments in exactly the shape webhook deliveries use, for building integrations (for example Zapier sample data). Every event delivers the same comment object, so `event` only has to be valid.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [WebhookEventName] event:
+  ///
+  /// * [double] limit:
+  Future<GetWebhookSamplePayloadsResponse?> getWebhookSamplePayloads(String tenantId, [ GetWebhookSamplePayloadsOptions? options ]) async {
+    final response = await getWebhookSamplePayloadsWithHttpInfo(tenantId, options);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWebhookSamplePayloadsResponse',) as GetWebhookSamplePayloadsResponse;
+    
+    }
+    return null;
+  }
+
+  /// Lists the webhooks configured for the tenant, both dashboard-managed rows and API subscriptions.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [WebhookEventName] event:
+  ///
+  /// * [String] domain:
+  ///
+  /// * [WebhookSource] source_:
+  ///
+  /// * [double] skip:
+  Future<Response> getWebhooksWithHttpInfo(String tenantId, [ GetWebhooksOptions? options ]) async {
+    final event = options?.event;
+    final domain = options?.domain;
+    final source_ = options?.source_;
+    final skip = options?.skip;
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/webhooks';
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+    if (event != null) {
+      queryParams.addAll(_queryParams('', 'event', event));
+    }
+    if (domain != null) {
+      queryParams.addAll(_queryParams('', 'domain', domain));
+    }
+    if (source_ != null) {
+      queryParams.addAll(_queryParams('', 'source', source_));
+    }
+    if (skip != null) {
+      queryParams.addAll(_queryParams('', 'skip', skip));
+    }
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Lists the webhooks configured for the tenant, both dashboard-managed rows and API subscriptions.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [WebhookEventName] event:
+  ///
+  /// * [String] domain:
+  ///
+  /// * [WebhookSource] source_:
+  ///
+  /// * [double] skip:
+  Future<GetWebhooksResponse?> getWebhooks(String tenantId, [ GetWebhooksOptions? options ]) async {
+    final response = await getWebhooksWithHttpInfo(tenantId, options);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWebhooksResponse',) as GetWebhooksResponse;
+    
+    }
+    return null;
+  }
+
+  /// Queues a batch job that moves comments, pages and related records from one urlId or domain to another. \"urlId\" migrations only match the exact urlId. \"domain\" migrations find/replace the value inside every urlId and url. Poll GET /api/v1/batch-jobs/{batchJobId}: once it is done it carries per-migration results and an undoId.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [MigrateAPIPagesData] migrateAPIPagesData (required):
+  Future<Response> migratePagesWithHttpInfo(String tenantId, MigrateAPIPagesData migrateAPIPagesData) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/pages/migrations';
+
+    // ignore: prefer_final_locals
+    Object? postBody = migrateAPIPagesData;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Queues a batch job that moves comments, pages and related records from one urlId or domain to another. \"urlId\" migrations only match the exact urlId. \"domain\" migrations find/replace the value inside every urlId and url. Poll GET /api/v1/batch-jobs/{batchJobId}: once it is done it carries per-migration results and an undoId.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [MigrateAPIPagesData] migrateAPIPagesData (required):
+  Future<QueuePageMigrationJobAPIResponse?> migratePages(String tenantId, MigrateAPIPagesData migrateAPIPagesData) async {
+    final response = await migratePagesWithHttpInfo(tenantId, migrateAPIPagesData);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'QueuePageMigrationJobAPIResponse',) as QueuePageMigrationJobAPIResponse;
+    
+    }
+    return null;
+  }
+
   /// Performs an HTTP 'PATCH /api/v1/domain-configs/{domainToUpdate}' operation and returns the [Response].
   /// Parameters:
   ///
@@ -5743,6 +6904,69 @@ class DefaultApi {
     return null;
   }
 
+  /// Edit a poll in place, keeping its tallies: change the question, relabel an option, close or reopen it, or change who may see the voters. Options are addressed by id - to add, remove or reorder them, PUT the full list.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  ///
+  /// * [CommentPollPatch] commentPollPatch (required):
+  Future<Response> patchPollWithHttpInfo(String tenantId, String commentId, CommentPollPatch commentPollPatch) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/polls/{commentId}'
+      .replaceAll('{commentId}', commentId);
+
+    // ignore: prefer_final_locals
+    Object? postBody = commentPollPatch;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PATCH',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Edit a poll in place, keeping its tallies: change the question, relabel an option, close or reopen it, or change who may see the voters. Options are addressed by id - to add, remove or reorder them, PUT the full list.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  ///
+  /// * [CommentPollPatch] commentPollPatch (required):
+  Future<SavePollResponse?> patchPoll(String tenantId, String commentId, CommentPollPatch commentPollPatch) async {
+    final response = await patchPollWithHttpInfo(tenantId, commentId, commentPollPatch);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SavePollResponse',) as SavePollResponse;
+    
+    }
+    return null;
+  }
+
   /// Performs an HTTP 'PATCH /api/v1/sso-users/{id}' operation and returns the [Response].
   /// Parameters:
   ///
@@ -5861,6 +7085,76 @@ class DefaultApi {
     // FormatException when trying to decode an empty string.
     if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'PutDomainConfigResponse',) as PutDomainConfigResponse;
+    
+    }
+    return null;
+  }
+
+  /// Attach a poll to a comment, or set the full state of the poll it already has.  Options are matched by id: an option sent with the id of an existing option keeps its votes (and takes the new label and position), an option sent without an id is added, and existing options left out of the list are removed along with the votes cast on them.  Keeping no existing option ids on a poll that has votes deletes all of them, so that needs replaceVotes=true.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  ///
+  /// * [CommentPollPutInput] commentPollPutInput (required):
+  ///
+  /// * [bool] replaceVotes:
+  Future<Response> putPollWithHttpInfo(String tenantId, String commentId, CommentPollPutInput commentPollPutInput, [ bool? replaceVotes ]) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/polls/{commentId}'
+      .replaceAll('{commentId}', commentId);
+
+    // ignore: prefer_final_locals
+    Object? postBody = commentPollPutInput;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+    if (replaceVotes != null) {
+      queryParams.addAll(_queryParams('', 'replaceVotes', replaceVotes));
+    }
+
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Attach a poll to a comment, or set the full state of the poll it already has.  Options are matched by id: an option sent with the id of an existing option keeps its votes (and takes the new label and position), an option sent without an id is added, and existing options left out of the list are removed along with the votes cast on them.  Keeping no existing option ids on a poll that has votes deletes all of them, so that needs replaceVotes=true.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] commentId (required):
+  ///
+  /// * [CommentPollPutInput] commentPollPutInput (required):
+  ///
+  /// * [bool] replaceVotes:
+  Future<SavePollResponse?> putPoll(String tenantId, String commentId, CommentPollPutInput commentPollPutInput, [ bool? replaceVotes ]) async {
+    final response = await putPollWithHttpInfo(tenantId, commentId, commentPollPutInput, replaceVotes);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SavePollResponse',) as SavePollResponse;
     
     }
     return null;
@@ -6546,6 +7840,65 @@ class DefaultApi {
     // FormatException when trying to decode an empty string.
     if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'FlagCommentResponse',) as FlagCommentResponse;
+    
+    }
+    return null;
+  }
+
+  /// Queues a batch job that reverses every migration from one migrate-pages job, newest first. Available for 90 days. Records changed since the migration are left alone, so a later edit is never overwritten. Poll GET /api/v1/batch-jobs/{batchJobId} for the restored/skipped counts.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] undoId (required):
+  Future<Response> undoPageMigrationsWithHttpInfo(String tenantId, String undoId) async {
+    // ignore: prefer_const_declarations
+    final path = r'/api/v1/pages/migrations/{undoId}/undo'
+      .replaceAll('{undoId}', undoId);
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+      queryParams.addAll(_queryParams('', 'tenantId', tenantId));
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Queues a batch job that reverses every migration from one migrate-pages job, newest first. Available for 90 days. Records changed since the migration are left alone, so a later edit is never overwritten. Poll GET /api/v1/batch-jobs/{batchJobId} for the restored/skipped counts.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] tenantId (required):
+  ///
+  /// * [String] undoId (required):
+  Future<QueuePageMigrationJobAPIResponse?> undoPageMigrations(String tenantId, String undoId) async {
+    final response = await undoPageMigrationsWithHttpInfo(tenantId, undoId);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'QueuePageMigrationJobAPIResponse',) as QueuePageMigrationJobAPIResponse;
     
     }
     return null;
@@ -7425,12 +8778,38 @@ class GetAuditLogsOptions {
     this.order,
     this.after,
     this.before,
+    this.username,
+    this.ip,
+    this.crudType,
+    this.resourceName,
+    this.targetId,
+    this.target,
+    this.includeManagedTenants,
   });
-  final double? limit;
-  final double? skip;
+  final int? limit;
+  final int? skip;
   final SORTDIR? order;
-  final double? after;
-  final double? before;
+  final int? after;
+  final int? before;
+  final String? username;
+  final String? ip;
+  final String? crudType;
+  final String? resourceName;
+  final String? targetId;
+  final String? target;
+  final bool? includeManagedTenants;
+}
+
+/// Optional parameters for [DefaultApi.getBatchJobs].
+class GetBatchJobsOptions {
+  const GetBatchJobsOptions({
+    this.type,
+    this.status,
+    this.skip,
+  });
+  final String? type;
+  final String? status;
+  final int? skip;
 }
 
 /// Optional parameters for [DefaultApi.getComments].
@@ -7555,6 +8934,18 @@ class GetPendingWebhookEventsOptions {
   final double? skip;
 }
 
+/// Optional parameters for [DefaultApi.getPollVotes].
+class GetPollVotesOptions {
+  const GetPollVotesOptions({
+    this.voterId,
+    this.optionId,
+    this.skip,
+  });
+  final String? voterId;
+  final String? optionId;
+  final int? skip;
+}
+
 /// Optional parameters for [DefaultApi.getQuestionResults].
 class GetQuestionResultsOptions {
   const GetQuestionResultsOptions({
@@ -7649,6 +9040,30 @@ class GetVotesForUserOptions {
   });
   final String? userId;
   final String? anonUserId;
+}
+
+/// Optional parameters for [DefaultApi.getWebhookSamplePayloads].
+class GetWebhookSamplePayloadsOptions {
+  const GetWebhookSamplePayloadsOptions({
+    this.event,
+    this.limit,
+  });
+  final WebhookEventName? event;
+  final double? limit;
+}
+
+/// Optional parameters for [DefaultApi.getWebhooks].
+class GetWebhooksOptions {
+  const GetWebhooksOptions({
+    this.event,
+    this.domain,
+    this.source_,
+    this.skip,
+  });
+  final WebhookEventName? event;
+  final String? domain;
+  final WebhookSource? source_;
+  final double? skip;
 }
 
 /// Optional parameters for [DefaultApi.saveComment].

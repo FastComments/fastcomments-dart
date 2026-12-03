@@ -20,7 +20,7 @@ class APICreateUserBadgeResponse {
 
   APIStatus status;
 
-  UserBadge userBadge;
+  APIUserBadge userBadge;
 
   List<String> notes;
 
@@ -70,7 +70,7 @@ class APICreateUserBadgeResponse {
 
       return APICreateUserBadgeResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        userBadge: UserBadge.fromJson(json[r'userBadge'])!,
+        userBadge: APIUserBadge.fromJson(json[r'userBadge'])!,
         notes: json[r'notes'] is Iterable
             ? (json[r'notes'] as Iterable).cast<String>().toList(growable: false)
             : const [],

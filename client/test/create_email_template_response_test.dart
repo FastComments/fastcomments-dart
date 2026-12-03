@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // CustomEmailTemplate emailTemplate
+    // APICustomEmailTemplate emailTemplate
     test('to test the property `emailTemplate`', () async {
       // TODO
     });

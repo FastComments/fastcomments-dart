@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // List<UserBadge> userBadges (default value: const [])
+    // List<APIUserBadge> userBadges (default value: const [])
     test('to test the property `userBadges`', () async {
       // TODO
     });

@@ -19,7 +19,7 @@ class GetCachedNotificationCountResponse {
 
   APIStatus status;
 
-  UserNotificationCount data;
+  APIUserNotificationCount data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCachedNotificationCountResponse &&
@@ -64,7 +64,7 @@ class GetCachedNotificationCountResponse {
 
       return GetCachedNotificationCountResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        data: UserNotificationCount.fromJson(json[r'data'])!,
+        data: APIUserNotificationCount.fromJson(json[r'data'])!,
       );
     }
     return null;

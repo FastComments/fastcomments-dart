@@ -19,7 +19,7 @@ class APIGetUserBadgeProgressListResponse {
 
   APIStatus status;
 
-  List<UserBadgeProgress> userBadgeProgresses;
+  List<APIUserBadgeProgress> userBadgeProgresses;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is APIGetUserBadgeProgressListResponse &&
@@ -64,7 +64,7 @@ class APIGetUserBadgeProgressListResponse {
 
       return APIGetUserBadgeProgressListResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        userBadgeProgresses: UserBadgeProgress.listFromJson(json[r'userBadgeProgresses']),
+        userBadgeProgresses: APIUserBadgeProgress.listFromJson(json[r'userBadgeProgresses']),
       );
     }
     return null;

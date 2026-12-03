@@ -14,7 +14,8 @@ class CreateQuestionResultBody {
   /// Returns a new [CreateQuestionResultBody] instance.
   CreateQuestionResultBody({
     required this.urlId,
-    required this.value,
+    this.value,
+    this.values = const [],
     required this.questionId,
     this.anonUserId,
     this.userId,
@@ -24,7 +25,17 @@ class CreateQuestionResultBody {
 
   String urlId;
 
-  double value;
+  /// Required unless values is given. For multi-choice questions this is derived from values.
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  double? value;
+
+  /// Selected option indexes for multi-choice questions.
+  List<double> values;
 
   String questionId;
 
@@ -58,6 +69,7 @@ class CreateQuestionResultBody {
   bool operator ==(Object other) => identical(this, other) || other is CreateQuestionResultBody &&
     other.urlId == urlId &&
       other.value == value &&
+      _deepEquality.equals(other.values, values) &&
       other.questionId == questionId &&
       other.anonUserId == anonUserId &&
       other.userId == userId &&
@@ -69,7 +81,8 @@ class CreateQuestionResultBody {
   int get hashCode =>
     // ignore: unnecessary_parenthesis
     (urlId.hashCode) +
-      (value.hashCode) +
+      (value == null ? 0 : value!.hashCode) +
+      (values.hashCode) +
       (questionId.hashCode) +
       (anonUserId == null ? 0 : anonUserId!.hashCode) +
       (userId == null ? 0 : userId!.hashCode) +
@@ -78,12 +91,17 @@ class CreateQuestionResultBody {
   
 
   @override
-  String toString() => 'CreateQuestionResultBody[urlId=$urlId, value=$value, questionId=$questionId, anonUserId=$anonUserId, userId=$userId, commentId=$commentId, meta=$meta]';
+  String toString() => 'CreateQuestionResultBody[urlId=$urlId, value=$value, values=$values, questionId=$questionId, anonUserId=$anonUserId, userId=$userId, commentId=$commentId, meta=$meta]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'urlId'] = this.urlId;
+    if (this.value != null) {
       json[r'value'] = this.value;
+    } else {
+      json[r'value'] = null;
+    }
+      json[r'values'] = this.values;
       json[r'questionId'] = this.questionId;
     if (this.anonUserId != null) {
       json[r'anonUserId'] = this.anonUserId;
@@ -121,8 +139,6 @@ class CreateQuestionResultBody {
       assert(() {
         assert(json.containsKey(r'urlId'), 'Required key "CreateQuestionResultBody[urlId]" is missing from JSON.');
         assert(json[r'urlId'] != null, 'Required key "CreateQuestionResultBody[urlId]" has a null value in JSON.');
-        assert(json.containsKey(r'value'), 'Required key "CreateQuestionResultBody[value]" is missing from JSON.');
-        assert(json[r'value'] != null, 'Required key "CreateQuestionResultBody[value]" has a null value in JSON.');
         assert(json.containsKey(r'questionId'), 'Required key "CreateQuestionResultBody[questionId]" is missing from JSON.');
         assert(json[r'questionId'] != null, 'Required key "CreateQuestionResultBody[questionId]" has a null value in JSON.');
         return true;
@@ -130,7 +146,10 @@ class CreateQuestionResultBody {
 
       return CreateQuestionResultBody(
         urlId: mapValueOfType<String>(json, r'urlId')!,
-        value: mapValueOfType<double>(json, r'value')!,
+        value: mapValueOfType<double>(json, r'value'),
+        values: json[r'values'] is Iterable
+            ? (json[r'values'] as Iterable).cast<double>().toList(growable: false)
+            : const [],
         questionId: mapValueOfType<String>(json, r'questionId')!,
         anonUserId: mapValueOfType<String>(json, r'anonUserId'),
         userId: mapValueOfType<String>(json, r'userId'),
@@ -184,7 +203,6 @@ class CreateQuestionResultBody {
   /// The list of required keys that must be present in a JSON.
   static const requiredKeys = <String>{
     'urlId',
-    'value',
     'questionId',
   };
 }

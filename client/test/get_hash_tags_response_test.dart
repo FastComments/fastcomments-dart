@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // List<TenantHashTag> hashTags (default value: const [])
+    // List<APIHashTag> hashTags (default value: const [])
     test('to test the property `hashTags`', () async {
       // TODO
     });

@@ -21,8 +21,15 @@ void main() {
       // TODO
     });
 
+    // Required unless values is given. For multi-choice questions this is derived from values.
     // double value
     test('to test the property `value`', () async {
+      // TODO
+    });
+
+    // Selected option indexes for multi-choice questions.
+    // List<double> values (default value: const [])
+    test('to test the property `values`', () async {
       // TODO
     });
 

@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // QuestionResult questionResult
+    // APIQuestionResult questionResult
     test('to test the property `questionResult`', () async {
       // TODO
     });

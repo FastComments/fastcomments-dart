@@ -19,7 +19,7 @@ class CreateModeratorResponse {
 
   APIStatus status;
 
-  Moderator moderator;
+  APIModerator moderator;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateModeratorResponse &&
@@ -64,7 +64,7 @@ class CreateModeratorResponse {
 
       return CreateModeratorResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        moderator: Moderator.fromJson(json[r'moderator'])!,
+        moderator: APIModerator.fromJson(json[r'moderator'])!,
       );
     }
     return null;

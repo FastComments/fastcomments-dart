@@ -15,7 +15,6 @@ Name | Type | Description | Notes
 **paymentFrequency** | **double** |  | [optional] 
 **billingInfoValid** | **bool** |  | [optional] 
 **billingHandledExternally** | **bool** |  | [optional] 
-**createdBy** | **String** |  | [optional] 
 **isSetup** | **bool** |  | [optional] 
 **domainConfiguration** | [**List<APIDomainConfiguration>**](APIDomainConfiguration.md) |  | [optional] [default to const []]
 **billingInfo** | [**BillingInfo**](BillingInfo.md) |  | [optional] 

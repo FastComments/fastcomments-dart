@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // TenantPackage tenantPackage
+    // APITenantPackage tenantPackage
     test('to test the property `tenantPackage`', () async {
       // TODO
     });

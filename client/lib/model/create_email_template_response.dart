@@ -19,7 +19,7 @@ class CreateEmailTemplateResponse {
 
   APIStatus status;
 
-  CustomEmailTemplate emailTemplate;
+  APICustomEmailTemplate emailTemplate;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateEmailTemplateResponse &&
@@ -64,7 +64,7 @@ class CreateEmailTemplateResponse {
 
       return CreateEmailTemplateResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        emailTemplate: CustomEmailTemplate.fromJson(json[r'emailTemplate'])!,
+        emailTemplate: APICustomEmailTemplate.fromJson(json[r'emailTemplate'])!,
       );
     }
     return null;

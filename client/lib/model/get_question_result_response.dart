@@ -19,7 +19,7 @@ class GetQuestionResultResponse {
 
   APIStatus status;
 
-  QuestionResult questionResult;
+  APIQuestionResult questionResult;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetQuestionResultResponse &&
@@ -64,7 +64,7 @@ class GetQuestionResultResponse {
 
       return GetQuestionResultResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        questionResult: QuestionResult.fromJson(json[r'questionResult'])!,
+        questionResult: APIQuestionResult.fromJson(json[r'questionResult'])!,
       );
     }
     return null;

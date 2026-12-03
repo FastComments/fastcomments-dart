@@ -16,7 +16,7 @@ void main() {
   // final instance = GetTenantManualBadgesResponse();
 
   group('test GetTenantManualBadgesResponse', () {
-    // List<TenantBadge> badges (default value: const [])
+    // List<ModerationTenantBadge> badges (default value: const [])
     test('to test the property `badges`', () async {
       // TODO
     });

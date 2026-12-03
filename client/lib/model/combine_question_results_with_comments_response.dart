@@ -19,7 +19,7 @@ class CombineQuestionResultsWithCommentsResponse {
 
   APIStatus status;
 
-  FindCommentsByRangeResponse data;
+  APIQuestionResultsWithComments data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CombineQuestionResultsWithCommentsResponse &&
@@ -64,7 +64,7 @@ class CombineQuestionResultsWithCommentsResponse {
 
       return CombineQuestionResultsWithCommentsResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        data: FindCommentsByRangeResponse.fromJson(json[r'data'])!,
+        data: APIQuestionResultsWithComments.fromJson(json[r'data'])!,
       );
     }
     return null;

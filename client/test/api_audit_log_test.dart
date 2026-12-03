@@ -77,6 +77,26 @@ void main() {
       // TODO
     });
 
+    // String targetId
+    test('to test the property `targetId`', () async {
+      // TODO
+    });
+
+    // String targetLabel
+    test('to test the property `targetLabel`', () async {
+      // TODO
+    });
+
+    // String ua
+    test('to test the property `ua`', () async {
+      // TODO
+    });
+
+    // String sIdHashed
+    test('to test the property `sIdHashed`', () async {
+      // TODO
+    });
+
 
   });
 

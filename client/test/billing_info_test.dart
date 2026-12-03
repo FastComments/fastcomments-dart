@@ -58,6 +58,12 @@ void main() {
       // TODO
     });
 
+    // VAT / Tax ID for invoices. Only persisted once Stripe has accepted it.
+    // String vatId
+    test('to test the property `vatId`', () async {
+      // TODO
+    });
+
 
   });
 

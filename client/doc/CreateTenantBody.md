@@ -16,7 +16,6 @@ Name | Type | Description | Notes
 **paymentFrequency** | **double** |  | [optional] 
 **billingInfoValid** | **bool** |  | [optional] 
 **billingHandledExternally** | **bool** |  | [optional] 
-**createdBy** | **String** |  | [optional] 
 **isSetup** | **bool** |  | [optional] 
 **billingInfo** | [**BillingInfo**](BillingInfo.md) |  | [optional] 
 **stripeCustomerId** | **String** |  | [optional] 

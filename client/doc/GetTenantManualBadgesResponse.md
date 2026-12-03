@@ -8,7 +8,7 @@ import 'package:fastcomments_dart/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**badges** | [**List<TenantBadge>**](TenantBadge.md) |  | [default to const []]
+**badges** | [**List<ModerationTenantBadge>**](ModerationTenantBadge.md) |  | [default to const []]
 **status** | [**APIStatus**](APIStatus.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

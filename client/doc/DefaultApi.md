@@ -20,9 +20,11 @@ Method | HTTP request | Description
 [**bulkAggregateQuestionResults**](DefaultApi.md#bulkaggregatequestionresults) | **POST** /api/v1/question-results-aggregation/bulk | 
 [**changeTicketState**](DefaultApi.md#changeticketstate) | **PATCH** /api/v1/tickets/{id}/state | 
 [**combineCommentsWithQuestionResults**](DefaultApi.md#combinecommentswithquestionresults) | **GET** /api/v1/question-results-aggregation/combine/comments | 
+[**createAgentTenant**](DefaultApi.md#createagenttenant) | **POST** /api/v1/agent-tenants | 
 [**createEmailTemplate**](DefaultApi.md#createemailtemplate) | **POST** /api/v1/email-templates | 
 [**createFeedPost**](DefaultApi.md#createfeedpost) | **POST** /api/v1/feed-posts | 
 [**createModerator**](DefaultApi.md#createmoderator) | **POST** /api/v1/moderators | 
+[**createPollVote**](DefaultApi.md#createpollvote) | **POST** /api/v1/poll-votes | 
 [**createQuestionConfig**](DefaultApi.md#createquestionconfig) | **POST** /api/v1/question-configs | 
 [**createQuestionResult**](DefaultApi.md#createquestionresult) | **POST** /api/v1/question-results | 
 [**createSubscription**](DefaultApi.md#createsubscription) | **POST** /api/v1/subscriptions | 
@@ -32,6 +34,7 @@ Method | HTTP request | Description
 [**createTicket**](DefaultApi.md#createticket) | **POST** /api/v1/tickets | 
 [**createUserBadge**](DefaultApi.md#createuserbadge) | **POST** /api/v1/user-badges | 
 [**createVote**](DefaultApi.md#createvote) | **POST** /api/v1/votes | 
+[**createWebhook**](DefaultApi.md#createwebhook) | **POST** /api/v1/webhooks | 
 [**deleteComment**](DefaultApi.md#deletecomment) | **DELETE** /api/v1/comments/{id} | 
 [**deleteDomainConfig**](DefaultApi.md#deletedomainconfig) | **DELETE** /api/v1/domain-configs/{domain} | 
 [**deleteEmailTemplate**](DefaultApi.md#deleteemailtemplate) | **DELETE** /api/v1/email-templates/{id} | 
@@ -41,6 +44,8 @@ Method | HTTP request | Description
 [**deleteNotificationCount**](DefaultApi.md#deletenotificationcount) | **DELETE** /api/v1/notification-count/{id} | 
 [**deletePage**](DefaultApi.md#deletepage) | **DELETE** /api/v1/pages/{id} | 
 [**deletePendingWebhookEvent**](DefaultApi.md#deletependingwebhookevent) | **DELETE** /api/v1/pending-webhook-events/{id} | 
+[**deletePoll**](DefaultApi.md#deletepoll) | **DELETE** /api/v1/polls/{commentId} | 
+[**deletePollVote**](DefaultApi.md#deletepollvote) | **DELETE** /api/v1/poll-votes/{id} | 
 [**deleteQuestionConfig**](DefaultApi.md#deletequestionconfig) | **DELETE** /api/v1/question-configs/{id} | 
 [**deleteQuestionResult**](DefaultApi.md#deletequestionresult) | **DELETE** /api/v1/question-results/{id} | 
 [**deleteSSOUser**](DefaultApi.md#deletessouser) | **DELETE** /api/v1/sso-users/{id} | 
@@ -50,8 +55,11 @@ Method | HTTP request | Description
 [**deleteTenantUser**](DefaultApi.md#deletetenantuser) | **DELETE** /api/v1/tenant-users/{id} | 
 [**deleteUserBadge**](DefaultApi.md#deleteuserbadge) | **DELETE** /api/v1/user-badges/{id} | 
 [**deleteVote**](DefaultApi.md#deletevote) | **DELETE** /api/v1/votes/{id} | 
+[**deleteWebhook**](DefaultApi.md#deletewebhook) | **DELETE** /api/v1/webhooks/{id} | 
 [**flagComment**](DefaultApi.md#flagcomment) | **POST** /api/v1/comments/{id}/flag | 
 [**getAuditLogs**](DefaultApi.md#getauditlogs) | **GET** /api/v1/audit-logs | 
+[**getBatchJob**](DefaultApi.md#getbatchjob) | **GET** /api/v1/batch-jobs/{id} | 
+[**getBatchJobs**](DefaultApi.md#getbatchjobs) | **GET** /api/v1/batch-jobs | 
 [**getCachedNotificationCount**](DefaultApi.md#getcachednotificationcount) | **GET** /api/v1/notification-count/{id} | 
 [**getComment**](DefaultApi.md#getcomment) | **GET** /api/v1/comments/{id} | 
 [**getComments**](DefaultApi.md#getcomments) | **GET** /api/v1/comments | 
@@ -63,14 +71,20 @@ Method | HTTP request | Description
 [**getEmailTemplates**](DefaultApi.md#getemailtemplates) | **GET** /api/v1/email-templates | 
 [**getFeedPosts**](DefaultApi.md#getfeedposts) | **GET** /api/v1/feed-posts | 
 [**getHashTags**](DefaultApi.md#gethashtags) | **GET** /api/v1/hash-tags | 
+[**getMe**](DefaultApi.md#getme) | **GET** /api/v1/me | 
 [**getModerator**](DefaultApi.md#getmoderator) | **GET** /api/v1/moderators/{id} | 
 [**getModerators**](DefaultApi.md#getmoderators) | **GET** /api/v1/moderators | 
 [**getNotificationCount**](DefaultApi.md#getnotificationcount) | **GET** /api/v1/notifications/count | 
 [**getNotifications**](DefaultApi.md#getnotifications) | **GET** /api/v1/notifications | 
 [**getPageByURLId**](DefaultApi.md#getpagebyurlid) | **GET** /api/v1/pages/by-url-id | 
+[**getPageLikes**](DefaultApi.md#getpagelikes) | **GET** /api/v1/pages/likes | 
+[**getPageReacts**](DefaultApi.md#getpagereacts) | **GET** /api/v1/pages/reacts | 
 [**getPages**](DefaultApi.md#getpages) | **GET** /api/v1/pages | 
 [**getPendingWebhookEventCount**](DefaultApi.md#getpendingwebhookeventcount) | **GET** /api/v1/pending-webhook-events/count | 
 [**getPendingWebhookEvents**](DefaultApi.md#getpendingwebhookevents) | **GET** /api/v1/pending-webhook-events | 
+[**getPoll**](DefaultApi.md#getpoll) | **GET** /api/v1/polls/{commentId} | 
+[**getPollVote**](DefaultApi.md#getpollvote) | **GET** /api/v1/poll-votes/{id} | 
+[**getPollVotes**](DefaultApi.md#getpollvotes) | **GET** /api/v1/poll-votes | 
 [**getQuestionConfig**](DefaultApi.md#getquestionconfig) | **GET** /api/v1/question-configs/{id} | 
 [**getQuestionConfigs**](DefaultApi.md#getquestionconfigs) | **GET** /api/v1/question-configs | 
 [**getQuestionResult**](DefaultApi.md#getquestionresult) | **GET** /api/v1/question-results/{id} | 
@@ -96,11 +110,16 @@ Method | HTTP request | Description
 [**getUserBadges**](DefaultApi.md#getuserbadges) | **GET** /api/v1/user-badges | 
 [**getVotes**](DefaultApi.md#getvotes) | **GET** /api/v1/votes | 
 [**getVotesForUser**](DefaultApi.md#getvotesforuser) | **GET** /api/v1/votes/for-user | 
+[**getWebhookSamplePayloads**](DefaultApi.md#getwebhooksamplepayloads) | **GET** /api/v1/webhooks/sample-payloads | 
+[**getWebhooks**](DefaultApi.md#getwebhooks) | **GET** /api/v1/webhooks | 
+[**migratePages**](DefaultApi.md#migratepages) | **POST** /api/v1/pages/migrations | 
 [**patchDomainConfig**](DefaultApi.md#patchdomainconfig) | **PATCH** /api/v1/domain-configs/{domainToUpdate} | 
 [**patchHashTag**](DefaultApi.md#patchhashtag) | **PATCH** /api/v1/hash-tags/{tag} | 
 [**patchPage**](DefaultApi.md#patchpage) | **PATCH** /api/v1/pages/{id} | 
+[**patchPoll**](DefaultApi.md#patchpoll) | **PATCH** /api/v1/polls/{commentId} | 
 [**patchSSOUser**](DefaultApi.md#patchssouser) | **PATCH** /api/v1/sso-users/{id} | 
 [**putDomainConfig**](DefaultApi.md#putdomainconfig) | **PUT** /api/v1/domain-configs/{domainToUpdate} | 
+[**putPoll**](DefaultApi.md#putpoll) | **PUT** /api/v1/polls/{commentId} | 
 [**putSSOUser**](DefaultApi.md#putssouser) | **PUT** /api/v1/sso-users/{id} | 
 [**renderEmailTemplate**](DefaultApi.md#renderemailtemplate) | **POST** /api/v1/email-templates/render | 
 [**replaceTenantPackage**](DefaultApi.md#replacetenantpackage) | **PUT** /api/v1/tenant-packages/{id} | 
@@ -111,6 +130,7 @@ Method | HTTP request | Description
 [**sendLoginLink**](DefaultApi.md#sendloginlink) | **POST** /api/v1/tenant-users/{id}/send-login-link | 
 [**unBlockUserFromComment**](DefaultApi.md#unblockuserfromcomment) | **POST** /api/v1/comments/{id}/un-block | 
 [**unFlagComment**](DefaultApi.md#unflagcomment) | **POST** /api/v1/comments/{id}/un-flag | 
+[**undoPageMigrations**](DefaultApi.md#undopagemigrations) | **POST** /api/v1/pages/migrations/{undoId}/undo | 
 [**updateComment**](DefaultApi.md#updatecomment) | **PATCH** /api/v1/comments/{id} | 
 [**updateEmailTemplate**](DefaultApi.md#updateemailtemplate) | **PATCH** /api/v1/email-templates/{id} | 
 [**updateFeedPost**](DefaultApi.md#updatefeedpost) | **PATCH** /api/v1/feed-posts/{id} | 
@@ -684,6 +704,49 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **createAgentTenant**
+> CreateAgentTenantResponse createAgentTenant(createAgentTenantBody)
+
+
+
+Creates a new trial account for an AI agent without a human signup. No API key is needed to call this.  The response contains the tenant id, an API key that works immediately against the REST API and the MCP server, and a claim URL. Give the claim URL to the human you are working for: opening it while logged in to FastComments attaches the account to them. Unclaimed accounts, and their keys, are deleted 72 hours after creation. Until claimed, the account has the standard trial limits.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+
+final api_instance = DefaultApi();
+final createAgentTenantBody = CreateAgentTenantBody(); // CreateAgentTenantBody | 
+
+try {
+    final result = api_instance.createAgentTenant(createAgentTenantBody);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->createAgentTenant: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAgentTenantBody** | [**CreateAgentTenantBody**](CreateAgentTenantBody.md)|  | 
+
+### Return type
+
+[**CreateAgentTenantResponse**](CreateAgentTenantResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **createEmailTemplate**
 > CreateEmailTemplateResponse createEmailTemplate(tenantId, createEmailTemplateBody)
 
@@ -821,6 +884,55 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**CreateModeratorResponse**](CreateModeratorResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **createPollVote**
+> CreatePollVoteResponse createPollVote(tenantId, createPollVoteBody)
+
+
+
+Record a vote on a poll, or move an existing one to a different option. A voter has at most one vote per poll, so calling this again for the same voter moves their vote rather than adding one.  This obeys the site's poll settings: if voting is set to logged-in users only, a vote with just an anonUserId is rejected, and anonymous votes are rate limited per IP per poll.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final createPollVoteBody = CreatePollVoteBody(); // CreatePollVoteBody | 
+
+try {
+    final result = api_instance.createPollVote(tenantId, createPollVoteBody);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->createPollVote: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **createPollVoteBody** | [**CreatePollVoteBody**](CreatePollVoteBody.md)|  | 
+
+### Return type
+
+[**CreatePollVoteResponse**](CreatePollVoteResponse.md)
 
 ### Authorization
 
@@ -1264,6 +1376,55 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **createWebhook**
+> CreateWebhookResponse createWebhook(tenantId, createWebhookParams)
+
+
+
+Subscribes a URL to a comment event (REST hook subscribe). Subscribing the same URL to the same event and domain again returns the existing subscription. Deliveries are HMAC signed, see the webhooks guide; the legacy `token` header is never sent to API subscriptions.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final createWebhookParams = CreateWebhookParams(); // CreateWebhookParams | 
+
+try {
+    final result = api_instance.createWebhook(tenantId, createWebhookParams);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->createWebhook: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **createWebhookParams** | [**CreateWebhookParams**](CreateWebhookParams.md)|  | 
+
+### Return type
+
+[**CreateWebhookResponse**](CreateWebhookResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **deleteComment**
 > DeleteCommentResult deleteComment(tenantId, id, DeleteCommentOptions options)
 
@@ -1685,6 +1846,104 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**APIEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deletePoll**
+> APIEmptyResponse deletePoll(tenantId, commentId)
+
+
+
+Remove a poll from its comment, along with every vote cast on it. The comment itself is left alone.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final commentId = commentId_example; // String | 
+
+try {
+    final result = api_instance.deletePoll(tenantId, commentId);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->deletePoll: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **commentId** | **String**|  | 
+
+### Return type
+
+[**APIEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deletePollVote**
+> DeletePollVoteResponse deletePollVote(tenantId, id)
+
+
+
+Retract a vote. The option it was cast on gives its tally back.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.deletePollVote(tenantId, id);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->deletePollVote: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **id** | **String**|  | 
+
+### Return type
+
+[**DeletePollVoteResponse**](DeletePollVoteResponse.md)
 
 ### Authorization
 
@@ -2134,6 +2393,55 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **deleteWebhook**
+> APIEmptyResponse deleteWebhook(tenantId, id)
+
+
+
+Unsubscribes (REST hook unsubscribe). Only subscriptions created through this API can be deleted here; dashboard-managed webhooks are edited in the dashboard.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.deleteWebhook(tenantId, id);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->deleteWebhook: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **id** | **String**|  | 
+
+### Return type
+
+[**APIEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **flagComment**
 > FlagCommentResponse flagComment(tenantId, id, FlagCommentOptions options)
 
@@ -2199,15 +2507,22 @@ import 'package:fastcomments_dart/api.dart';
 //defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
 
 final api_instance = DefaultApi();
-final tenantId = tenantId_example; // String | 
-final limit = 1.2; // double | 
-final skip = 1.2; // double | 
-final order = ; // SORTDIR | 
-final after = 1.2; // double | 
-final before = 1.2; // double | 
+final tenantId = tenantId_example; // String | The tenant to read audit logs for.
+final limit = 56; // int | How many logs to return. Max 10000, defaults to 1000.
+final skip = 56; // int | How many logs to skip, for paging.
+final order = ; // SORTDIR | Sort direction on the event time. Defaults to DESC (newest first).
+final after = 789; // int | 
+final before = 789; // int | 
+final username = username_example; // String | Only return events performed by this username.
+final ip = ip_example; // String | Only return events from this IP address.
+final crudType = crudType_example; // String | Only return events of this type: c, r, u, d, or login.
+final resourceName = resourceName_example; // String | Only return events for this resource, e.g. User or Moderator.
+final targetId = targetId_example; // String | Only return events whose affected object has this id.
+final target = target_example; // String | Case-insensitive substring match on the affected object's label, e.g. a username or email.
+final includeManagedTenants = true; // bool | Also return events from tenants this tenant manages.
 
 try {
-    final result = api_instance.getAuditLogs(tenantId, GetAuditLogsOptions(limit: limit, skip: skip, order: order, after: after, before: before));
+    final result = api_instance.getAuditLogs(tenantId, GetAuditLogsOptions(limit: limit, skip: skip, order: order, after: after, before: before, username: username, ip: ip, crudType: crudType, resourceName: resourceName, targetId: targetId, target: target, includeManagedTenants: includeManagedTenants));
     print(result);
 } catch (e) {
     print('Exception when calling DefaultApi->getAuditLogs: $e\n');
@@ -2218,16 +2533,125 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tenantId** | **String**|  | 
- **limit** | **double**|  | [optional] 
- **skip** | **double**|  | [optional] 
- **order** | [**SORTDIR**](.md)|  | [optional] 
- **after** | **double**|  | [optional] 
- **before** | **double**|  | [optional] 
+ **tenantId** | **String**| The tenant to read audit logs for. | 
+ **limit** | **int**| How many logs to return. Max 10000, defaults to 1000. | [optional] 
+ **skip** | **int**| How many logs to skip, for paging. | [optional] 
+ **order** | [**SORTDIR**](.md)| Sort direction on the event time. Defaults to DESC (newest first). | [optional] 
+ **after** | **int**|  | [optional] 
+ **before** | **int**|  | [optional] 
+ **username** | **String**| Only return events performed by this username. | [optional] 
+ **ip** | **String**| Only return events from this IP address. | [optional] 
+ **crudType** | **String**| Only return events of this type: c, r, u, d, or login. | [optional] 
+ **resourceName** | **String**| Only return events for this resource, e.g. User or Moderator. | [optional] 
+ **targetId** | **String**| Only return events whose affected object has this id. | [optional] 
+ **target** | **String**| Case-insensitive substring match on the affected object's label, e.g. a username or email. | [optional] 
+ **includeManagedTenants** | **bool**| Also return events from tenants this tenant manages. | [optional] 
 
 ### Return type
 
 [**GetAuditLogsResponse**](GetAuditLogsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getBatchJob**
+> GetBatchJobAPIResponse getBatchJob(tenantId, id)
+
+
+
+Status, progress and, once done, the result of one batch job.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.getBatchJob(tenantId, id);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->getBatchJob: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **id** | **String**|  | 
+
+### Return type
+
+[**GetBatchJobAPIResponse**](GetBatchJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getBatchJobs**
+> GetBatchJobsAPIResponse getBatchJobs(tenantId, GetBatchJobsOptions options)
+
+
+
+The tenant's batch jobs (imports, exports, page migrations...), newest first.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final type = type_example; // String | Only jobs of this type, for example migrate-pages.
+final status = status_example; // String | Only jobs in this status: requested, running, success or failed.
+final skip = 56; // int | How many jobs to skip, for paging.
+
+try {
+    final result = api_instance.getBatchJobs(tenantId, GetBatchJobsOptions(type: type, status: status, skip: skip));
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->getBatchJobs: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **type** | **String**| Only jobs of this type, for example migrate-pages. | [optional] 
+ **status** | **String**| Only jobs in this status: requested, running, success or failed. | [optional] 
+ **skip** | **int**| How many jobs to skip, for paging. | [optional] 
+
+### Return type
+
+[**GetBatchJobsAPIResponse**](GetBatchJobsAPIResponse.md)
 
 ### Authorization
 
@@ -2791,6 +3215,53 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getMe**
+> GetMeResponse getMe(tenantId)
+
+
+
+Identifies the credential in use: the tenant it belongs to and, for OAuth tokens, the user who authorized it. Integrations use this to test a connection and label it.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+
+try {
+    final result = api_instance.getMe(tenantId);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->getMe: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+
+### Return type
+
+[**GetMeResponse**](GetMeResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getModerator**
 > GetModeratorResponse getModerator(tenantId, id)
 
@@ -3044,6 +3515,108 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getPageLikes**
+> GetPageLikesAPIResponse getPageLikes(tenantId, urlId, includeUserInfo)
+
+
+
+Like count for a page, optionally with the users who liked it.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final urlId = urlId_example; // String | 
+final includeUserInfo = ; // PageReactIncludeUserInfo | \"public\" omits users with private profiles, \"include-private\" includes them.
+
+try {
+    final result = api_instance.getPageLikes(tenantId, urlId, includeUserInfo);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->getPageLikes: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **urlId** | **String**|  | 
+ **includeUserInfo** | [**PageReactIncludeUserInfo**](.md)| \"public\" omits users with private profiles, \"include-private\" includes them. | [optional] 
+
+### Return type
+
+[**GetPageLikesAPIResponse**](GetPageLikesAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getPageReacts**
+> GetPageReactsAPIResponse getPageReacts(tenantId, urlId, includeUserInfo)
+
+
+
+Custom react counts for a page, optionally with the users who reacted.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final urlId = urlId_example; // String | 
+final includeUserInfo = ; // PageReactIncludeUserInfo | \"public\" omits users with private profiles, \"include-private\" includes them.
+
+try {
+    final result = api_instance.getPageReacts(tenantId, urlId, includeUserInfo);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->getPageReacts: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **urlId** | **String**|  | 
+ **includeUserInfo** | [**PageReactIncludeUserInfo**](.md)| \"public\" omits users with private profiles, \"include-private\" includes them. | [optional] 
+
+### Return type
+
+[**GetPageReactsAPIResponse**](GetPageReactsAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getPages**
 > GetPagesAPIResponse getPages(tenantId)
 
@@ -3193,6 +3766,155 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GetPendingWebhookEventsResponse**](GetPendingWebhookEventsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getPoll**
+> GetPollResponse getPoll(tenantId, commentId)
+
+
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final commentId = commentId_example; // String | 
+
+try {
+    final result = api_instance.getPoll(tenantId, commentId);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->getPoll: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **commentId** | **String**|  | 
+
+### Return type
+
+[**GetPollResponse**](GetPollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getPollVote**
+> GetPollVoteResponse getPollVote(tenantId, id)
+
+
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.getPollVote(tenantId, id);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->getPollVote: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **id** | **String**|  | 
+
+### Return type
+
+[**GetPollVoteResponse**](GetPollVoteResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getPollVotes**
+> GetPollVotesResponse getPollVotes(tenantId, commentId, GetPollVotesOptions options)
+
+
+
+The individual votes behind one poll's tallies, oldest first.  A poll belongs to a comment, so votes are always read one poll at a time - commentId is required. That keeps every query on the indexes the collection already has.  Obeys the poll's privacy: an anonymous poll's votes cannot be read (poll-anonymous), here or by id.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final commentId = commentId_example; // String | 
+final voterId = voterId_example; // String | 
+final optionId = optionId_example; // String | 
+final skip = 56; // int | 
+
+try {
+    final result = api_instance.getPollVotes(tenantId, commentId, GetPollVotesOptions(voterId: voterId, optionId: optionId, skip: skip));
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->getPollVotes: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **commentId** | **String**|  | 
+ **voterId** | **String**|  | [optional] 
+ **optionId** | **String**|  | [optional] 
+ **skip** | **int**|  | [optional] 
+
+### Return type
+
+[**GetPollVotesResponse**](GetPollVotesResponse.md)
 
 ### Authorization
 
@@ -4424,6 +5146,161 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getWebhookSamplePayloads**
+> GetWebhookSamplePayloadsResponse getWebhookSamplePayloads(tenantId, GetWebhookSamplePayloadsOptions options)
+
+
+
+Recent comments in exactly the shape webhook deliveries use, for building integrations (for example Zapier sample data). Every event delivers the same comment object, so `event` only has to be valid.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final event = ; // WebhookEventName | 
+final limit = 1.2; // double | 
+
+try {
+    final result = api_instance.getWebhookSamplePayloads(tenantId, GetWebhookSamplePayloadsOptions(event: event, limit: limit));
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->getWebhookSamplePayloads: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **event** | [**WebhookEventName**](.md)|  | [optional] 
+ **limit** | **double**|  | [optional] 
+
+### Return type
+
+[**GetWebhookSamplePayloadsResponse**](GetWebhookSamplePayloadsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getWebhooks**
+> GetWebhooksResponse getWebhooks(tenantId, GetWebhooksOptions options)
+
+
+
+Lists the webhooks configured for the tenant, both dashboard-managed rows and API subscriptions.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final event = ; // WebhookEventName | 
+final domain = domain_example; // String | 
+final source_ = ; // WebhookSource | 
+final skip = 1.2; // double | 
+
+try {
+    final result = api_instance.getWebhooks(tenantId, GetWebhooksOptions(event: event, domain: domain, source_: source_, skip: skip));
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->getWebhooks: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **event** | [**WebhookEventName**](.md)|  | [optional] 
+ **domain** | **String**|  | [optional] 
+ **source_** | [**WebhookSource**](.md)|  | [optional] 
+ **skip** | **double**|  | [optional] 
+
+### Return type
+
+[**GetWebhooksResponse**](GetWebhooksResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **migratePages**
+> QueuePageMigrationJobAPIResponse migratePages(tenantId, migrateAPIPagesData)
+
+
+
+Queues a batch job that moves comments, pages and related records from one urlId or domain to another. \"urlId\" migrations only match the exact urlId. \"domain\" migrations find/replace the value inside every urlId and url. Poll GET /api/v1/batch-jobs/{batchJobId}: once it is done it carries per-migration results and an undoId.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final migrateAPIPagesData = MigrateAPIPagesData(); // MigrateAPIPagesData | 
+
+try {
+    final result = api_instance.migratePages(tenantId, migrateAPIPagesData);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->migratePages: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **migrateAPIPagesData** | [**MigrateAPIPagesData**](MigrateAPIPagesData.md)|  | 
+
+### Return type
+
+[**QueuePageMigrationJobAPIResponse**](QueuePageMigrationJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **patchDomainConfig**
 > PatchDomainConfigResponse patchDomainConfig(tenantId, domainToUpdate, patchDomainConfigParams)
 
@@ -4571,6 +5448,57 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **patchPoll**
+> SavePollResponse patchPoll(tenantId, commentId, commentPollPatch)
+
+
+
+Edit a poll in place, keeping its tallies: change the question, relabel an option, close or reopen it, or change who may see the voters. Options are addressed by id - to add, remove or reorder them, PUT the full list.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final commentId = commentId_example; // String | 
+final commentPollPatch = CommentPollPatch(); // CommentPollPatch | 
+
+try {
+    final result = api_instance.patchPoll(tenantId, commentId, commentPollPatch);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->patchPoll: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **commentId** | **String**|  | 
+ **commentPollPatch** | [**CommentPollPatch**](CommentPollPatch.md)|  | 
+
+### Return type
+
+[**SavePollResponse**](SavePollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **patchSSOUser**
 > PatchSSOUserAPIResponse patchSSOUser(tenantId, id, updateAPISSOUserData, updateComments)
 
@@ -4659,6 +5587,59 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**PutDomainConfigResponse**](PutDomainConfigResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **putPoll**
+> SavePollResponse putPoll(tenantId, commentId, commentPollPutInput, replaceVotes)
+
+
+
+Attach a poll to a comment, or set the full state of the poll it already has.  Options are matched by id: an option sent with the id of an existing option keeps its votes (and takes the new label and position), an option sent without an id is added, and existing options left out of the list are removed along with the votes cast on them.  Keeping no existing option ids on a poll that has votes deletes all of them, so that needs replaceVotes=true.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final commentId = commentId_example; // String | 
+final commentPollPutInput = CommentPollPutInput(); // CommentPollPutInput | 
+final replaceVotes = true; // bool | 
+
+try {
+    final result = api_instance.putPoll(tenantId, commentId, commentPollPutInput, replaceVotes);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->putPoll: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **commentId** | **String**|  | 
+ **commentPollPutInput** | [**CommentPollPutInput**](CommentPollPutInput.md)|  | 
+ **replaceVotes** | **bool**|  | [optional] 
+
+### Return type
+
+[**SavePollResponse**](SavePollResponse.md)
 
 ### Authorization
 
@@ -5171,6 +6152,55 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**FlagCommentResponse**](FlagCommentResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **undoPageMigrations**
+> QueuePageMigrationJobAPIResponse undoPageMigrations(tenantId, undoId)
+
+
+
+Queues a batch job that reverses every migration from one migrate-pages job, newest first. Available for 90 days. Records changed since the migration are left alone, so a later edit is never overwritten. Poll GET /api/v1/batch-jobs/{batchJobId} for the restored/skipped counts.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+// TODO Configure API key authorization: api_key
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('api_key').apiKeyPrefix = 'Bearer';
+
+final api_instance = DefaultApi();
+final tenantId = tenantId_example; // String | 
+final undoId = undoId_example; // String | 
+
+try {
+    final result = api_instance.undoPageMigrations(tenantId, undoId);
+    print(result);
+} catch (e) {
+    print('Exception when calling DefaultApi->undoPageMigrations: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **undoId** | **String**|  | 
+
+### Return type
+
+[**QueuePageMigrationJobAPIResponse**](QueuePageMigrationJobAPIResponse.md)
 
 ### Authorization
 

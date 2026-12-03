@@ -26,6 +26,9 @@ class UpdateQuestionConfigBody {
     this.customOptions = const [],
     this.subQuestionIds = const [],
     this.alwaysShowSubQuestions,
+    this.subQuestionConditions = const [],
+    this.commentBoxCondition,
+    this.commentBoxPrompt,
     this.reportingOrder,
   });
 
@@ -53,6 +56,7 @@ class UpdateQuestionConfigBody {
   ///
   String? helpText;
 
+  /// One of nps, slider, star, thumbs, choice, multi, emoji, scale.
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
   /// does not include a default value (using the "default:" property), however, the generated
@@ -109,7 +113,7 @@ class UpdateQuestionConfigBody {
   ///
   String? labelPositive;
 
-  List<QuestionConfigCustomOptionsInner> customOptions;
+  List<CreateQuestionConfigBodyCustomOptionsInner> customOptions;
 
   List<String> subQuestionIds;
 
@@ -120,6 +124,24 @@ class UpdateQuestionConfigBody {
   /// Consider adding a "default:" property in the specification file to hide this note.
   ///
   bool? alwaysShowSubQuestions;
+
+  List<SubQuestionCondition> subQuestionConditions;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  QuestionCondition? commentBoxCondition;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? commentBoxPrompt;
 
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
@@ -144,6 +166,9 @@ class UpdateQuestionConfigBody {
       _deepEquality.equals(other.customOptions, customOptions) &&
       _deepEquality.equals(other.subQuestionIds, subQuestionIds) &&
       other.alwaysShowSubQuestions == alwaysShowSubQuestions &&
+      _deepEquality.equals(other.subQuestionConditions, subQuestionConditions) &&
+      other.commentBoxCondition == commentBoxCondition &&
+      other.commentBoxPrompt == commentBoxPrompt &&
       other.reportingOrder == reportingOrder;
   
 
@@ -163,11 +188,14 @@ class UpdateQuestionConfigBody {
       (customOptions.hashCode) +
       (subQuestionIds.hashCode) +
       (alwaysShowSubQuestions == null ? 0 : alwaysShowSubQuestions!.hashCode) +
+      (subQuestionConditions.hashCode) +
+      (commentBoxCondition == null ? 0 : commentBoxCondition!.hashCode) +
+      (commentBoxPrompt == null ? 0 : commentBoxPrompt!.hashCode) +
       (reportingOrder == null ? 0 : reportingOrder!.hashCode);
   
 
   @override
-  String toString() => 'UpdateQuestionConfigBody[name=$name, question=$question, helpText=$helpText, type=$type, numStars=$numStars, min=$min, max=$max, defaultValue=$defaultValue, labelNegative=$labelNegative, labelPositive=$labelPositive, customOptions=$customOptions, subQuestionIds=$subQuestionIds, alwaysShowSubQuestions=$alwaysShowSubQuestions, reportingOrder=$reportingOrder]';
+  String toString() => 'UpdateQuestionConfigBody[name=$name, question=$question, helpText=$helpText, type=$type, numStars=$numStars, min=$min, max=$max, defaultValue=$defaultValue, labelNegative=$labelNegative, labelPositive=$labelPositive, customOptions=$customOptions, subQuestionIds=$subQuestionIds, alwaysShowSubQuestions=$alwaysShowSubQuestions, subQuestionConditions=$subQuestionConditions, commentBoxCondition=$commentBoxCondition, commentBoxPrompt=$commentBoxPrompt, reportingOrder=$reportingOrder]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -228,6 +256,17 @@ class UpdateQuestionConfigBody {
     } else {
       json[r'alwaysShowSubQuestions'] = null;
     }
+      json[r'subQuestionConditions'] = this.subQuestionConditions;
+    if (this.commentBoxCondition != null) {
+      json[r'commentBoxCondition'] = this.commentBoxCondition;
+    } else {
+      json[r'commentBoxCondition'] = null;
+    }
+    if (this.commentBoxPrompt != null) {
+      json[r'commentBoxPrompt'] = this.commentBoxPrompt;
+    } else {
+      json[r'commentBoxPrompt'] = null;
+    }
     if (this.reportingOrder != null) {
       json[r'reportingOrder'] = this.reportingOrder;
     } else {
@@ -261,11 +300,14 @@ class UpdateQuestionConfigBody {
         defaultValue: mapValueOfType<double>(json, r'defaultValue'),
         labelNegative: mapValueOfType<String>(json, r'labelNegative'),
         labelPositive: mapValueOfType<String>(json, r'labelPositive'),
-        customOptions: QuestionConfigCustomOptionsInner.listFromJson(json[r'customOptions']),
+        customOptions: CreateQuestionConfigBodyCustomOptionsInner.listFromJson(json[r'customOptions']),
         subQuestionIds: json[r'subQuestionIds'] is Iterable
             ? (json[r'subQuestionIds'] as Iterable).cast<String>().toList(growable: false)
             : const [],
         alwaysShowSubQuestions: mapValueOfType<bool>(json, r'alwaysShowSubQuestions'),
+        subQuestionConditions: SubQuestionCondition.listFromJson(json[r'subQuestionConditions']),
+        commentBoxCondition: QuestionCondition.fromJson(json[r'commentBoxCondition']),
+        commentBoxPrompt: mapValueOfType<String>(json, r'commentBoxPrompt'),
         reportingOrder: mapValueOfType<double>(json, r'reportingOrder'),
       );
     }

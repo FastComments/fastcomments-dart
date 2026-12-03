@@ -10,16 +10,16 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **username** | **String** |  | 
-**websiteUrl** | **String** |  | 
-**email** | **String** |  | 
-**signUpDate** | **int** |  | 
-**createdFromUrlId** | **String** |  | 
-**loginCount** | **int** |  | 
-**avatarSrc** | **String** |  | 
-**optedInNotifications** | **bool** |  | 
-**optedInSubscriptionNotifications** | **bool** |  | 
-**displayLabel** | **String** |  | 
-**displayName** | **String** |  | 
+**websiteUrl** | **String** |  | [optional] 
+**email** | **String** |  | [optional] 
+**signUpDate** | **int** |  | [optional] 
+**createdFromUrlId** | **String** |  | [optional] 
+**loginCount** | **int** |  | [optional] 
+**avatarSrc** | **String** |  | [optional] 
+**optedInNotifications** | **bool** |  | [optional] 
+**optedInSubscriptionNotifications** | **bool** |  | [optional] 
+**displayLabel** | **String** |  | [optional] 
+**displayName** | **String** |  | [optional] 
 **isAccountOwner** | **bool** |  | [optional] 
 **isAdminAdmin** | **bool** |  | [optional] 
 **isCommentModeratorAdmin** | **bool** |  | [optional] 

@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // List<FeedPost> feedPosts (default value: const [])
+    // List<APIFeedPost> feedPosts (default value: const [])
     test('to test the property `feedPosts`', () async {
       // TODO
     });

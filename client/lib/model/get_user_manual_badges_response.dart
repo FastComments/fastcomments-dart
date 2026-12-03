@@ -17,7 +17,7 @@ class GetUserManualBadgesResponse {
     required this.status,
   });
 
-  List<UserBadge> badges;
+  List<ModerationUserBadge> badges;
 
   APIStatus status;
 
@@ -63,7 +63,7 @@ class GetUserManualBadgesResponse {
       }());
 
       return GetUserManualBadgesResponse(
-        badges: UserBadge.listFromJson(json[r'badges']),
+        badges: ModerationUserBadge.listFromJson(json[r'badges']),
         status: APIStatus.fromJson(json[r'status'])!,
       );
     }

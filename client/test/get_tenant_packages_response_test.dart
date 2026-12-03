@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // List<TenantPackage> tenantPackages (default value: const [])
+    // List<APITenantPackage> tenantPackages (default value: const [])
     test('to test the property `tenantPackages`', () async {
       // TODO
     });

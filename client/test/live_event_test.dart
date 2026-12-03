@@ -66,6 +66,16 @@ void main() {
       // TODO
     });
 
+    // String commentId
+    test('to test the property `commentId`', () async {
+      // TODO
+    });
+
+    // CommentPollUpdate poll
+    test('to test the property `poll`', () async {
+      // TODO
+    });
+
     // LiveEventExtraInfo extraInfo
     test('to test the property `extraInfo`', () async {
       // TODO

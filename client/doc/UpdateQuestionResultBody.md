@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **anonUserId** | **String** |  | [optional] 
 **userId** | **String** |  | [optional] 
 **value** | **double** |  | [optional] 
+**values** | **List<double>** | Selected option indexes for multi-choice questions. | [optional] [default to const []]
 **commentId** | **String** |  | [optional] 
 **questionId** | **String** |  | [optional] 
 **meta** | [**List<MetaItem>**](MetaItem.md) |  | [optional] [default to const []]

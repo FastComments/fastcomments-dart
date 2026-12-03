@@ -9,7 +9,7 @@ import 'package:fastcomments_dart/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**APIStatus**](APIStatus.md) |  | 
-**hashTag** | [**TenantHashTag**](TenantHashTag.md) |  | [optional] 
+**hashTag** | [**APIHashTag**](APIHashTag.md) |  | [optional] 
 **reason** | **String** |  | [optional] 
 **code** | **String** |  | [optional] 
 **secondaryCode** | **String** |  | [optional] 

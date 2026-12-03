@@ -31,6 +31,7 @@ void main() {
       // TODO
     });
 
+    // One of nps, slider, star, thumbs, choice, multi, emoji, scale.
     // String type
     test('to test the property `type`', () async {
       // TODO
@@ -66,7 +67,7 @@ void main() {
       // TODO
     });
 
-    // List<QuestionConfigCustomOptionsInner> customOptions (default value: const [])
+    // List<CreateQuestionConfigBodyCustomOptionsInner> customOptions (default value: const [])
     test('to test the property `customOptions`', () async {
       // TODO
     });
@@ -78,6 +79,21 @@ void main() {
 
     // bool alwaysShowSubQuestions
     test('to test the property `alwaysShowSubQuestions`', () async {
+      // TODO
+    });
+
+    // List<SubQuestionCondition> subQuestionConditions (default value: const [])
+    test('to test the property `subQuestionConditions`', () async {
+      // TODO
+    });
+
+    // QuestionCondition commentBoxCondition
+    test('to test the property `commentBoxCondition`', () async {
+      // TODO
+    });
+
+    // String commentBoxPrompt
+    test('to test the property `commentBoxPrompt`', () async {
       // TODO
     });
 

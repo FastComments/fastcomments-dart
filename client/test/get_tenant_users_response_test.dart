@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // List<User> tenantUsers (default value: const [])
+    // List<APITenantUser> tenantUsers (default value: const [])
     test('to test the property `tenantUsers`', () async {
       // TODO
     });

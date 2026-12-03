@@ -23,6 +23,8 @@ class LiveEvent {
     this.vote,
     this.comment,
     this.feedPost,
+    this.commentId,
+    this.poll,
     this.extraInfo,
     this.config,
     this.isClosed,
@@ -106,6 +108,22 @@ class LiveEvent {
   /// source code must fall back to having a nullable type.
   /// Consider adding a "default:" property in the specification file to hide this note.
   ///
+  String? commentId;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CommentPollUpdate? poll;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
   LiveEventExtraInfo? extraInfo;
 
   ///
@@ -150,6 +168,8 @@ class LiveEvent {
       other.vote == vote &&
       other.comment == comment &&
       other.feedPost == feedPost &&
+      other.commentId == commentId &&
+      other.poll == poll &&
       other.extraInfo == extraInfo &&
       other.config == config &&
       other.isClosed == isClosed &&
@@ -172,6 +192,8 @@ class LiveEvent {
       (vote == null ? 0 : vote!.hashCode) +
       (comment == null ? 0 : comment!.hashCode) +
       (feedPost == null ? 0 : feedPost!.hashCode) +
+      (commentId == null ? 0 : commentId!.hashCode) +
+      (poll == null ? 0 : poll!.hashCode) +
       (extraInfo == null ? 0 : extraInfo!.hashCode) +
       (config == null ? 0 : config!.hashCode) +
       (isClosed == null ? 0 : isClosed!.hashCode) +
@@ -182,7 +204,7 @@ class LiveEvent {
   
 
   @override
-  String toString() => 'LiveEvent[type=$type, timestamp=$timestamp, ts=$ts, broadcastId=$broadcastId, userId=$userId, badges=$badges, notification=$notification, vote=$vote, comment=$comment, feedPost=$feedPost, extraInfo=$extraInfo, config=$config, isClosed=$isClosed, uj=$uj, ul=$ul, sc=$sc, changes=$changes]';
+  String toString() => 'LiveEvent[type=$type, timestamp=$timestamp, ts=$ts, broadcastId=$broadcastId, userId=$userId, badges=$badges, notification=$notification, vote=$vote, comment=$comment, feedPost=$feedPost, commentId=$commentId, poll=$poll, extraInfo=$extraInfo, config=$config, isClosed=$isClosed, uj=$uj, ul=$ul, sc=$sc, changes=$changes]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -227,6 +249,16 @@ class LiveEvent {
       json[r'feedPost'] = this.feedPost;
     } else {
       json[r'feedPost'] = null;
+    }
+    if (this.commentId != null) {
+      json[r'commentId'] = this.commentId;
+    } else {
+      json[r'commentId'] = null;
+    }
+    if (this.poll != null) {
+      json[r'poll'] = this.poll;
+    } else {
+      json[r'poll'] = null;
     }
     if (this.extraInfo != null) {
       json[r'extraInfo'] = this.extraInfo;
@@ -281,6 +313,8 @@ class LiveEvent {
         vote: PubSubVote.fromJson(json[r'vote']),
         comment: PubSubComment.fromJson(json[r'comment']),
         feedPost: FeedPost.fromJson(json[r'feedPost']),
+        commentId: mapValueOfType<String>(json, r'commentId'),
+        poll: CommentPollUpdate.fromJson(json[r'poll']),
         extraInfo: LiveEventExtraInfo.fromJson(json[r'extraInfo']),
         config: mapValueOfType<Object>(json, r'config'),
         isClosed: mapValueOfType<bool>(json, r'isClosed'),

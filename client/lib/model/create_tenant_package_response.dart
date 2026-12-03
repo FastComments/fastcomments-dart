@@ -19,7 +19,7 @@ class CreateTenantPackageResponse {
 
   APIStatus status;
 
-  TenantPackage tenantPackage;
+  APITenantPackage tenantPackage;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateTenantPackageResponse &&
@@ -64,7 +64,7 @@ class CreateTenantPackageResponse {
 
       return CreateTenantPackageResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        tenantPackage: TenantPackage.fromJson(json[r'tenantPackage'])!,
+        tenantPackage: APITenantPackage.fromJson(json[r'tenantPackage'])!,
       );
     }
     return null;

@@ -19,7 +19,7 @@ class GetHashTagsResponse {
 
   APIStatus status;
 
-  List<TenantHashTag> hashTags;
+  List<APIHashTag> hashTags;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetHashTagsResponse &&
@@ -64,7 +64,7 @@ class GetHashTagsResponse {
 
       return GetHashTagsResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        hashTags: TenantHashTag.listFromJson(json[r'hashTags']),
+        hashTags: APIHashTag.listFromJson(json[r'hashTags']),
       );
     }
     return null;

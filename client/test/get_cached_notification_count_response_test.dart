@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // UserNotificationCount data
+    // APIUserNotificationCount data
     test('to test the property `data`', () async {
       // TODO
     });

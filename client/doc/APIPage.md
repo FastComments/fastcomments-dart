@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **rootCommentCount** | **int** |  | 
 **commentCount** | **int** |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
-**title** | **String** |  | 
+**title** | **String** |  | [optional] 
 **url** | **String** |  | [optional] 
 **urlId** | **String** |  | 
 **id** | **String** |  | 

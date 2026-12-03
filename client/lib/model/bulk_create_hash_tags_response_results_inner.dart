@@ -32,7 +32,7 @@ class BulkCreateHashTagsResponseResultsInner {
   /// source code must fall back to having a nullable type.
   /// Consider adding a "default:" property in the specification file to hide this note.
   ///
-  TenantHashTag? hashTag;
+  APIHashTag? hashTag;
 
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
@@ -184,7 +184,7 @@ class BulkCreateHashTagsResponseResultsInner {
 
       return BulkCreateHashTagsResponseResultsInner(
         status: APIStatus.fromJson(json[r'status'])!,
-        hashTag: TenantHashTag.fromJson(json[r'hashTag']),
+        hashTag: APIHashTag.fromJson(json[r'hashTag']),
         reason: mapValueOfType<String>(json, r'reason'),
         code: mapValueOfType<String>(json, r'code'),
         secondaryCode: mapValueOfType<String>(json, r'secondaryCode'),

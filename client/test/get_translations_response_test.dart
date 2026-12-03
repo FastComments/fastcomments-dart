@@ -16,6 +16,12 @@ void main() {
   // final instance = GetTranslationsResponse();
 
   group('test GetTranslationsResponse', () {
+    // The locale the translations were resolved for. Clients use it to set text direction.
+    // String locale
+    test('to test the property `locale`', () async {
+      // TODO
+    });
+
     // Construct a type with a set of properties K of type T
     // Map<String, String> translations (default value: const {})
     test('to test the property `translations`', () async {

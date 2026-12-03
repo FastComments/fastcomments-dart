@@ -13,9 +13,13 @@ part of openapi.api;
 class GetTranslationsResponse {
   /// Returns a new [GetTranslationsResponse] instance.
   GetTranslationsResponse({
+    required this.locale,
     this.translations = const {},
     required this.status,
   });
+
+  /// The locale the translations were resolved for. Clients use it to set text direction.
+  String locale;
 
   /// Construct a type with a set of properties K of type T
   Map<String, String> translations;
@@ -24,22 +28,25 @@ class GetTranslationsResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetTranslationsResponse &&
-    _deepEquality.equals(other.translations, translations) &&
+    other.locale == locale &&
+      _deepEquality.equals(other.translations, translations) &&
       other.status == status;
   
 
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
-    (translations.hashCode) +
+    (locale.hashCode) +
+      (translations.hashCode) +
       (status.hashCode);
   
 
   @override
-  String toString() => 'GetTranslationsResponse[translations=$translations, status=$status]';
+  String toString() => 'GetTranslationsResponse[locale=$locale, translations=$translations, status=$status]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+      json[r'locale'] = this.locale;
       json[r'translations'] = this.translations;
       json[r'status'] = this.status;
     return json;
@@ -56,6 +63,8 @@ class GetTranslationsResponse {
       // Note 1: the values aren't checked for validity beyond being non-null.
       // Note 2: this code is stripped in release mode!
       assert(() {
+        assert(json.containsKey(r'locale'), 'Required key "GetTranslationsResponse[locale]" is missing from JSON.');
+        assert(json[r'locale'] != null, 'Required key "GetTranslationsResponse[locale]" has a null value in JSON.');
         assert(json.containsKey(r'translations'), 'Required key "GetTranslationsResponse[translations]" is missing from JSON.');
         assert(json[r'translations'] != null, 'Required key "GetTranslationsResponse[translations]" has a null value in JSON.');
         assert(json.containsKey(r'status'), 'Required key "GetTranslationsResponse[status]" is missing from JSON.');
@@ -64,6 +73,7 @@ class GetTranslationsResponse {
       }());
 
       return GetTranslationsResponse(
+        locale: mapValueOfType<String>(json, r'locale')!,
         translations: mapCastOfType<String, String>(json, r'translations')!,
         status: APIStatus.fromJson(json[r'status'])!,
       );
@@ -113,6 +123,7 @@ class GetTranslationsResponse {
 
   /// The list of required keys that must be present in a JSON.
   static const requiredKeys = <String>{
+    'locale',
     'translations',
     'status',
   };

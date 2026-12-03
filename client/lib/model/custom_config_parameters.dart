@@ -19,10 +19,16 @@ class CustomConfigParameters {
     this.allowAnonFlag,
     this.allowAnonVotes,
     this.allowedLanguages = const [],
+    this.allowSimpleSSOAdmins,
+    this.autoGenerateUsername,
+    this.autoVerifySimpleSSOComments,
     this.collapseReplies,
     this.commentCountFormat,
     this.commentHTMLRenderingMode,
+    this.commentsRequireApproval,
     this.commentThreadDeleteMode,
+    this.pollCreation,
+    this.pollVoting,
     this.commenterNameFormat,
     this.countAboveToggle,
     this.customCSS,
@@ -101,6 +107,7 @@ class CustomConfigParameters {
     this.ticketMaxFileSize,
     this.ticketAutoAssignUserIds = const [],
     this.tos,
+    this.commentTranslation,
   });
 
   ///
@@ -145,6 +152,33 @@ class CustomConfigParameters {
 
   List<String>? allowedLanguages;
 
+  /// Simple SSO users on this page or domain can be admins and moderators: they keep those flags and pick them up from a matching email.
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? allowSimpleSSOAdmins;
+
+  /// Serve each new visitor a unique generated username as the prefilled defaultUsername.
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? autoGenerateUsername;
+
+  /// Comments from Simple SSO users on this page or domain are verified right away, instead of through an emailed link.
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? autoVerifySimpleSSOComments;
+
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
   /// does not include a default value (using the "default:" property), however, the generated
@@ -163,7 +197,20 @@ class CustomConfigParameters {
   ///
   CommentHTMLRenderingMode? commentHTMLRenderingMode;
 
+  /// Hold every new or edited comment on this page or domain for moderation, like the tenant-wide setting but scoped.
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? commentsRequireApproval;
+
   CommentThreadDeletionMode? commentThreadDeleteMode;
+
+  PollCreationMode? pollCreation;
+
+  PollVotingMode? pollVoting;
 
   CommenterNameFormats? commenterNameFormat;
 
@@ -688,6 +735,8 @@ class CustomConfigParameters {
   ///
   TOSConfig? tos;
 
+  CommentTranslationMode? commentTranslation;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is CustomConfigParameters &&
     other.absoluteAndRelativeDates == absoluteAndRelativeDates &&
@@ -696,10 +745,16 @@ class CustomConfigParameters {
       other.allowAnonFlag == allowAnonFlag &&
       other.allowAnonVotes == allowAnonVotes &&
       _deepEquality.equals(other.allowedLanguages, allowedLanguages) &&
+      other.allowSimpleSSOAdmins == allowSimpleSSOAdmins &&
+      other.autoGenerateUsername == autoGenerateUsername &&
+      other.autoVerifySimpleSSOComments == autoVerifySimpleSSOComments &&
       other.collapseReplies == collapseReplies &&
       other.commentCountFormat == commentCountFormat &&
       other.commentHTMLRenderingMode == commentHTMLRenderingMode &&
+      other.commentsRequireApproval == commentsRequireApproval &&
       other.commentThreadDeleteMode == commentThreadDeleteMode &&
+      other.pollCreation == pollCreation &&
+      other.pollVoting == pollVoting &&
       other.commenterNameFormat == commenterNameFormat &&
       other.countAboveToggle == countAboveToggle &&
       other.customCSS == customCSS &&
@@ -777,7 +832,8 @@ class CustomConfigParameters {
       other.ticketFileUploadsEnabled == ticketFileUploadsEnabled &&
       other.ticketMaxFileSize == ticketMaxFileSize &&
       _deepEquality.equals(other.ticketAutoAssignUserIds, ticketAutoAssignUserIds) &&
-      other.tos == tos;
+      other.tos == tos &&
+      other.commentTranslation == commentTranslation;
   
 
   @override
@@ -789,10 +845,16 @@ class CustomConfigParameters {
       (allowAnonFlag == null ? 0 : allowAnonFlag!.hashCode) +
       (allowAnonVotes == null ? 0 : allowAnonVotes!.hashCode) +
       (allowedLanguages == null ? 0 : allowedLanguages!.hashCode) +
+      (allowSimpleSSOAdmins == null ? 0 : allowSimpleSSOAdmins!.hashCode) +
+      (autoGenerateUsername == null ? 0 : autoGenerateUsername!.hashCode) +
+      (autoVerifySimpleSSOComments == null ? 0 : autoVerifySimpleSSOComments!.hashCode) +
       (collapseReplies == null ? 0 : collapseReplies!.hashCode) +
       (commentCountFormat == null ? 0 : commentCountFormat!.hashCode) +
       (commentHTMLRenderingMode == null ? 0 : commentHTMLRenderingMode!.hashCode) +
+      (commentsRequireApproval == null ? 0 : commentsRequireApproval!.hashCode) +
       (commentThreadDeleteMode == null ? 0 : commentThreadDeleteMode!.hashCode) +
+      (pollCreation == null ? 0 : pollCreation!.hashCode) +
+      (pollVoting == null ? 0 : pollVoting!.hashCode) +
       (commenterNameFormat == null ? 0 : commenterNameFormat!.hashCode) +
       (countAboveToggle == null ? 0 : countAboveToggle!.hashCode) +
       (customCSS == null ? 0 : customCSS!.hashCode) +
@@ -870,11 +932,12 @@ class CustomConfigParameters {
       (ticketFileUploadsEnabled == null ? 0 : ticketFileUploadsEnabled!.hashCode) +
       (ticketMaxFileSize == null ? 0 : ticketMaxFileSize!.hashCode) +
       (ticketAutoAssignUserIds.hashCode) +
-      (tos == null ? 0 : tos!.hashCode);
+      (tos == null ? 0 : tos!.hashCode) +
+      (commentTranslation == null ? 0 : commentTranslation!.hashCode);
   
 
   @override
-  String toString() => 'CustomConfigParameters[absoluteAndRelativeDates=$absoluteAndRelativeDates, absoluteDates=$absoluteDates, allowAnon=$allowAnon, allowAnonFlag=$allowAnonFlag, allowAnonVotes=$allowAnonVotes, allowedLanguages=$allowedLanguages, collapseReplies=$collapseReplies, commentCountFormat=$commentCountFormat, commentHTMLRenderingMode=$commentHTMLRenderingMode, commentThreadDeleteMode=$commentThreadDeleteMode, commenterNameFormat=$commenterNameFormat, countAboveToggle=$countAboveToggle, customCSS=$customCSS, defaultAvatarSrc=$defaultAvatarSrc, defaultSortDirection=$defaultSortDirection, defaultUsername=$defaultUsername, disableAutoAdminMigration=$disableAutoAdminMigration, disableAutoHashTagCreation=$disableAutoHashTagCreation, disableBlocking=$disableBlocking, disableCommenterCommentDelete=$disableCommenterCommentDelete, disableCommenterCommentEdit=$disableCommenterCommentEdit, disableEmailInputs=$disableEmailInputs, disableLiveCommenting=$disableLiveCommenting, disableNotificationBell=$disableNotificationBell, disableProfileComments=$disableProfileComments, disableProfileDirectMessages=$disableProfileDirectMessages, disableProfiles=$disableProfiles, disableSuccessMessage=$disableSuccessMessage, disableToolbar=$disableToolbar, disableUnverifiedLabel=$disableUnverifiedLabel, disableVoting=$disableVoting, enableCommenterLinks=$enableCommenterLinks, enableSearch=$enableSearch, enableSpoilers=$enableSpoilers, enableThirdPartyCookieBypass=$enableThirdPartyCookieBypass, enableViewCounts=$enableViewCounts, enableVoteList=$enableVoteList, enableWYSIWYG=$enableWYSIWYG, gifRating=$gifRating, hasDarkBackground=$hasDarkBackground, headerHTML=$headerHTML, hideAvatars=$hideAvatars, hideCommentsUnderCountTextFormat=$hideCommentsUnderCountTextFormat, imageContentProfanityLevel=$imageContentProfanityLevel, inputAfterComments=$inputAfterComments, limitCommentsByGroups=$limitCommentsByGroups, locale=$locale, maxCommentCharacterLength=$maxCommentCharacterLength, maxCommentCreatedCountPUPM=$maxCommentCreatedCountPUPM, noCustomConfig=$noCustomConfig, mentionAutoCompleteMode=$mentionAutoCompleteMode, noImageUploads=$noImageUploads, allowEmbeds=$allowEmbeds, allowedEmbedDomains=$allowedEmbedDomains, noStyles=$noStyles, pageSize=$pageSize, readonly=$readonly, noNewRootComments=$noNewRootComments, requireSSO=$requireSSO, enableFChat=$enableFChat, enableResizeHandle=$enableResizeHandle, restrictedLinkDomains=$restrictedLinkDomains, showBadgesInTopBar=$showBadgesInTopBar, showCommentSaveSuccess=$showCommentSaveSuccess, showLiveRightAway=$showLiveRightAway, showQuestion=$showQuestion, spamRules=$spamRules, ssoSecLvl=$ssoSecLvl, translations=$translations, useShowCommentsToggle=$useShowCommentsToggle, useSingleLineCommentInput=$useSingleLineCommentInput, voteStyle=$voteStyle, widgetQuestionId=$widgetQuestionId, widgetQuestionResultsStyle=$widgetQuestionResultsStyle, widgetQuestionShowBreakdown=$widgetQuestionShowBreakdown, widgetQuestionStyle=$widgetQuestionStyle, widgetQuestionWhenToSave=$widgetQuestionWhenToSave, widgetQuestionsRequired=$widgetQuestionsRequired, widgetSubQuestionVisibility=$widgetSubQuestionVisibility, wrap=$wrap, usersListLocation=$usersListLocation, usersListIncludeOffline=$usersListIncludeOffline, ticketBaseUrl=$ticketBaseUrl, ticketKBSearchEndpoint=$ticketKBSearchEndpoint, ticketFileUploadsEnabled=$ticketFileUploadsEnabled, ticketMaxFileSize=$ticketMaxFileSize, ticketAutoAssignUserIds=$ticketAutoAssignUserIds, tos=$tos]';
+  String toString() => 'CustomConfigParameters[absoluteAndRelativeDates=$absoluteAndRelativeDates, absoluteDates=$absoluteDates, allowAnon=$allowAnon, allowAnonFlag=$allowAnonFlag, allowAnonVotes=$allowAnonVotes, allowedLanguages=$allowedLanguages, allowSimpleSSOAdmins=$allowSimpleSSOAdmins, autoGenerateUsername=$autoGenerateUsername, autoVerifySimpleSSOComments=$autoVerifySimpleSSOComments, collapseReplies=$collapseReplies, commentCountFormat=$commentCountFormat, commentHTMLRenderingMode=$commentHTMLRenderingMode, commentsRequireApproval=$commentsRequireApproval, commentThreadDeleteMode=$commentThreadDeleteMode, pollCreation=$pollCreation, pollVoting=$pollVoting, commenterNameFormat=$commenterNameFormat, countAboveToggle=$countAboveToggle, customCSS=$customCSS, defaultAvatarSrc=$defaultAvatarSrc, defaultSortDirection=$defaultSortDirection, defaultUsername=$defaultUsername, disableAutoAdminMigration=$disableAutoAdminMigration, disableAutoHashTagCreation=$disableAutoHashTagCreation, disableBlocking=$disableBlocking, disableCommenterCommentDelete=$disableCommenterCommentDelete, disableCommenterCommentEdit=$disableCommenterCommentEdit, disableEmailInputs=$disableEmailInputs, disableLiveCommenting=$disableLiveCommenting, disableNotificationBell=$disableNotificationBell, disableProfileComments=$disableProfileComments, disableProfileDirectMessages=$disableProfileDirectMessages, disableProfiles=$disableProfiles, disableSuccessMessage=$disableSuccessMessage, disableToolbar=$disableToolbar, disableUnverifiedLabel=$disableUnverifiedLabel, disableVoting=$disableVoting, enableCommenterLinks=$enableCommenterLinks, enableSearch=$enableSearch, enableSpoilers=$enableSpoilers, enableThirdPartyCookieBypass=$enableThirdPartyCookieBypass, enableViewCounts=$enableViewCounts, enableVoteList=$enableVoteList, enableWYSIWYG=$enableWYSIWYG, gifRating=$gifRating, hasDarkBackground=$hasDarkBackground, headerHTML=$headerHTML, hideAvatars=$hideAvatars, hideCommentsUnderCountTextFormat=$hideCommentsUnderCountTextFormat, imageContentProfanityLevel=$imageContentProfanityLevel, inputAfterComments=$inputAfterComments, limitCommentsByGroups=$limitCommentsByGroups, locale=$locale, maxCommentCharacterLength=$maxCommentCharacterLength, maxCommentCreatedCountPUPM=$maxCommentCreatedCountPUPM, noCustomConfig=$noCustomConfig, mentionAutoCompleteMode=$mentionAutoCompleteMode, noImageUploads=$noImageUploads, allowEmbeds=$allowEmbeds, allowedEmbedDomains=$allowedEmbedDomains, noStyles=$noStyles, pageSize=$pageSize, readonly=$readonly, noNewRootComments=$noNewRootComments, requireSSO=$requireSSO, enableFChat=$enableFChat, enableResizeHandle=$enableResizeHandle, restrictedLinkDomains=$restrictedLinkDomains, showBadgesInTopBar=$showBadgesInTopBar, showCommentSaveSuccess=$showCommentSaveSuccess, showLiveRightAway=$showLiveRightAway, showQuestion=$showQuestion, spamRules=$spamRules, ssoSecLvl=$ssoSecLvl, translations=$translations, useShowCommentsToggle=$useShowCommentsToggle, useSingleLineCommentInput=$useSingleLineCommentInput, voteStyle=$voteStyle, widgetQuestionId=$widgetQuestionId, widgetQuestionResultsStyle=$widgetQuestionResultsStyle, widgetQuestionShowBreakdown=$widgetQuestionShowBreakdown, widgetQuestionStyle=$widgetQuestionStyle, widgetQuestionWhenToSave=$widgetQuestionWhenToSave, widgetQuestionsRequired=$widgetQuestionsRequired, widgetSubQuestionVisibility=$widgetSubQuestionVisibility, wrap=$wrap, usersListLocation=$usersListLocation, usersListIncludeOffline=$usersListIncludeOffline, ticketBaseUrl=$ticketBaseUrl, ticketKBSearchEndpoint=$ticketKBSearchEndpoint, ticketFileUploadsEnabled=$ticketFileUploadsEnabled, ticketMaxFileSize=$ticketMaxFileSize, ticketAutoAssignUserIds=$ticketAutoAssignUserIds, tos=$tos, commentTranslation=$commentTranslation]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -908,6 +971,21 @@ class CustomConfigParameters {
     } else {
       json[r'allowedLanguages'] = null;
     }
+    if (this.allowSimpleSSOAdmins != null) {
+      json[r'allowSimpleSSOAdmins'] = this.allowSimpleSSOAdmins;
+    } else {
+      json[r'allowSimpleSSOAdmins'] = null;
+    }
+    if (this.autoGenerateUsername != null) {
+      json[r'autoGenerateUsername'] = this.autoGenerateUsername;
+    } else {
+      json[r'autoGenerateUsername'] = null;
+    }
+    if (this.autoVerifySimpleSSOComments != null) {
+      json[r'autoVerifySimpleSSOComments'] = this.autoVerifySimpleSSOComments;
+    } else {
+      json[r'autoVerifySimpleSSOComments'] = null;
+    }
     if (this.collapseReplies != null) {
       json[r'collapseReplies'] = this.collapseReplies;
     } else {
@@ -923,10 +1001,25 @@ class CustomConfigParameters {
     } else {
       json[r'commentHTMLRenderingMode'] = null;
     }
+    if (this.commentsRequireApproval != null) {
+      json[r'commentsRequireApproval'] = this.commentsRequireApproval;
+    } else {
+      json[r'commentsRequireApproval'] = null;
+    }
     if (this.commentThreadDeleteMode != null) {
       json[r'commentThreadDeleteMode'] = this.commentThreadDeleteMode;
     } else {
       json[r'commentThreadDeleteMode'] = null;
+    }
+    if (this.pollCreation != null) {
+      json[r'pollCreation'] = this.pollCreation;
+    } else {
+      json[r'pollCreation'] = null;
+    }
+    if (this.pollVoting != null) {
+      json[r'pollVoting'] = this.pollVoting;
+    } else {
+      json[r'pollVoting'] = null;
     }
     if (this.commenterNameFormat != null) {
       json[r'commenterNameFormat'] = this.commenterNameFormat;
@@ -1310,6 +1403,11 @@ class CustomConfigParameters {
     } else {
       json[r'tos'] = null;
     }
+    if (this.commentTranslation != null) {
+      json[r'commentTranslation'] = this.commentTranslation;
+    } else {
+      json[r'commentTranslation'] = null;
+    }
     return json;
   }
 
@@ -1336,10 +1434,16 @@ class CustomConfigParameters {
         allowedLanguages: json[r'allowedLanguages'] is Iterable
             ? (json[r'allowedLanguages'] as Iterable).cast<String>().toList(growable: false)
             : const [],
+        allowSimpleSSOAdmins: mapValueOfType<bool>(json, r'allowSimpleSSOAdmins'),
+        autoGenerateUsername: mapValueOfType<bool>(json, r'autoGenerateUsername'),
+        autoVerifySimpleSSOComments: mapValueOfType<bool>(json, r'autoVerifySimpleSSOComments'),
         collapseReplies: mapValueOfType<bool>(json, r'collapseReplies'),
         commentCountFormat: mapValueOfType<String>(json, r'commentCountFormat'),
         commentHTMLRenderingMode: CommentHTMLRenderingMode.fromJson(json[r'commentHTMLRenderingMode']),
+        commentsRequireApproval: mapValueOfType<bool>(json, r'commentsRequireApproval'),
         commentThreadDeleteMode: CommentThreadDeletionMode.fromJson(json[r'commentThreadDeleteMode']),
+        pollCreation: PollCreationMode.fromJson(json[r'pollCreation']),
+        pollVoting: PollVotingMode.fromJson(json[r'pollVoting']),
         commenterNameFormat: CommenterNameFormats.fromJson(json[r'commenterNameFormat']),
         countAboveToggle: mapValueOfType<int>(json, r'countAboveToggle'),
         customCSS: mapValueOfType<String>(json, r'customCSS'),
@@ -1424,6 +1528,7 @@ class CustomConfigParameters {
             ? (json[r'ticketAutoAssignUserIds'] as Iterable).cast<String>().toList(growable: false)
             : const [],
         tos: TOSConfig.fromJson(json[r'tos']),
+        commentTranslation: CommentTranslationMode.fromJson(json[r'commentTranslation']),
       );
     }
     return null;

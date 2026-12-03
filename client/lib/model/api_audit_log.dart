@@ -25,6 +25,10 @@ class APIAuditLog {
     this.description,
     this.serverStartDate,
     this.objectDetails,
+    this.targetId,
+    this.targetLabel,
+    this.ua,
+    this.sIdHashed,
   });
 
   String id;
@@ -63,12 +67,6 @@ class APIAuditLog {
   ///
   DateTime? when_;
 
-  ///
-  /// Please note: This property should have been non-nullable! Since the specification file
-  /// does not include a default value (using the "default:" property), however, the generated
-  /// source code must fall back to having a nullable type.
-  /// Consider adding a "default:" property in the specification file to hide this note.
-  ///
   String? description;
 
   ///
@@ -81,6 +79,38 @@ class APIAuditLog {
 
   /// Construct a type with a set of properties K of type T
   Map<String, Object>? objectDetails;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? targetId;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? targetLabel;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? ua;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? sIdHashed;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is APIAuditLog &&
@@ -95,7 +125,11 @@ class APIAuditLog {
       other.when_ == when_ &&
       other.description == description &&
       other.serverStartDate == serverStartDate &&
-      _deepEquality.equals(other.objectDetails, objectDetails);
+      _deepEquality.equals(other.objectDetails, objectDetails) &&
+      other.targetId == targetId &&
+      other.targetLabel == targetLabel &&
+      other.ua == ua &&
+      other.sIdHashed == sIdHashed;
   
 
   @override
@@ -112,15 +146,19 @@ class APIAuditLog {
       (when_ == null ? 0 : when_!.hashCode) +
       (description == null ? 0 : description!.hashCode) +
       (serverStartDate == null ? 0 : serverStartDate!.hashCode) +
-      (objectDetails == null ? 0 : objectDetails!.hashCode);
+      (objectDetails == null ? 0 : objectDetails!.hashCode) +
+      (targetId == null ? 0 : targetId!.hashCode) +
+      (targetLabel == null ? 0 : targetLabel!.hashCode) +
+      (ua == null ? 0 : ua!.hashCode) +
+      (sIdHashed == null ? 0 : sIdHashed!.hashCode);
   
 
   @override
-  String toString() => 'APIAuditLog[id=$id, userId=$userId, username=$username, resourceName=$resourceName, crudType=$crudType, from=$from, url=$url, ip=$ip, when_=$when_, description=$description, serverStartDate=$serverStartDate, objectDetails=$objectDetails]';
+  String toString() => 'APIAuditLog[id=$id, userId=$userId, username=$username, resourceName=$resourceName, crudType=$crudType, from=$from, url=$url, ip=$ip, when_=$when_, description=$description, serverStartDate=$serverStartDate, objectDetails=$objectDetails, targetId=$targetId, targetLabel=$targetLabel, ua=$ua, sIdHashed=$sIdHashed]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'_id'] = this.id;
+      json[r'id'] = this.id;
     if (this.userId != null) {
       json[r'userId'] = this.userId;
     } else {
@@ -168,6 +206,26 @@ class APIAuditLog {
     } else {
       json[r'objectDetails'] = null;
     }
+    if (this.targetId != null) {
+      json[r'targetId'] = this.targetId;
+    } else {
+      json[r'targetId'] = null;
+    }
+    if (this.targetLabel != null) {
+      json[r'targetLabel'] = this.targetLabel;
+    } else {
+      json[r'targetLabel'] = null;
+    }
+    if (this.ua != null) {
+      json[r'ua'] = this.ua;
+    } else {
+      json[r'ua'] = null;
+    }
+    if (this.sIdHashed != null) {
+      json[r'sIdHashed'] = this.sIdHashed;
+    } else {
+      json[r'sIdHashed'] = null;
+    }
     return json;
   }
 
@@ -182,8 +240,8 @@ class APIAuditLog {
       // Note 1: the values aren't checked for validity beyond being non-null.
       // Note 2: this code is stripped in release mode!
       assert(() {
-        assert(json.containsKey(r'_id'), 'Required key "APIAuditLog[_id]" is missing from JSON.');
-        assert(json[r'_id'] != null, 'Required key "APIAuditLog[_id]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "APIAuditLog[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "APIAuditLog[id]" has a null value in JSON.');
         assert(json.containsKey(r'resourceName'), 'Required key "APIAuditLog[resourceName]" is missing from JSON.');
         assert(json[r'resourceName'] != null, 'Required key "APIAuditLog[resourceName]" has a null value in JSON.');
         assert(json.containsKey(r'crudType'), 'Required key "APIAuditLog[crudType]" is missing from JSON.');
@@ -192,7 +250,7 @@ class APIAuditLog {
       }());
 
       return APIAuditLog(
-        id: mapValueOfType<String>(json, r'_id')!,
+        id: mapValueOfType<String>(json, r'id')!,
         userId: mapValueOfType<String>(json, r'userId'),
         username: mapValueOfType<String>(json, r'username'),
         resourceName: mapValueOfType<String>(json, r'resourceName')!,
@@ -204,6 +262,10 @@ class APIAuditLog {
         description: mapValueOfType<String>(json, r'description'),
         serverStartDate: mapDateTime(json, r'serverStartDate', r''),
         objectDetails: mapCastOfType<String, Object>(json, r'objectDetails'),
+        targetId: mapValueOfType<String>(json, r'targetId'),
+        targetLabel: mapValueOfType<String>(json, r'targetLabel'),
+        ua: mapValueOfType<String>(json, r'ua'),
+        sIdHashed: mapValueOfType<String>(json, r'sIdHashed'),
       );
     }
     return null;
@@ -251,7 +313,7 @@ class APIAuditLog {
 
   /// The list of required keys that must be present in a JSON.
   static const requiredKeys = <String>{
-    '_id',
+    'id',
     'resourceName',
     'crudType',
   };

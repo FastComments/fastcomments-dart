@@ -161,6 +161,11 @@ void main() {
       // TODO
     });
 
+    // CommentPoll poll
+    test('to test the property `poll`', () async {
+      // TODO
+    });
+
     // int flagCount
     test('to test the property `flagCount`', () async {
       // TODO

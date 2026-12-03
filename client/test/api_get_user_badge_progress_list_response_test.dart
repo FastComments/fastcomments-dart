@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // List<UserBadgeProgress> userBadgeProgresses (default value: const [])
+    // List<APIUserBadgeProgress> userBadgeProgresses (default value: const [])
     test('to test the property `userBadgeProgresses`', () async {
       // TODO
     });

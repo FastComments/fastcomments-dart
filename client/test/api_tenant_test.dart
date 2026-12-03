@@ -141,6 +141,11 @@ void main() {
       // TODO
     });
 
+    // bool hasDebranding
+    test('to test the property `hasDebranding`', () async {
+      // TODO
+    });
+
     // double flexLastBilledAmount
     test('to test the property `flexLastBilledAmount`', () async {
       // TODO

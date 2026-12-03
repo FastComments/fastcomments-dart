@@ -16,6 +16,12 @@ void main() {
   // final instance = GetV1PageLikes();
 
   group('test GetV1PageLikes', () {
+    // Most recent first. Present when includeUserInfo is passed. Capped at 100 reacts.
+    // List<PageReactUser> users (default value: const [])
+    test('to test the property `users`', () async {
+      // TODO
+    });
+
     // String urlIdWS
     test('to test the property `urlIdWS`', () async {
       // TODO

@@ -27,7 +27,7 @@ void main() {
       // TODO
     });
 
-    //Future<SaveCommentsResponseWithPresence> createCommentPublic(String tenantId, String urlId, String broadcastId, CommentData commentData, { String sessionId, String sso }) async
+    //Future<SaveCommentsResponseWithPresence> createCommentPublic(String tenantId, String urlId, String broadcastId, CommentData commentData, { String sessionId, String sso, String locale }) async
     test('test createCommentPublic', () async {
       // TODO
     });
@@ -37,12 +37,12 @@ void main() {
       // TODO
     });
 
-    //Future<CreateV1PageReact> createV1PageReact(String tenantId, String urlId, { String title }) async
+    //Future<CreateV1PageReact> createV1PageReact(String tenantId, String urlId, { String title, String sso }) async
     test('test createV1PageReact', () async {
       // TODO
     });
 
-    //Future<CreateV1PageReact> createV2PageReact(String tenantId, String urlId, String id, { String title }) async
+    //Future<CreateV1PageReact> createV2PageReact(String tenantId, String urlId, String id, { String title, String sso }) async
     test('test createV2PageReact', () async {
       // TODO
     });
@@ -62,12 +62,12 @@ void main() {
       // TODO
     });
 
-    //Future<CreateV1PageReact> deleteV1PageReact(String tenantId, String urlId) async
+    //Future<CreateV1PageReact> deleteV1PageReact(String tenantId, String urlId, { String sso }) async
     test('test deleteV1PageReact', () async {
       // TODO
     });
 
-    //Future<CreateV1PageReact> deleteV2PageReact(String tenantId, String urlId, String id) async
+    //Future<CreateV1PageReact> deleteV2PageReact(String tenantId, String urlId, String id, { String sso }) async
     test('test deleteV2PageReact', () async {
       // TODO
     });
@@ -94,7 +94,7 @@ void main() {
 
     //  req tenantId urlId
     //
-    //Future<GetCommentsResponseWithPresencePublicComment> getCommentsPublic(String tenantId, String urlId, { int page, SortDirections direction, String sso, int skip, int skipChildren, int limit, int limitChildren, bool countChildren, String fetchPageForCommentId, bool includeConfig, bool countAll, bool includei10n, String locale, String modules, bool isCrawler, bool includeNotificationCount, bool asTree, int maxTreeDepth, bool useFullTranslationIds, String parentId, String searchText, List<String> hashTags, String userId, String customConfigStr, String afterCommentId, String beforeCommentId }) async
+    //Future<GetCommentsResponseWithPresencePublicComment> getCommentsPublic(String tenantId, String urlId, { int page, SortDirections direction, String sso, int skip, int skipChildren, int limit, int limitChildren, bool countChildren, String fetchPageForCommentId, bool includeConfig, bool countAll, bool includei10n, String locale, String modules, bool isCrawler, bool includeNotificationCount, bool asTree, int maxTreeDepth, bool useFullTranslationIds, String parentId, String searchText, List<String> hashTags, String userId, String customConfigStr, String afterCommentId, String beforeCommentId, String questionId, int questionValue }) async
     test('test getCommentsPublic', () async {
       // TODO
     });
@@ -161,6 +161,13 @@ void main() {
       // TODO
     });
 
+    // Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+    //
+    //Future<GetPollVoterNamesSuccessResponse> getPollVoters(String tenantId, String commentId, { String urlId, int page, String search, String sso }) async
+    test('test getPollVoters', () async {
+      // TODO
+    });
+
     //Future<GetTranslationsResponse> getTranslations(String namespace, String component, { String locale, bool useFullTranslationIds }) async
     test('test getTranslations', () async {
       // TODO
@@ -193,17 +200,17 @@ void main() {
       // TODO
     });
 
-    //Future<GetV1PageLikes> getV1PageLikes(String tenantId, String urlId) async
+    //Future<GetV1PageLikes> getV1PageLikes(String tenantId, String urlId, { String sso, PageReactIncludeUserInfo includeUserInfo }) async
     test('test getV1PageLikes', () async {
       // TODO
     });
 
-    //Future<GetV2PageReactUsersResponse> getV2PageReactUsers(String tenantId, String urlId, String id) async
+    //Future<GetV2PageReactUsersResponse> getV2PageReactUsers(String tenantId, String urlId, String id, { String sso }) async
     test('test getV2PageReactUsers', () async {
       // TODO
     });
 
-    //Future<GetV2PageReacts> getV2PageReacts(String tenantId, String urlId) async
+    //Future<GetV2PageReacts> getV2PageReacts(String tenantId, String urlId, { String sso, PageReactIncludeUserInfo includeUserInfo }) async
     test('test getV2PageReacts', () async {
       // TODO
     });
@@ -245,6 +252,13 @@ void main() {
 
     //Future<PublicAPISetCommentTextResponse> setCommentText(String tenantId, String commentId, String broadcastId, CommentTextUpdateRequest commentTextUpdateRequest, { String editKey, String sso }) async
     test('test setCommentText', () async {
+      // TODO
+    });
+
+    // Translates the given comments into the widget locale. Only available when the matching widget customization rule has Comment Translation set to Automatic or Manual.
+    //
+    //Future<CommentTranslationsResponse> translateComments(String tenantId, String urlId, CommentTranslationsRequest commentTranslationsRequest, { String sso, String locale }) async
+    test('test translateComments', () async {
       // TODO
     });
 
@@ -296,6 +310,11 @@ void main() {
 
     //Future<VoteResponse> voteComment(String tenantId, String commentId, String urlId, String broadcastId, VoteBodyParams voteBodyParams, { String sessionId, String sso }) async
     test('test voteComment', () async {
+      // TODO
+    });
+
+    //Future<VotePollResponse> votePoll(String tenantId, String commentId, VotePollBody votePollBody, { String urlId, String broadcastId, String sso }) async
+    test('test votePoll', () async {
       // TODO
     });
 

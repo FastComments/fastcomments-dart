@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // List<UserNotification> notifications (default value: const [])
+    // List<APIUserNotification> notifications (default value: const [])
     test('to test the property `notifications`', () async {
       // TODO
     });

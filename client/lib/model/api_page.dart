@@ -18,7 +18,7 @@ class APIPage {
     required this.rootCommentCount,
     required this.commentCount,
     required this.createdAt,
-    required this.title,
+    this.title,
     this.url,
     required this.urlId,
     required this.id,
@@ -40,7 +40,7 @@ class APIPage {
 
   DateTime createdAt;
 
-  String title;
+  String? title;
 
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
@@ -75,7 +75,7 @@ class APIPage {
       (rootCommentCount.hashCode) +
       (commentCount.hashCode) +
       (createdAt.hashCode) +
-      (title.hashCode) +
+      (title == null ? 0 : title!.hashCode) +
       (url == null ? 0 : url!.hashCode) +
       (urlId.hashCode) +
       (id.hashCode);
@@ -95,7 +95,11 @@ class APIPage {
       json[r'rootCommentCount'] = this.rootCommentCount;
       json[r'commentCount'] = this.commentCount;
       json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+    if (this.title != null) {
       json[r'title'] = this.title;
+    } else {
+      json[r'title'] = null;
+    }
     if (this.url != null) {
       json[r'url'] = this.url;
     } else {
@@ -123,8 +127,6 @@ class APIPage {
         assert(json[r'commentCount'] != null, 'Required key "APIPage[commentCount]" has a null value in JSON.');
         assert(json.containsKey(r'createdAt'), 'Required key "APIPage[createdAt]" is missing from JSON.');
         assert(json[r'createdAt'] != null, 'Required key "APIPage[createdAt]" has a null value in JSON.');
-        assert(json.containsKey(r'title'), 'Required key "APIPage[title]" is missing from JSON.');
-        assert(json[r'title'] != null, 'Required key "APIPage[title]" has a null value in JSON.');
         assert(json.containsKey(r'urlId'), 'Required key "APIPage[urlId]" is missing from JSON.');
         assert(json[r'urlId'] != null, 'Required key "APIPage[urlId]" has a null value in JSON.');
         assert(json.containsKey(r'id'), 'Required key "APIPage[id]" is missing from JSON.');
@@ -140,7 +142,7 @@ class APIPage {
         rootCommentCount: mapValueOfType<int>(json, r'rootCommentCount')!,
         commentCount: mapValueOfType<int>(json, r'commentCount')!,
         createdAt: mapDateTime(json, r'createdAt', r'')!,
-        title: mapValueOfType<String>(json, r'title')!,
+        title: mapValueOfType<String>(json, r'title'),
         url: mapValueOfType<String>(json, r'url'),
         urlId: mapValueOfType<String>(json, r'urlId')!,
         id: mapValueOfType<String>(json, r'id')!,
@@ -194,7 +196,6 @@ class APIPage {
     'rootCommentCount',
     'commentCount',
     'createdAt',
-    'title',
     'urlId',
     'id',
   };

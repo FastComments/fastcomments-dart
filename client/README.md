@@ -75,9 +75,11 @@ Class | Method | HTTP request | Description
 *DefaultApi* | [**bulkAggregateQuestionResults**](doc//DefaultApi.md#bulkaggregatequestionresults) | **POST** /api/v1/question-results-aggregation/bulk | 
 *DefaultApi* | [**changeTicketState**](doc//DefaultApi.md#changeticketstate) | **PATCH** /api/v1/tickets/{id}/state | 
 *DefaultApi* | [**combineCommentsWithQuestionResults**](doc//DefaultApi.md#combinecommentswithquestionresults) | **GET** /api/v1/question-results-aggregation/combine/comments | 
+*DefaultApi* | [**createAgentTenant**](doc//DefaultApi.md#createagenttenant) | **POST** /api/v1/agent-tenants | 
 *DefaultApi* | [**createEmailTemplate**](doc//DefaultApi.md#createemailtemplate) | **POST** /api/v1/email-templates | 
 *DefaultApi* | [**createFeedPost**](doc//DefaultApi.md#createfeedpost) | **POST** /api/v1/feed-posts | 
 *DefaultApi* | [**createModerator**](doc//DefaultApi.md#createmoderator) | **POST** /api/v1/moderators | 
+*DefaultApi* | [**createPollVote**](doc//DefaultApi.md#createpollvote) | **POST** /api/v1/poll-votes | 
 *DefaultApi* | [**createQuestionConfig**](doc//DefaultApi.md#createquestionconfig) | **POST** /api/v1/question-configs | 
 *DefaultApi* | [**createQuestionResult**](doc//DefaultApi.md#createquestionresult) | **POST** /api/v1/question-results | 
 *DefaultApi* | [**createSubscription**](doc//DefaultApi.md#createsubscription) | **POST** /api/v1/subscriptions | 
@@ -87,6 +89,7 @@ Class | Method | HTTP request | Description
 *DefaultApi* | [**createTicket**](doc//DefaultApi.md#createticket) | **POST** /api/v1/tickets | 
 *DefaultApi* | [**createUserBadge**](doc//DefaultApi.md#createuserbadge) | **POST** /api/v1/user-badges | 
 *DefaultApi* | [**createVote**](doc//DefaultApi.md#createvote) | **POST** /api/v1/votes | 
+*DefaultApi* | [**createWebhook**](doc//DefaultApi.md#createwebhook) | **POST** /api/v1/webhooks | 
 *DefaultApi* | [**deleteComment**](doc//DefaultApi.md#deletecomment) | **DELETE** /api/v1/comments/{id} | 
 *DefaultApi* | [**deleteDomainConfig**](doc//DefaultApi.md#deletedomainconfig) | **DELETE** /api/v1/domain-configs/{domain} | 
 *DefaultApi* | [**deleteEmailTemplate**](doc//DefaultApi.md#deleteemailtemplate) | **DELETE** /api/v1/email-templates/{id} | 
@@ -96,6 +99,8 @@ Class | Method | HTTP request | Description
 *DefaultApi* | [**deleteNotificationCount**](doc//DefaultApi.md#deletenotificationcount) | **DELETE** /api/v1/notification-count/{id} | 
 *DefaultApi* | [**deletePage**](doc//DefaultApi.md#deletepage) | **DELETE** /api/v1/pages/{id} | 
 *DefaultApi* | [**deletePendingWebhookEvent**](doc//DefaultApi.md#deletependingwebhookevent) | **DELETE** /api/v1/pending-webhook-events/{id} | 
+*DefaultApi* | [**deletePoll**](doc//DefaultApi.md#deletepoll) | **DELETE** /api/v1/polls/{commentId} | 
+*DefaultApi* | [**deletePollVote**](doc//DefaultApi.md#deletepollvote) | **DELETE** /api/v1/poll-votes/{id} | 
 *DefaultApi* | [**deleteQuestionConfig**](doc//DefaultApi.md#deletequestionconfig) | **DELETE** /api/v1/question-configs/{id} | 
 *DefaultApi* | [**deleteQuestionResult**](doc//DefaultApi.md#deletequestionresult) | **DELETE** /api/v1/question-results/{id} | 
 *DefaultApi* | [**deleteSSOUser**](doc//DefaultApi.md#deletessouser) | **DELETE** /api/v1/sso-users/{id} | 
@@ -105,8 +110,11 @@ Class | Method | HTTP request | Description
 *DefaultApi* | [**deleteTenantUser**](doc//DefaultApi.md#deletetenantuser) | **DELETE** /api/v1/tenant-users/{id} | 
 *DefaultApi* | [**deleteUserBadge**](doc//DefaultApi.md#deleteuserbadge) | **DELETE** /api/v1/user-badges/{id} | 
 *DefaultApi* | [**deleteVote**](doc//DefaultApi.md#deletevote) | **DELETE** /api/v1/votes/{id} | 
+*DefaultApi* | [**deleteWebhook**](doc//DefaultApi.md#deletewebhook) | **DELETE** /api/v1/webhooks/{id} | 
 *DefaultApi* | [**flagComment**](doc//DefaultApi.md#flagcomment) | **POST** /api/v1/comments/{id}/flag | 
 *DefaultApi* | [**getAuditLogs**](doc//DefaultApi.md#getauditlogs) | **GET** /api/v1/audit-logs | 
+*DefaultApi* | [**getBatchJob**](doc//DefaultApi.md#getbatchjob) | **GET** /api/v1/batch-jobs/{id} | 
+*DefaultApi* | [**getBatchJobs**](doc//DefaultApi.md#getbatchjobs) | **GET** /api/v1/batch-jobs | 
 *DefaultApi* | [**getCachedNotificationCount**](doc//DefaultApi.md#getcachednotificationcount) | **GET** /api/v1/notification-count/{id} | 
 *DefaultApi* | [**getComment**](doc//DefaultApi.md#getcomment) | **GET** /api/v1/comments/{id} | 
 *DefaultApi* | [**getComments**](doc//DefaultApi.md#getcomments) | **GET** /api/v1/comments | 
@@ -118,14 +126,20 @@ Class | Method | HTTP request | Description
 *DefaultApi* | [**getEmailTemplates**](doc//DefaultApi.md#getemailtemplates) | **GET** /api/v1/email-templates | 
 *DefaultApi* | [**getFeedPosts**](doc//DefaultApi.md#getfeedposts) | **GET** /api/v1/feed-posts | 
 *DefaultApi* | [**getHashTags**](doc//DefaultApi.md#gethashtags) | **GET** /api/v1/hash-tags | 
+*DefaultApi* | [**getMe**](doc//DefaultApi.md#getme) | **GET** /api/v1/me | 
 *DefaultApi* | [**getModerator**](doc//DefaultApi.md#getmoderator) | **GET** /api/v1/moderators/{id} | 
 *DefaultApi* | [**getModerators**](doc//DefaultApi.md#getmoderators) | **GET** /api/v1/moderators | 
 *DefaultApi* | [**getNotificationCount**](doc//DefaultApi.md#getnotificationcount) | **GET** /api/v1/notifications/count | 
 *DefaultApi* | [**getNotifications**](doc//DefaultApi.md#getnotifications) | **GET** /api/v1/notifications | 
 *DefaultApi* | [**getPageByURLId**](doc//DefaultApi.md#getpagebyurlid) | **GET** /api/v1/pages/by-url-id | 
+*DefaultApi* | [**getPageLikes**](doc//DefaultApi.md#getpagelikes) | **GET** /api/v1/pages/likes | 
+*DefaultApi* | [**getPageReacts**](doc//DefaultApi.md#getpagereacts) | **GET** /api/v1/pages/reacts | 
 *DefaultApi* | [**getPages**](doc//DefaultApi.md#getpages) | **GET** /api/v1/pages | 
 *DefaultApi* | [**getPendingWebhookEventCount**](doc//DefaultApi.md#getpendingwebhookeventcount) | **GET** /api/v1/pending-webhook-events/count | 
 *DefaultApi* | [**getPendingWebhookEvents**](doc//DefaultApi.md#getpendingwebhookevents) | **GET** /api/v1/pending-webhook-events | 
+*DefaultApi* | [**getPoll**](doc//DefaultApi.md#getpoll) | **GET** /api/v1/polls/{commentId} | 
+*DefaultApi* | [**getPollVote**](doc//DefaultApi.md#getpollvote) | **GET** /api/v1/poll-votes/{id} | 
+*DefaultApi* | [**getPollVotes**](doc//DefaultApi.md#getpollvotes) | **GET** /api/v1/poll-votes | 
 *DefaultApi* | [**getQuestionConfig**](doc//DefaultApi.md#getquestionconfig) | **GET** /api/v1/question-configs/{id} | 
 *DefaultApi* | [**getQuestionConfigs**](doc//DefaultApi.md#getquestionconfigs) | **GET** /api/v1/question-configs | 
 *DefaultApi* | [**getQuestionResult**](doc//DefaultApi.md#getquestionresult) | **GET** /api/v1/question-results/{id} | 
@@ -151,11 +165,16 @@ Class | Method | HTTP request | Description
 *DefaultApi* | [**getUserBadges**](doc//DefaultApi.md#getuserbadges) | **GET** /api/v1/user-badges | 
 *DefaultApi* | [**getVotes**](doc//DefaultApi.md#getvotes) | **GET** /api/v1/votes | 
 *DefaultApi* | [**getVotesForUser**](doc//DefaultApi.md#getvotesforuser) | **GET** /api/v1/votes/for-user | 
+*DefaultApi* | [**getWebhookSamplePayloads**](doc//DefaultApi.md#getwebhooksamplepayloads) | **GET** /api/v1/webhooks/sample-payloads | 
+*DefaultApi* | [**getWebhooks**](doc//DefaultApi.md#getwebhooks) | **GET** /api/v1/webhooks | 
+*DefaultApi* | [**migratePages**](doc//DefaultApi.md#migratepages) | **POST** /api/v1/pages/migrations | 
 *DefaultApi* | [**patchDomainConfig**](doc//DefaultApi.md#patchdomainconfig) | **PATCH** /api/v1/domain-configs/{domainToUpdate} | 
 *DefaultApi* | [**patchHashTag**](doc//DefaultApi.md#patchhashtag) | **PATCH** /api/v1/hash-tags/{tag} | 
 *DefaultApi* | [**patchPage**](doc//DefaultApi.md#patchpage) | **PATCH** /api/v1/pages/{id} | 
+*DefaultApi* | [**patchPoll**](doc//DefaultApi.md#patchpoll) | **PATCH** /api/v1/polls/{commentId} | 
 *DefaultApi* | [**patchSSOUser**](doc//DefaultApi.md#patchssouser) | **PATCH** /api/v1/sso-users/{id} | 
 *DefaultApi* | [**putDomainConfig**](doc//DefaultApi.md#putdomainconfig) | **PUT** /api/v1/domain-configs/{domainToUpdate} | 
+*DefaultApi* | [**putPoll**](doc//DefaultApi.md#putpoll) | **PUT** /api/v1/polls/{commentId} | 
 *DefaultApi* | [**putSSOUser**](doc//DefaultApi.md#putssouser) | **PUT** /api/v1/sso-users/{id} | 
 *DefaultApi* | [**renderEmailTemplate**](doc//DefaultApi.md#renderemailtemplate) | **POST** /api/v1/email-templates/render | 
 *DefaultApi* | [**replaceTenantPackage**](doc//DefaultApi.md#replacetenantpackage) | **PUT** /api/v1/tenant-packages/{id} | 
@@ -166,6 +185,7 @@ Class | Method | HTTP request | Description
 *DefaultApi* | [**sendLoginLink**](doc//DefaultApi.md#sendloginlink) | **POST** /api/v1/tenant-users/{id}/send-login-link | 
 *DefaultApi* | [**unBlockUserFromComment**](doc//DefaultApi.md#unblockuserfromcomment) | **POST** /api/v1/comments/{id}/un-block | 
 *DefaultApi* | [**unFlagComment**](doc//DefaultApi.md#unflagcomment) | **POST** /api/v1/comments/{id}/un-flag | 
+*DefaultApi* | [**undoPageMigrations**](doc//DefaultApi.md#undopagemigrations) | **POST** /api/v1/pages/migrations/{undoId}/undo | 
 *DefaultApi* | [**updateComment**](doc//DefaultApi.md#updatecomment) | **PATCH** /api/v1/comments/{id} | 
 *DefaultApi* | [**updateEmailTemplate**](doc//DefaultApi.md#updateemailtemplate) | **PATCH** /api/v1/email-templates/{id} | 
 *DefaultApi* | [**updateFeedPost**](doc//DefaultApi.md#updatefeedpost) | **PATCH** /api/v1/feed-posts/{id} | 
@@ -247,6 +267,7 @@ Class | Method | HTTP request | Description
 *PublicApi* | [**getOfflineUsers**](doc//PublicApi.md#getofflineusers) | **GET** /pages/{tenantId}/users/offline | 
 *PublicApi* | [**getOnlineUsers**](doc//PublicApi.md#getonlineusers) | **GET** /pages/{tenantId}/users/online | 
 *PublicApi* | [**getPagesPublic**](doc//PublicApi.md#getpagespublic) | **GET** /pages/{tenantId} | 
+*PublicApi* | [**getPollVoters**](doc//PublicApi.md#getpollvoters) | **GET** /polls/{tenantId}/{commentId}/voters | 
 *PublicApi* | [**getTranslations**](doc//PublicApi.md#gettranslations) | **GET** /translations/{namespace}/{component} | 
 *PublicApi* | [**getUserNotificationCount**](doc//PublicApi.md#getusernotificationcount) | **GET** /user-notifications/get-count | 
 *PublicApi* | [**getUserNotifications**](doc//PublicApi.md#getusernotifications) | **GET** /user-notifications | 
@@ -264,6 +285,7 @@ Class | Method | HTTP request | Description
 *PublicApi* | [**resetUserNotifications**](doc//PublicApi.md#resetusernotifications) | **POST** /user-notifications/reset | 
 *PublicApi* | [**searchUsers**](doc//PublicApi.md#searchusers) | **GET** /user-search/{tenantId} | 
 *PublicApi* | [**setCommentText**](doc//PublicApi.md#setcommenttext) | **POST** /comments/{tenantId}/{commentId}/update-text | 
+*PublicApi* | [**translateComments**](doc//PublicApi.md#translatecomments) | **POST** /comments/{tenantId}/translations | 
 *PublicApi* | [**unBlockCommentPublic**](doc//PublicApi.md#unblockcommentpublic) | **DELETE** /block-from-comment/{commentId} | 
 *PublicApi* | [**unLockComment**](doc//PublicApi.md#unlockcomment) | **POST** /comments/{tenantId}/{commentId}/unlock | 
 *PublicApi* | [**unPinComment**](doc//PublicApi.md#unpincomment) | **POST** /comments/{tenantId}/{commentId}/unpin | 
@@ -273,6 +295,7 @@ Class | Method | HTTP request | Description
 *PublicApi* | [**updateUserNotificationStatus**](doc//PublicApi.md#updateusernotificationstatus) | **POST** /user-notifications/{notificationId}/mark/{newStatus} | 
 *PublicApi* | [**uploadImage**](doc//PublicApi.md#uploadimage) | **POST** /upload-image/{tenantId} | 
 *PublicApi* | [**voteComment**](doc//PublicApi.md#votecomment) | **POST** /comments/{tenantId}/{commentId}/vote | 
+*PublicApi* | [**votePoll**](doc//PublicApi.md#votepoll) | **PUT** /polls/{tenantId}/{commentId}/vote | 
 
 
 ## Documentation For Models
@@ -282,32 +305,54 @@ Class | Method | HTTP request | Description
  - [APIBanUserChangedValues](doc//APIBanUserChangedValues.md)
  - [APIBannedUser](doc//APIBannedUser.md)
  - [APIBannedUserWithMultiMatchInfo](doc//APIBannedUserWithMultiMatchInfo.md)
+ - [APIBatchJob](doc//APIBatchJob.md)
+ - [APIBatchJobPageMigrationResultsInner](doc//APIBatchJobPageMigrationResultsInner.md)
  - [APIComment](doc//APIComment.md)
  - [APICommentBase](doc//APICommentBase.md)
  - [APICommentBaseMeta](doc//APICommentBaseMeta.md)
  - [APICommentCommonBannedUser](doc//APICommentCommonBannedUser.md)
  - [APICreateUserBadgeResponse](doc//APICreateUserBadgeResponse.md)
+ - [APICustomEmailTemplate](doc//APICustomEmailTemplate.md)
  - [APIDomainConfiguration](doc//APIDomainConfiguration.md)
  - [APIEmptyResponse](doc//APIEmptyResponse.md)
  - [APIEmptySuccessResponse](doc//APIEmptySuccessResponse.md)
  - [APIError](doc//APIError.md)
+ - [APIFeedPost](doc//APIFeedPost.md)
  - [APIGetCommentResponse](doc//APIGetCommentResponse.md)
  - [APIGetCommentsResponse](doc//APIGetCommentsResponse.md)
  - [APIGetUserBadgeProgressListResponse](doc//APIGetUserBadgeProgressListResponse.md)
  - [APIGetUserBadgeProgressResponse](doc//APIGetUserBadgeProgressResponse.md)
  - [APIGetUserBadgeResponse](doc//APIGetUserBadgeResponse.md)
  - [APIGetUserBadgesResponse](doc//APIGetUserBadgesResponse.md)
+ - [APIHashTag](doc//APIHashTag.md)
  - [APIModerateGetUserBanPreferencesResponse](doc//APIModerateGetUserBanPreferencesResponse.md)
  - [APIModerateUserBanPreferences](doc//APIModerateUserBanPreferences.md)
+ - [APIModerator](doc//APIModerator.md)
  - [APIPage](doc//APIPage.md)
+ - [APIPendingWebhookEvent](doc//APIPendingWebhookEvent.md)
+ - [APIPendingWebhookEventComment](doc//APIPendingWebhookEventComment.md)
+ - [APIQuestionConfig](doc//APIQuestionConfig.md)
+ - [APIQuestionConfigOption](doc//APIQuestionConfigOption.md)
+ - [APIQuestionResult](doc//APIQuestionResult.md)
+ - [APIQuestionResultComment](doc//APIQuestionResultComment.md)
+ - [APIQuestionResultValue](doc//APIQuestionResultValue.md)
+ - [APIQuestionResultWithComment](doc//APIQuestionResultWithComment.md)
+ - [APIQuestionResultsWithComments](doc//APIQuestionResultsWithComments.md)
  - [APISSOUser](doc//APISSOUser.md)
  - [APISaveCommentResponse](doc//APISaveCommentResponse.md)
  - [APIStatus](doc//APIStatus.md)
  - [APITenant](doc//APITenant.md)
  - [APITenantDailyUsage](doc//APITenantDailyUsage.md)
+ - [APITenantPackage](doc//APITenantPackage.md)
+ - [APITenantUser](doc//APITenantUser.md)
  - [APITicket](doc//APITicket.md)
  - [APITicketDetail](doc//APITicketDetail.md)
  - [APITicketFile](doc//APITicketFile.md)
+ - [APIUser](doc//APIUser.md)
+ - [APIUserBadge](doc//APIUserBadge.md)
+ - [APIUserBadgeProgress](doc//APIUserBadgeProgress.md)
+ - [APIUserNotification](doc//APIUserNotification.md)
+ - [APIUserNotificationCount](doc//APIUserNotificationCount.md)
  - [APIUserSubscription](doc//APIUserSubscription.md)
  - [AddDomainConfigParams](doc//AddDomainConfigParams.md)
  - [AddDomainConfigResponse](doc//AddDomainConfigResponse.md)
@@ -355,13 +400,22 @@ Class | Method | HTTP request | Description
  - [CombineQuestionResultsWithCommentsResponse](doc//CombineQuestionResultsWithCommentsResponse.md)
  - [CommentData](doc//CommentData.md)
  - [CommentHTMLRenderingMode](doc//CommentHTMLRenderingMode.md)
- - [CommentLogData](doc//CommentLogData.md)
- - [CommentLogEntry](doc//CommentLogEntry.md)
- - [CommentLogType](doc//CommentLogType.md)
+ - [CommentPoll](doc//CommentPoll.md)
+ - [CommentPollInput](doc//CommentPollInput.md)
+ - [CommentPollOption](doc//CommentPollOption.md)
+ - [CommentPollOptionInput](doc//CommentPollOptionInput.md)
+ - [CommentPollPatch](doc//CommentPollPatch.md)
+ - [CommentPollPatchOptionsInner](doc//CommentPollPatchOptionsInner.md)
+ - [CommentPollPutInput](doc//CommentPollPutInput.md)
+ - [CommentPollUpdate](doc//CommentPollUpdate.md)
  - [CommentQuestionResultsRenderingType](doc//CommentQuestionResultsRenderingType.md)
  - [CommentQuestionsRequired](doc//CommentQuestionsRequired.md)
  - [CommentTextUpdateRequest](doc//CommentTextUpdateRequest.md)
  - [CommentThreadDeletionMode](doc//CommentThreadDeletionMode.md)
+ - [CommentTranslationMode](doc//CommentTranslationMode.md)
+ - [CommentTranslationPublic](doc//CommentTranslationPublic.md)
+ - [CommentTranslationsRequest](doc//CommentTranslationsRequest.md)
+ - [CommentTranslationsResponse](doc//CommentTranslationsResponse.md)
  - [CommentUserBadgeInfo](doc//CommentUserBadgeInfo.md)
  - [CommentUserHashTagInfo](doc//CommentUserHashTagInfo.md)
  - [CommentUserMentionInfo](doc//CommentUserMentionInfo.md)
@@ -370,6 +424,8 @@ Class | Method | HTTP request | Description
  - [CreateAPIPageData](doc//CreateAPIPageData.md)
  - [CreateAPISSOUserData](doc//CreateAPISSOUserData.md)
  - [CreateAPIUserSubscriptionData](doc//CreateAPIUserSubscriptionData.md)
+ - [CreateAgentTenantBody](doc//CreateAgentTenantBody.md)
+ - [CreateAgentTenantResponse](doc//CreateAgentTenantResponse.md)
  - [CreateCommentParams](doc//CreateCommentParams.md)
  - [CreateEmailTemplateBody](doc//CreateEmailTemplateBody.md)
  - [CreateEmailTemplateResponse](doc//CreateEmailTemplateResponse.md)
@@ -380,7 +436,10 @@ Class | Method | HTTP request | Description
  - [CreateHashTagResponse](doc//CreateHashTagResponse.md)
  - [CreateModeratorBody](doc//CreateModeratorBody.md)
  - [CreateModeratorResponse](doc//CreateModeratorResponse.md)
+ - [CreatePollVoteBody](doc//CreatePollVoteBody.md)
+ - [CreatePollVoteResponse](doc//CreatePollVoteResponse.md)
  - [CreateQuestionConfigBody](doc//CreateQuestionConfigBody.md)
+ - [CreateQuestionConfigBodyCustomOptionsInner](doc//CreateQuestionConfigBodyCustomOptionsInner.md)
  - [CreateQuestionConfigResponse](doc//CreateQuestionConfigResponse.md)
  - [CreateQuestionResultBody](doc//CreateQuestionResultBody.md)
  - [CreateQuestionResultResponse](doc//CreateQuestionResultResponse.md)
@@ -395,14 +454,16 @@ Class | Method | HTTP request | Description
  - [CreateTicketResponse](doc//CreateTicketResponse.md)
  - [CreateUserBadgeParams](doc//CreateUserBadgeParams.md)
  - [CreateV1PageReact](doc//CreateV1PageReact.md)
+ - [CreateWebhookParams](doc//CreateWebhookParams.md)
+ - [CreateWebhookResponse](doc//CreateWebhookResponse.md)
  - [CustomConfigParameters](doc//CustomConfigParameters.md)
- - [CustomEmailTemplate](doc//CustomEmailTemplate.md)
  - [DeleteCommentAction](doc//DeleteCommentAction.md)
  - [DeleteCommentResult](doc//DeleteCommentResult.md)
  - [DeleteDomainConfigResponse](doc//DeleteDomainConfigResponse.md)
  - [DeleteFeedPostPublicResponse](doc//DeleteFeedPostPublicResponse.md)
  - [DeleteHashTagRequestBody](doc//DeleteHashTagRequestBody.md)
  - [DeletePageAPIResponse](doc//DeletePageAPIResponse.md)
+ - [DeletePollVoteResponse](doc//DeletePollVoteResponse.md)
  - [DeleteSSOUserAPIResponse](doc//DeleteSSOUserAPIResponse.md)
  - [DeleteSubscriptionAPIResponse](doc//DeleteSubscriptionAPIResponse.md)
  - [DeletedCommentResultComment](doc//DeletedCommentResultComment.md)
@@ -410,20 +471,18 @@ Class | Method | HTTP request | Description
  - [EmailTemplateDefinition](doc//EmailTemplateDefinition.md)
  - [EmailTemplateRenderErrorResponse](doc//EmailTemplateRenderErrorResponse.md)
  - [EventLogEntry](doc//EventLogEntry.md)
- - [FComment](doc//FComment.md)
- - [FCommentMeta](doc//FCommentMeta.md)
  - [FeedPost](doc//FeedPost.md)
  - [FeedPostLink](doc//FeedPostLink.md)
  - [FeedPostMediaItem](doc//FeedPostMediaItem.md)
  - [FeedPostMediaItemAsset](doc//FeedPostMediaItemAsset.md)
  - [FeedPostStats](doc//FeedPostStats.md)
  - [FeedPostsStatsResponse](doc//FeedPostsStatsResponse.md)
- - [FindCommentsByRangeItem](doc//FindCommentsByRangeItem.md)
- - [FindCommentsByRangeResponse](doc//FindCommentsByRangeResponse.md)
  - [FlagCommentResponse](doc//FlagCommentResponse.md)
  - [GetAuditLogsResponse](doc//GetAuditLogsResponse.md)
  - [GetBannedUsersCountResponse](doc//GetBannedUsersCountResponse.md)
  - [GetBannedUsersFromCommentResponse](doc//GetBannedUsersFromCommentResponse.md)
+ - [GetBatchJobAPIResponse](doc//GetBatchJobAPIResponse.md)
+ - [GetBatchJobsAPIResponse](doc//GetBatchJobsAPIResponse.md)
  - [GetCachedNotificationCountResponse](doc//GetCachedNotificationCountResponse.md)
  - [GetCommentBanStatusResponse](doc//GetCommentBanStatusResponse.md)
  - [GetCommentTextResponse](doc//GetCommentTextResponse.md)
@@ -444,15 +503,22 @@ Class | Method | HTTP request | Description
  - [GetGifsSearchResponse](doc//GetGifsSearchResponse.md)
  - [GetGifsTrendingResponse](doc//GetGifsTrendingResponse.md)
  - [GetHashTagsResponse](doc//GetHashTagsResponse.md)
+ - [GetMeResponse](doc//GetMeResponse.md)
  - [GetModeratorResponse](doc//GetModeratorResponse.md)
  - [GetModeratorsResponse](doc//GetModeratorsResponse.md)
  - [GetMyNotificationsResponse](doc//GetMyNotificationsResponse.md)
  - [GetNotificationCountResponse](doc//GetNotificationCountResponse.md)
  - [GetNotificationsResponse](doc//GetNotificationsResponse.md)
  - [GetPageByURLIdAPIResponse](doc//GetPageByURLIdAPIResponse.md)
+ - [GetPageLikesAPIResponse](doc//GetPageLikesAPIResponse.md)
+ - [GetPageReactsAPIResponse](doc//GetPageReactsAPIResponse.md)
  - [GetPagesAPIResponse](doc//GetPagesAPIResponse.md)
  - [GetPendingWebhookEventCountResponse](doc//GetPendingWebhookEventCountResponse.md)
  - [GetPendingWebhookEventsResponse](doc//GetPendingWebhookEventsResponse.md)
+ - [GetPollResponse](doc//GetPollResponse.md)
+ - [GetPollVoteResponse](doc//GetPollVoteResponse.md)
+ - [GetPollVoterNamesSuccessResponse](doc//GetPollVoterNamesSuccessResponse.md)
+ - [GetPollVotesResponse](doc//GetPollVotesResponse.md)
  - [GetPublicFeedPostsResponse](doc//GetPublicFeedPostsResponse.md)
  - [GetPublicPagesResponse](doc//GetPublicPagesResponse.md)
  - [GetQuestionConfigResponse](doc//GetQuestionConfigResponse.md)
@@ -486,6 +552,8 @@ Class | Method | HTTP request | Description
  - [GetV2PageReacts](doc//GetV2PageReacts.md)
  - [GetVotesForUserResponse](doc//GetVotesForUserResponse.md)
  - [GetVotesResponse](doc//GetVotesResponse.md)
+ - [GetWebhookSamplePayloadsResponse](doc//GetWebhookSamplePayloadsResponse.md)
+ - [GetWebhooksResponse](doc//GetWebhooksResponse.md)
  - [GifGetLargeResponse](doc//GifGetLargeResponse.md)
  - [GifRating](doc//GifRating.md)
  - [GifSearchInternalError](doc//GifSearchInternalError.md)
@@ -495,14 +563,15 @@ Class | Method | HTTP request | Description
  - [HeaderState](doc//HeaderState.md)
  - [IgnoredResponse](doc//IgnoredResponse.md)
  - [ImageContentProfanityLevel](doc//ImageContentProfanityLevel.md)
- - [ImportedAgentApprovalNotificationFrequency](doc//ImportedAgentApprovalNotificationFrequency.md)
  - [ImportedSiteType](doc//ImportedSiteType.md)
  - [LiveEvent](doc//LiveEvent.md)
  - [LiveEventExtraInfo](doc//LiveEventExtraInfo.md)
  - [LiveEventType](doc//LiveEventType.md)
+ - [MeAuthType](doc//MeAuthType.md)
  - [MediaAsset](doc//MediaAsset.md)
  - [MentionAutoCompleteMode](doc//MentionAutoCompleteMode.md)
  - [MetaItem](doc//MetaItem.md)
+ - [MigrateAPIPagesData](doc//MigrateAPIPagesData.md)
  - [ModerationAPIChildCommentsResponse](doc//ModerationAPIChildCommentsResponse.md)
  - [ModerationAPIComment](doc//ModerationAPIComment.md)
  - [ModerationAPICommentLog](doc//ModerationAPICommentLog.md)
@@ -520,12 +589,22 @@ Class | Method | HTTP request | Description
  - [ModerationSiteSearchProjected](doc//ModerationSiteSearchProjected.md)
  - [ModerationSiteSearchResponse](doc//ModerationSiteSearchResponse.md)
  - [ModerationSuggestResponse](doc//ModerationSuggestResponse.md)
+ - [ModerationTenantBadge](doc//ModerationTenantBadge.md)
+ - [ModerationUserBadge](doc//ModerationUserBadge.md)
  - [ModerationUserSearchProjected](doc//ModerationUserSearchProjected.md)
  - [ModerationUserSearchResponse](doc//ModerationUserSearchResponse.md)
- - [Moderator](doc//Moderator.md)
  - [NotificationAndCount](doc//NotificationAndCount.md)
  - [NotificationObjectType](doc//NotificationObjectType.md)
  - [NotificationType](doc//NotificationType.md)
+ - [OAuthScope](doc//OAuthScope.md)
+ - [PageCustomReactUser](doc//PageCustomReactUser.md)
+ - [PageMigration](doc//PageMigration.md)
+ - [PageMigrationFailure](doc//PageMigrationFailure.md)
+ - [PageMigrationSuccess](doc//PageMigrationSuccess.md)
+ - [PageMigrationType](doc//PageMigrationType.md)
+ - [PageMigrationUndoCounts](doc//PageMigrationUndoCounts.md)
+ - [PageReactIncludeUserInfo](doc//PageReactIncludeUserInfo.md)
+ - [PageReactUser](doc//PageReactUser.md)
  - [PageUserEntry](doc//PageUserEntry.md)
  - [PageUsersInfoResponse](doc//PageUsersInfoResponse.md)
  - [PageUsersOfflineResponse](doc//PageUsersOfflineResponse.md)
@@ -535,7 +614,10 @@ Class | Method | HTTP request | Description
  - [PatchDomainConfigResponse](doc//PatchDomainConfigResponse.md)
  - [PatchPageAPIResponse](doc//PatchPageAPIResponse.md)
  - [PatchSSOUserAPIResponse](doc//PatchSSOUserAPIResponse.md)
- - [PendingCommentToSyncOutbound](doc//PendingCommentToSyncOutbound.md)
+ - [PollCreationMode](doc//PollCreationMode.md)
+ - [PollPrivacy](doc//PollPrivacy.md)
+ - [PollVoterEntry](doc//PollVoterEntry.md)
+ - [PollVotingMode](doc//PollVotingMode.md)
  - [PostRemoveCommentApiResponse](doc//PostRemoveCommentApiResponse.md)
  - [PreBanSummary](doc//PreBanSummary.md)
  - [PubSubComment](doc//PubSubComment.md)
@@ -547,31 +629,33 @@ Class | Method | HTTP request | Description
  - [PublicBlockFromCommentParams](doc//PublicBlockFromCommentParams.md)
  - [PublicComment](doc//PublicComment.md)
  - [PublicCommentBase](doc//PublicCommentBase.md)
+ - [PublicCommentWithPage](doc//PublicCommentWithPage.md)
  - [PublicFeedPostsResponse](doc//PublicFeedPostsResponse.md)
  - [PublicPage](doc//PublicPage.md)
+ - [PublicPollVote](doc//PublicPollVote.md)
  - [PublicVote](doc//PublicVote.md)
+ - [PublicWebhook](doc//PublicWebhook.md)
  - [PutDomainConfigResponse](doc//PutDomainConfigResponse.md)
  - [PutSSOUserAPIResponse](doc//PutSSOUserAPIResponse.md)
  - [QueryPredicate](doc//QueryPredicate.md)
  - [QueryPredicateValue](doc//QueryPredicateValue.md)
- - [QuestionConfig](doc//QuestionConfig.md)
- - [QuestionConfigCustomOptionsInner](doc//QuestionConfigCustomOptionsInner.md)
+ - [QuestionCondition](doc//QuestionCondition.md)
+ - [QuestionConditionOperator](doc//QuestionConditionOperator.md)
  - [QuestionDatum](doc//QuestionDatum.md)
  - [QuestionRenderingType](doc//QuestionRenderingType.md)
- - [QuestionResult](doc//QuestionResult.md)
  - [QuestionResultAggregationOverall](doc//QuestionResultAggregationOverall.md)
  - [QuestionSubQuestionVisibility](doc//QuestionSubQuestionVisibility.md)
  - [QuestionWhenSave](doc//QuestionWhenSave.md)
+ - [QueuePageMigrationJobAPIResponse](doc//QueuePageMigrationJobAPIResponse.md)
  - [ReactBodyParams](doc//ReactBodyParams.md)
  - [ReactFeedPostResponse](doc//ReactFeedPostResponse.md)
  - [RecordStringBeforeStringOrNullAfterStringOrNullValue](doc//RecordStringBeforeStringOrNullAfterStringOrNullValue.md)
+ - [RecordStringStringOrNumberOrNumberArrayValue](doc//RecordStringStringOrNumberOrNumberArrayValue.md)
  - [RemoveCommentActionResponse](doc//RemoveCommentActionResponse.md)
  - [RemoveUserBadgeResponse](doc//RemoveUserBadgeResponse.md)
  - [RenderEmailTemplateBody](doc//RenderEmailTemplateBody.md)
  - [RenderEmailTemplateResponse](doc//RenderEmailTemplateResponse.md)
  - [RenderableUserNotification](doc//RenderableUserNotification.md)
- - [RepeatCommentCheckIgnoredReason](doc//RepeatCommentCheckIgnoredReason.md)
- - [RepeatCommentHandlingAction](doc//RepeatCommentHandlingAction.md)
  - [ReplaceTenantPackageBody](doc//ReplaceTenantPackageBody.md)
  - [ReplaceTenantUserBody](doc//ReplaceTenantUserBody.md)
  - [ResetUserNotificationsResponse](doc//ResetUserNotificationsResponse.md)
@@ -580,6 +664,10 @@ Class | Method | HTTP request | Description
  - [SaveCommentResponseOptimized](doc//SaveCommentResponseOptimized.md)
  - [SaveCommentsBulkResponse](doc//SaveCommentsBulkResponse.md)
  - [SaveCommentsResponseWithPresence](doc//SaveCommentsResponseWithPresence.md)
+ - [SaveCustomEmailTemplateData](doc//SaveCustomEmailTemplateData.md)
+ - [SaveCustomEmailTemplateParams](doc//SaveCustomEmailTemplateParams.md)
+ - [SaveCustomEmailTemplateResponse](doc//SaveCustomEmailTemplateResponse.md)
+ - [SavePollResponse](doc//SavePollResponse.md)
  - [SearchUsersResponse](doc//SearchUsersResponse.md)
  - [SearchUsersResult](doc//SearchUsersResult.md)
  - [SearchUsersSectionedResponse](doc//SearchUsersSectionedResponse.md)
@@ -591,10 +679,8 @@ Class | Method | HTTP request | Description
  - [SizePreset](doc//SizePreset.md)
  - [SortDirections](doc//SortDirections.md)
  - [SpamRule](doc//SpamRule.md)
+ - [SubQuestionCondition](doc//SubQuestionCondition.md)
  - [TOSConfig](doc//TOSConfig.md)
- - [TenantBadge](doc//TenantBadge.md)
- - [TenantHashTag](doc//TenantHashTag.md)
- - [TenantPackage](doc//TenantPackage.md)
  - [UnBlockFromCommentParams](doc//UnBlockFromCommentParams.md)
  - [UnblockSuccess](doc//UnblockSuccess.md)
  - [UpdatableCommentParams](doc//UpdatableCommentParams.md)
@@ -619,11 +705,7 @@ Class | Method | HTTP request | Description
  - [UpdateUserNotificationPageSubscriptionStatusResponse](doc//UpdateUserNotificationPageSubscriptionStatusResponse.md)
  - [UpdateUserNotificationStatusResponse](doc//UpdateUserNotificationStatusResponse.md)
  - [UploadImageResponse](doc//UploadImageResponse.md)
- - [User](doc//User.md)
- - [UserBadge](doc//UserBadge.md)
- - [UserBadgeProgress](doc//UserBadgeProgress.md)
  - [UserNotification](doc//UserNotification.md)
- - [UserNotificationCount](doc//UserNotificationCount.md)
  - [UserNotificationWriteResponse](doc//UserNotificationWriteResponse.md)
  - [UserPresenceData](doc//UserPresenceData.md)
  - [UserReactsResponse](doc//UserReactsResponse.md)
@@ -634,9 +716,15 @@ Class | Method | HTTP request | Description
  - [UsersListLocation](doc//UsersListLocation.md)
  - [VoteBodyParams](doc//VoteBodyParams.md)
  - [VoteDeleteResponse](doc//VoteDeleteResponse.md)
+ - [VotePollBody](doc//VotePollBody.md)
+ - [VotePollResponse](doc//VotePollResponse.md)
  - [VoteResponse](doc//VoteResponse.md)
  - [VoteResponseUser](doc//VoteResponseUser.md)
  - [VoteStyle](doc//VoteStyle.md)
+ - [WebhookComment](doc//WebhookComment.md)
+ - [WebhookEventName](doc//WebhookEventName.md)
+ - [WebhookHTTPMethod](doc//WebhookHTTPMethod.md)
+ - [WebhookSource](doc//WebhookSource.md)
 
 
 ## Documentation For Authorization

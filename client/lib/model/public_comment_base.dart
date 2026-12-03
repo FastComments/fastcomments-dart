@@ -39,6 +39,7 @@ class PublicCommentBase {
     this.isSpam,
     this.anonUserId,
     this.feedbackIds = const [],
+    this.poll,
     this.requiresVerification,
     this.editKey,
     this.approved,
@@ -132,6 +133,8 @@ class PublicCommentBase {
 
   List<String> feedbackIds;
 
+  CommentPoll? poll;
+
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
   /// does not include a default value (using the "default:" property), however, the generated
@@ -184,6 +187,7 @@ class PublicCommentBase {
       other.isSpam == isSpam &&
       other.anonUserId == anonUserId &&
       _deepEquality.equals(other.feedbackIds, feedbackIds) &&
+      other.poll == poll &&
       other.requiresVerification == requiresVerification &&
       other.editKey == editKey &&
       other.approved == approved;
@@ -218,13 +222,14 @@ class PublicCommentBase {
       (isSpam == null ? 0 : isSpam!.hashCode) +
       (anonUserId == null ? 0 : anonUserId!.hashCode) +
       (feedbackIds.hashCode) +
+      (poll == null ? 0 : poll!.hashCode) +
       (requiresVerification == null ? 0 : requiresVerification!.hashCode) +
       (editKey == null ? 0 : editKey!.hashCode) +
       (approved == null ? 0 : approved!.hashCode);
   
 
   @override
-  String toString() => 'PublicCommentBase[id=$id, userId=$userId, commenterName=$commenterName, commenterLink=$commenterLink, commentHTML=$commentHTML, parentId=$parentId, date=$date, votes=$votes, votesUp=$votesUp, votesDown=$votesDown, verified=$verified, avatarSrc=$avatarSrc, hasImages=$hasImages, isByAdmin=$isByAdmin, isByModerator=$isByModerator, isPinned=$isPinned, isLocked=$isLocked, displayLabel=$displayLabel, rating=$rating, badges=$badges, viewCount=$viewCount, isDeleted=$isDeleted, isDeletedUser=$isDeletedUser, isSpam=$isSpam, anonUserId=$anonUserId, feedbackIds=$feedbackIds, requiresVerification=$requiresVerification, editKey=$editKey, approved=$approved]';
+  String toString() => 'PublicCommentBase[id=$id, userId=$userId, commenterName=$commenterName, commenterLink=$commenterLink, commentHTML=$commentHTML, parentId=$parentId, date=$date, votes=$votes, votesUp=$votesUp, votesDown=$votesDown, verified=$verified, avatarSrc=$avatarSrc, hasImages=$hasImages, isByAdmin=$isByAdmin, isByModerator=$isByModerator, isPinned=$isPinned, isLocked=$isLocked, displayLabel=$displayLabel, rating=$rating, badges=$badges, viewCount=$viewCount, isDeleted=$isDeleted, isDeletedUser=$isDeletedUser, isSpam=$isSpam, anonUserId=$anonUserId, feedbackIds=$feedbackIds, poll=$poll, requiresVerification=$requiresVerification, editKey=$editKey, approved=$approved]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -338,6 +343,11 @@ class PublicCommentBase {
       json[r'anonUserId'] = null;
     }
       json[r'feedbackIds'] = this.feedbackIds;
+    if (this.poll != null) {
+      json[r'poll'] = this.poll;
+    } else {
+      json[r'poll'] = null;
+    }
     if (this.requiresVerification != null) {
       json[r'requiresVerification'] = this.requiresVerification;
     } else {
@@ -408,6 +418,7 @@ class PublicCommentBase {
         feedbackIds: json[r'feedbackIds'] is Iterable
             ? (json[r'feedbackIds'] as Iterable).cast<String>().toList(growable: false)
             : const [],
+        poll: CommentPoll.fromJson(json[r'poll']),
         requiresVerification: mapValueOfType<bool>(json, r'requiresVerification'),
         editKey: mapValueOfType<String>(json, r'editKey'),
         approved: mapValueOfType<bool>(json, r'approved'),

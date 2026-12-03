@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // List<Moderator> moderators (default value: const [])
+    // List<APIModerator> moderators (default value: const [])
     test('to test the property `moderators`', () async {
       // TODO
     });

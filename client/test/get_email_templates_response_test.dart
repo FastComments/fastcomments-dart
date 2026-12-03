@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // List<CustomEmailTemplate> emailTemplates (default value: const [])
+    // List<APICustomEmailTemplate> emailTemplates (default value: const [])
     test('to test the property `emailTemplates`', () async {
       // TODO
     });

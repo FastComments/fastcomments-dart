@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // UserBadge userBadge
+    // APIUserBadge userBadge
     test('to test the property `userBadge`', () async {
       // TODO
     });

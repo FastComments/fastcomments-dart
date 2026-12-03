@@ -33,6 +33,7 @@ Name | Type | Description | Notes
 **sendProfaneToSpam** | **bool** |  | [optional] 
 **hasFlexPricing** | **bool** |  | [optional] 
 **hasAuditing** | **bool** |  | [optional] 
+**hasDebranding** | **bool** |  | [optional] 
 **flexLastBilledAmount** | **double** |  | [optional] 
 **deAnonIpAddr** | **double** |  | [optional] 
 **meta** | **Map<String, String>** | Construct a type with a set of properties K of type T | [optional] [default to const {}]

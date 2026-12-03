@@ -25,11 +25,13 @@ class ImportedSiteType {
 
   static const number0 = ImportedSiteType._(0);
   static const number1 = ImportedSiteType._(1);
+  static const number2 = ImportedSiteType._(2);
 
   /// List of all possible values in this [enum][ImportedSiteType].
   static const values = <ImportedSiteType>[
     number0,
     number1,
+    number2,
   ];
 
   static ImportedSiteType? fromJson(dynamic value) => ImportedSiteTypeTypeTransformer().decode(value);
@@ -70,6 +72,7 @@ class ImportedSiteTypeTypeTransformer {
       switch (data) {
         case 0: return ImportedSiteType.number0;
         case 1: return ImportedSiteType.number1;
+        case 2: return ImportedSiteType.number2;
         default:
           if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');

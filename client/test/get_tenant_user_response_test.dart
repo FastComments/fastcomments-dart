@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // User tenantUser
+    // APITenantUser tenantUser
     test('to test the property `tenantUser`', () async {
       // TODO
     });

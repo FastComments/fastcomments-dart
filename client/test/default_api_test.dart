@@ -74,6 +74,13 @@ void main() {
       // TODO
     });
 
+    // Creates a new trial account for an AI agent without a human signup. No API key is needed to call this.  The response contains the tenant id, an API key that works immediately against the REST API and the MCP server, and a claim URL. Give the claim URL to the human you are working for: opening it while logged in to FastComments attaches the account to them. Unclaimed accounts, and their keys, are deleted 72 hours after creation. Until claimed, the account has the standard trial limits.
+    //
+    //Future<CreateAgentTenantResponse> createAgentTenant(CreateAgentTenantBody createAgentTenantBody) async
+    test('test createAgentTenant', () async {
+      // TODO
+    });
+
     //Future<CreateEmailTemplateResponse> createEmailTemplate(String tenantId, CreateEmailTemplateBody createEmailTemplateBody) async
     test('test createEmailTemplate', () async {
       // TODO
@@ -86,6 +93,13 @@ void main() {
 
     //Future<CreateModeratorResponse> createModerator(String tenantId, CreateModeratorBody createModeratorBody) async
     test('test createModerator', () async {
+      // TODO
+    });
+
+    // Record a vote on a poll, or move an existing one to a different option. A voter has at most one vote per poll, so calling this again for the same voter moves their vote rather than adding one.  This obeys the site's poll settings: if voting is set to logged-in users only, a vote with just an anonUserId is rejected, and anonymous votes are rate limited per IP per poll.
+    //
+    //Future<CreatePollVoteResponse> createPollVote(String tenantId, CreatePollVoteBody createPollVoteBody) async
+    test('test createPollVote', () async {
       // TODO
     });
 
@@ -134,6 +148,13 @@ void main() {
       // TODO
     });
 
+    // Subscribes a URL to a comment event (REST hook subscribe). Subscribing the same URL to the same event and domain again returns the existing subscription. Deliveries are HMAC signed, see the webhooks guide; the legacy `token` header is never sent to API subscriptions.
+    //
+    //Future<CreateWebhookResponse> createWebhook(String tenantId, CreateWebhookParams createWebhookParams) async
+    test('test createWebhook', () async {
+      // TODO
+    });
+
     //Future<DeleteCommentResult> deleteComment(String tenantId, String id, { String contextUserId, bool isLive }) async
     test('test deleteComment', () async {
       // TODO
@@ -176,6 +197,20 @@ void main() {
 
     //Future<APIEmptyResponse> deletePendingWebhookEvent(String tenantId, String id) async
     test('test deletePendingWebhookEvent', () async {
+      // TODO
+    });
+
+    // Remove a poll from its comment, along with every vote cast on it. The comment itself is left alone.
+    //
+    //Future<APIEmptyResponse> deletePoll(String tenantId, String commentId) async
+    test('test deletePoll', () async {
+      // TODO
+    });
+
+    // Retract a vote. The option it was cast on gives its tally back.
+    //
+    //Future<DeletePollVoteResponse> deletePollVote(String tenantId, String id) async
+    test('test deletePollVote', () async {
       // TODO
     });
 
@@ -224,13 +259,34 @@ void main() {
       // TODO
     });
 
+    // Unsubscribes (REST hook unsubscribe). Only subscriptions created through this API can be deleted here; dashboard-managed webhooks are edited in the dashboard.
+    //
+    //Future<APIEmptyResponse> deleteWebhook(String tenantId, String id) async
+    test('test deleteWebhook', () async {
+      // TODO
+    });
+
     //Future<FlagCommentResponse> flagComment(String tenantId, String id, { String userId, String anonUserId }) async
     test('test flagComment', () async {
       // TODO
     });
 
-    //Future<GetAuditLogsResponse> getAuditLogs(String tenantId, { double limit, double skip, SORTDIR order, double after, double before }) async
+    //Future<GetAuditLogsResponse> getAuditLogs(String tenantId, { int limit, int skip, SORTDIR order, int after, int before, String username, String ip, String crudType, String resourceName, String targetId, String target, bool includeManagedTenants }) async
     test('test getAuditLogs', () async {
+      // TODO
+    });
+
+    // Status, progress and, once done, the result of one batch job.
+    //
+    //Future<GetBatchJobAPIResponse> getBatchJob(String tenantId, String id) async
+    test('test getBatchJob', () async {
+      // TODO
+    });
+
+    // The tenant's batch jobs (imports, exports, page migrations...), newest first.
+    //
+    //Future<GetBatchJobsAPIResponse> getBatchJobs(String tenantId, { String type, String status, int skip }) async
+    test('test getBatchJobs', () async {
       // TODO
     });
 
@@ -291,6 +347,13 @@ void main() {
       // TODO
     });
 
+    // Identifies the credential in use: the tenant it belongs to and, for OAuth tokens, the user who authorized it. Integrations use this to test a connection and label it.
+    //
+    //Future<GetMeResponse> getMe(String tenantId) async
+    test('test getMe', () async {
+      // TODO
+    });
+
     //Future<GetModeratorResponse> getModerator(String tenantId, String id) async
     test('test getModerator', () async {
       // TODO
@@ -316,6 +379,20 @@ void main() {
       // TODO
     });
 
+    // Like count for a page, optionally with the users who liked it.
+    //
+    //Future<GetPageLikesAPIResponse> getPageLikes(String tenantId, String urlId, { PageReactIncludeUserInfo includeUserInfo }) async
+    test('test getPageLikes', () async {
+      // TODO
+    });
+
+    // Custom react counts for a page, optionally with the users who reacted.
+    //
+    //Future<GetPageReactsAPIResponse> getPageReacts(String tenantId, String urlId, { PageReactIncludeUserInfo includeUserInfo }) async
+    test('test getPageReacts', () async {
+      // TODO
+    });
+
     //Future<GetPagesAPIResponse> getPages(String tenantId) async
     test('test getPages', () async {
       // TODO
@@ -328,6 +405,23 @@ void main() {
 
     //Future<GetPendingWebhookEventsResponse> getPendingWebhookEvents(String tenantId, { String commentId, String externalId, String eventType, String type, String domain, double attemptCountGT, double skip }) async
     test('test getPendingWebhookEvents', () async {
+      // TODO
+    });
+
+    //Future<GetPollResponse> getPoll(String tenantId, String commentId) async
+    test('test getPoll', () async {
+      // TODO
+    });
+
+    //Future<GetPollVoteResponse> getPollVote(String tenantId, String id) async
+    test('test getPollVote', () async {
+      // TODO
+    });
+
+    // The individual votes behind one poll's tallies, oldest first.  A poll belongs to a comment, so votes are always read one poll at a time - commentId is required. That keeps every query on the indexes the collection already has.  Obeys the poll's privacy: an anonymous poll's votes cannot be read (poll-anonymous), here or by id.
+    //
+    //Future<GetPollVotesResponse> getPollVotes(String tenantId, String commentId, { String voterId, String optionId, int skip }) async
+    test('test getPollVotes', () async {
       // TODO
     });
 
@@ -456,6 +550,27 @@ void main() {
       // TODO
     });
 
+    // Recent comments in exactly the shape webhook deliveries use, for building integrations (for example Zapier sample data). Every event delivers the same comment object, so `event` only has to be valid.
+    //
+    //Future<GetWebhookSamplePayloadsResponse> getWebhookSamplePayloads(String tenantId, { WebhookEventName event, double limit }) async
+    test('test getWebhookSamplePayloads', () async {
+      // TODO
+    });
+
+    // Lists the webhooks configured for the tenant, both dashboard-managed rows and API subscriptions.
+    //
+    //Future<GetWebhooksResponse> getWebhooks(String tenantId, { WebhookEventName event, String domain, WebhookSource source_, double skip }) async
+    test('test getWebhooks', () async {
+      // TODO
+    });
+
+    // Queues a batch job that moves comments, pages and related records from one urlId or domain to another. \"urlId\" migrations only match the exact urlId. \"domain\" migrations find/replace the value inside every urlId and url. Poll GET /api/v1/batch-jobs/{batchJobId}: once it is done it carries per-migration results and an undoId.
+    //
+    //Future<QueuePageMigrationJobAPIResponse> migratePages(String tenantId, MigrateAPIPagesData migrateAPIPagesData) async
+    test('test migratePages', () async {
+      // TODO
+    });
+
     //Future<PatchDomainConfigResponse> patchDomainConfig(String tenantId, String domainToUpdate, PatchDomainConfigParams patchDomainConfigParams) async
     test('test patchDomainConfig', () async {
       // TODO
@@ -471,6 +586,13 @@ void main() {
       // TODO
     });
 
+    // Edit a poll in place, keeping its tallies: change the question, relabel an option, close or reopen it, or change who may see the voters. Options are addressed by id - to add, remove or reorder them, PUT the full list.
+    //
+    //Future<SavePollResponse> patchPoll(String tenantId, String commentId, CommentPollPatch commentPollPatch) async
+    test('test patchPoll', () async {
+      // TODO
+    });
+
     //Future<PatchSSOUserAPIResponse> patchSSOUser(String tenantId, String id, UpdateAPISSOUserData updateAPISSOUserData, { bool updateComments }) async
     test('test patchSSOUser', () async {
       // TODO
@@ -478,6 +600,13 @@ void main() {
 
     //Future<PutDomainConfigResponse> putDomainConfig(String tenantId, String domainToUpdate, UpdateDomainConfigParams updateDomainConfigParams) async
     test('test putDomainConfig', () async {
+      // TODO
+    });
+
+    // Attach a poll to a comment, or set the full state of the poll it already has.  Options are matched by id: an option sent with the id of an existing option keeps its votes (and takes the new label and position), an option sent without an id is added, and existing options left out of the list are removed along with the votes cast on them.  Keeping no existing option ids on a poll that has votes deletes all of them, so that needs replaceVotes=true.
+    //
+    //Future<SavePollResponse> putPoll(String tenantId, String commentId, CommentPollPutInput commentPollPutInput, { bool replaceVotes }) async
+    test('test putPoll', () async {
       // TODO
     });
 
@@ -528,6 +657,13 @@ void main() {
 
     //Future<FlagCommentResponse> unFlagComment(String tenantId, String id, { String userId, String anonUserId }) async
     test('test unFlagComment', () async {
+      // TODO
+    });
+
+    // Queues a batch job that reverses every migration from one migrate-pages job, newest first. Available for 90 days. Records changed since the migration are left alone, so a later edit is never overwritten. Poll GET /api/v1/batch-jobs/{batchJobId} for the restored/skipped counts.
+    //
+    //Future<QueuePageMigrationJobAPIResponse> undoPageMigrations(String tenantId, String undoId) async
+    test('test undoPageMigrations', () async {
       // TODO
     });
 

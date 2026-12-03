@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // FindCommentsByRangeResponse data
+    // APIQuestionResultsWithComments data
     test('to test the property `data`', () async {
       // TODO
     });

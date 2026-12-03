@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // QuestionConfig questionConfig
+    // APIQuestionConfig questionConfig
     test('to test the property `questionConfig`', () async {
       // TODO
     });

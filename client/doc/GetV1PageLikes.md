@@ -8,6 +8,7 @@ import 'package:fastcomments_dart/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**users** | [**List<PageReactUser>**](PageReactUser.md) | Most recent first. Present when includeUserInfo is passed. Capped at 100 reacts. | [optional] [default to const []]
 **urlIdWS** | **String** |  | 
 **didLike** | **bool** |  | 
 **commentCount** | **int** |  | 

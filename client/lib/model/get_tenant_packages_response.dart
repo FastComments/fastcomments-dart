@@ -19,7 +19,7 @@ class GetTenantPackagesResponse {
 
   APIStatus status;
 
-  List<TenantPackage> tenantPackages;
+  List<APITenantPackage> tenantPackages;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetTenantPackagesResponse &&
@@ -64,7 +64,7 @@ class GetTenantPackagesResponse {
 
       return GetTenantPackagesResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        tenantPackages: TenantPackage.listFromJson(json[r'tenantPackages']),
+        tenantPackages: APITenantPackage.listFromJson(json[r'tenantPackages']),
       );
     }
     return null;

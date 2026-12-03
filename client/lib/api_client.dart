@@ -192,6 +192,10 @@ class ApiClient {
           return APIBannedUser.fromJson(value);
         case 'APIBannedUserWithMultiMatchInfo':
           return APIBannedUserWithMultiMatchInfo.fromJson(value);
+        case 'APIBatchJob':
+          return APIBatchJob.fromJson(value);
+        case 'APIBatchJobPageMigrationResultsInner':
+          return APIBatchJobPageMigrationResultsInner.fromJson(value);
         case 'APIComment':
           return APIComment.fromJson(value);
         case 'APICommentBase':
@@ -202,6 +206,8 @@ class ApiClient {
           return APICommentCommonBannedUser.fromJson(value);
         case 'APICreateUserBadgeResponse':
           return APICreateUserBadgeResponse.fromJson(value);
+        case 'APICustomEmailTemplate':
+          return APICustomEmailTemplate.fromJson(value);
         case 'APIDomainConfiguration':
           return APIDomainConfiguration.fromJson(value);
         case 'APIEmptyResponse':
@@ -210,6 +216,8 @@ class ApiClient {
           return APIEmptySuccessResponse.fromJson(value);
         case 'APIError':
           return APIError.fromJson(value);
+        case 'APIFeedPost':
+          return APIFeedPost.fromJson(value);
         case 'APIGetCommentResponse':
           return APIGetCommentResponse.fromJson(value);
         case 'APIGetCommentsResponse':
@@ -222,12 +230,34 @@ class ApiClient {
           return APIGetUserBadgeResponse.fromJson(value);
         case 'APIGetUserBadgesResponse':
           return APIGetUserBadgesResponse.fromJson(value);
+        case 'APIHashTag':
+          return APIHashTag.fromJson(value);
         case 'APIModerateGetUserBanPreferencesResponse':
           return APIModerateGetUserBanPreferencesResponse.fromJson(value);
         case 'APIModerateUserBanPreferences':
           return APIModerateUserBanPreferences.fromJson(value);
+        case 'APIModerator':
+          return APIModerator.fromJson(value);
         case 'APIPage':
           return APIPage.fromJson(value);
+        case 'APIPendingWebhookEvent':
+          return APIPendingWebhookEvent.fromJson(value);
+        case 'APIPendingWebhookEventComment':
+          return APIPendingWebhookEventComment.fromJson(value);
+        case 'APIQuestionConfig':
+          return APIQuestionConfig.fromJson(value);
+        case 'APIQuestionConfigOption':
+          return APIQuestionConfigOption.fromJson(value);
+        case 'APIQuestionResult':
+          return APIQuestionResult.fromJson(value);
+        case 'APIQuestionResultComment':
+          return APIQuestionResultComment.fromJson(value);
+        case 'APIQuestionResultValue':
+          return APIQuestionResultValue.fromJson(value);
+        case 'APIQuestionResultWithComment':
+          return APIQuestionResultWithComment.fromJson(value);
+        case 'APIQuestionResultsWithComments':
+          return APIQuestionResultsWithComments.fromJson(value);
         case 'APISSOUser':
           return APISSOUser.fromJson(value);
         case 'APISaveCommentResponse':
@@ -238,12 +268,26 @@ class ApiClient {
           return APITenant.fromJson(value);
         case 'APITenantDailyUsage':
           return APITenantDailyUsage.fromJson(value);
+        case 'APITenantPackage':
+          return APITenantPackage.fromJson(value);
+        case 'APITenantUser':
+          return APITenantUser.fromJson(value);
         case 'APITicket':
           return APITicket.fromJson(value);
         case 'APITicketDetail':
           return APITicketDetail.fromJson(value);
         case 'APITicketFile':
           return APITicketFile.fromJson(value);
+        case 'APIUser':
+          return APIUser.fromJson(value);
+        case 'APIUserBadge':
+          return APIUserBadge.fromJson(value);
+        case 'APIUserBadgeProgress':
+          return APIUserBadgeProgress.fromJson(value);
+        case 'APIUserNotification':
+          return APIUserNotification.fromJson(value);
+        case 'APIUserNotificationCount':
+          return APIUserNotificationCount.fromJson(value);
         case 'APIUserSubscription':
           return APIUserSubscription.fromJson(value);
         case 'AddDomainConfigParams':
@@ -338,12 +382,22 @@ class ApiClient {
           return CommentData.fromJson(value);
         case 'CommentHTMLRenderingMode':
           return CommentHTMLRenderingModeTypeTransformer().decode(value);
-        case 'CommentLogData':
-          return CommentLogData.fromJson(value);
-        case 'CommentLogEntry':
-          return CommentLogEntry.fromJson(value);
-        case 'CommentLogType':
-          return CommentLogTypeTypeTransformer().decode(value);
+        case 'CommentPoll':
+          return CommentPoll.fromJson(value);
+        case 'CommentPollInput':
+          return CommentPollInput.fromJson(value);
+        case 'CommentPollOption':
+          return CommentPollOption.fromJson(value);
+        case 'CommentPollOptionInput':
+          return CommentPollOptionInput.fromJson(value);
+        case 'CommentPollPatch':
+          return CommentPollPatch.fromJson(value);
+        case 'CommentPollPatchOptionsInner':
+          return CommentPollPatchOptionsInner.fromJson(value);
+        case 'CommentPollPutInput':
+          return CommentPollPutInput.fromJson(value);
+        case 'CommentPollUpdate':
+          return CommentPollUpdate.fromJson(value);
         case 'CommentQuestionResultsRenderingType':
           return CommentQuestionResultsRenderingTypeTypeTransformer().decode(value);
         case 'CommentQuestionsRequired':
@@ -352,6 +406,14 @@ class ApiClient {
           return CommentTextUpdateRequest.fromJson(value);
         case 'CommentThreadDeletionMode':
           return CommentThreadDeletionModeTypeTransformer().decode(value);
+        case 'CommentTranslationMode':
+          return CommentTranslationModeTypeTransformer().decode(value);
+        case 'CommentTranslationPublic':
+          return CommentTranslationPublic.fromJson(value);
+        case 'CommentTranslationsRequest':
+          return CommentTranslationsRequest.fromJson(value);
+        case 'CommentTranslationsResponse':
+          return CommentTranslationsResponse.fromJson(value);
         case 'CommentUserBadgeInfo':
           return CommentUserBadgeInfo.fromJson(value);
         case 'CommentUserHashTagInfo':
@@ -368,6 +430,10 @@ class ApiClient {
           return CreateAPISSOUserData.fromJson(value);
         case 'CreateAPIUserSubscriptionData':
           return CreateAPIUserSubscriptionData.fromJson(value);
+        case 'CreateAgentTenantBody':
+          return CreateAgentTenantBody.fromJson(value);
+        case 'CreateAgentTenantResponse':
+          return CreateAgentTenantResponse.fromJson(value);
         case 'CreateCommentParams':
           return CreateCommentParams.fromJson(value);
         case 'CreateEmailTemplateBody':
@@ -388,8 +454,14 @@ class ApiClient {
           return CreateModeratorBody.fromJson(value);
         case 'CreateModeratorResponse':
           return CreateModeratorResponse.fromJson(value);
+        case 'CreatePollVoteBody':
+          return CreatePollVoteBody.fromJson(value);
+        case 'CreatePollVoteResponse':
+          return CreatePollVoteResponse.fromJson(value);
         case 'CreateQuestionConfigBody':
           return CreateQuestionConfigBody.fromJson(value);
+        case 'CreateQuestionConfigBodyCustomOptionsInner':
+          return CreateQuestionConfigBodyCustomOptionsInner.fromJson(value);
         case 'CreateQuestionConfigResponse':
           return CreateQuestionConfigResponse.fromJson(value);
         case 'CreateQuestionResultBody':
@@ -418,10 +490,12 @@ class ApiClient {
           return CreateUserBadgeParams.fromJson(value);
         case 'CreateV1PageReact':
           return CreateV1PageReact.fromJson(value);
+        case 'CreateWebhookParams':
+          return CreateWebhookParams.fromJson(value);
+        case 'CreateWebhookResponse':
+          return CreateWebhookResponse.fromJson(value);
         case 'CustomConfigParameters':
           return CustomConfigParameters.fromJson(value);
-        case 'CustomEmailTemplate':
-          return CustomEmailTemplate.fromJson(value);
         case 'DeleteCommentAction':
           return DeleteCommentActionTypeTransformer().decode(value);
         case 'DeleteCommentResult':
@@ -434,6 +508,8 @@ class ApiClient {
           return DeleteHashTagRequestBody.fromJson(value);
         case 'DeletePageAPIResponse':
           return DeletePageAPIResponse.fromJson(value);
+        case 'DeletePollVoteResponse':
+          return DeletePollVoteResponse.fromJson(value);
         case 'DeleteSSOUserAPIResponse':
           return DeleteSSOUserAPIResponse.fromJson(value);
         case 'DeleteSubscriptionAPIResponse':
@@ -448,10 +524,6 @@ class ApiClient {
           return EmailTemplateRenderErrorResponse.fromJson(value);
         case 'EventLogEntry':
           return EventLogEntry.fromJson(value);
-        case 'FComment':
-          return FComment.fromJson(value);
-        case 'FCommentMeta':
-          return FCommentMeta.fromJson(value);
         case 'FeedPost':
           return FeedPost.fromJson(value);
         case 'FeedPostLink':
@@ -464,10 +536,6 @@ class ApiClient {
           return FeedPostStats.fromJson(value);
         case 'FeedPostsStatsResponse':
           return FeedPostsStatsResponse.fromJson(value);
-        case 'FindCommentsByRangeItem':
-          return FindCommentsByRangeItem.fromJson(value);
-        case 'FindCommentsByRangeResponse':
-          return FindCommentsByRangeResponse.fromJson(value);
         case 'FlagCommentResponse':
           return FlagCommentResponse.fromJson(value);
         case 'GetAuditLogsResponse':
@@ -476,6 +544,10 @@ class ApiClient {
           return GetBannedUsersCountResponse.fromJson(value);
         case 'GetBannedUsersFromCommentResponse':
           return GetBannedUsersFromCommentResponse.fromJson(value);
+        case 'GetBatchJobAPIResponse':
+          return GetBatchJobAPIResponse.fromJson(value);
+        case 'GetBatchJobsAPIResponse':
+          return GetBatchJobsAPIResponse.fromJson(value);
         case 'GetCachedNotificationCountResponse':
           return GetCachedNotificationCountResponse.fromJson(value);
         case 'GetCommentBanStatusResponse':
@@ -516,6 +588,8 @@ class ApiClient {
           return GetGifsTrendingResponse.fromJson(value);
         case 'GetHashTagsResponse':
           return GetHashTagsResponse.fromJson(value);
+        case 'GetMeResponse':
+          return GetMeResponse.fromJson(value);
         case 'GetModeratorResponse':
           return GetModeratorResponse.fromJson(value);
         case 'GetModeratorsResponse':
@@ -528,12 +602,24 @@ class ApiClient {
           return GetNotificationsResponse.fromJson(value);
         case 'GetPageByURLIdAPIResponse':
           return GetPageByURLIdAPIResponse.fromJson(value);
+        case 'GetPageLikesAPIResponse':
+          return GetPageLikesAPIResponse.fromJson(value);
+        case 'GetPageReactsAPIResponse':
+          return GetPageReactsAPIResponse.fromJson(value);
         case 'GetPagesAPIResponse':
           return GetPagesAPIResponse.fromJson(value);
         case 'GetPendingWebhookEventCountResponse':
           return GetPendingWebhookEventCountResponse.fromJson(value);
         case 'GetPendingWebhookEventsResponse':
           return GetPendingWebhookEventsResponse.fromJson(value);
+        case 'GetPollResponse':
+          return GetPollResponse.fromJson(value);
+        case 'GetPollVoteResponse':
+          return GetPollVoteResponse.fromJson(value);
+        case 'GetPollVoterNamesSuccessResponse':
+          return GetPollVoterNamesSuccessResponse.fromJson(value);
+        case 'GetPollVotesResponse':
+          return GetPollVotesResponse.fromJson(value);
         case 'GetPublicFeedPostsResponse':
           return GetPublicFeedPostsResponse.fromJson(value);
         case 'GetPublicPagesResponse':
@@ -600,6 +686,10 @@ class ApiClient {
           return GetVotesForUserResponse.fromJson(value);
         case 'GetVotesResponse':
           return GetVotesResponse.fromJson(value);
+        case 'GetWebhookSamplePayloadsResponse':
+          return GetWebhookSamplePayloadsResponse.fromJson(value);
+        case 'GetWebhooksResponse':
+          return GetWebhooksResponse.fromJson(value);
         case 'GifGetLargeResponse':
           return GifGetLargeResponse.fromJson(value);
         case 'GifRating':
@@ -618,8 +708,6 @@ class ApiClient {
           return IgnoredResponse.fromJson(value);
         case 'ImageContentProfanityLevel':
           return ImageContentProfanityLevelTypeTransformer().decode(value);
-        case 'ImportedAgentApprovalNotificationFrequency':
-          return ImportedAgentApprovalNotificationFrequencyTypeTransformer().decode(value);
         case 'ImportedSiteType':
           return ImportedSiteTypeTypeTransformer().decode(value);
         case 'LiveEvent':
@@ -628,12 +716,16 @@ class ApiClient {
           return LiveEventExtraInfo.fromJson(value);
         case 'LiveEventType':
           return LiveEventTypeTypeTransformer().decode(value);
+        case 'MeAuthType':
+          return MeAuthTypeTypeTransformer().decode(value);
         case 'MediaAsset':
           return MediaAsset.fromJson(value);
         case 'MentionAutoCompleteMode':
           return MentionAutoCompleteModeTypeTransformer().decode(value);
         case 'MetaItem':
           return MetaItem.fromJson(value);
+        case 'MigrateAPIPagesData':
+          return MigrateAPIPagesData.fromJson(value);
         case 'ModerationAPIChildCommentsResponse':
           return ModerationAPIChildCommentsResponse.fromJson(value);
         case 'ModerationAPIComment':
@@ -668,18 +760,38 @@ class ApiClient {
           return ModerationSiteSearchResponse.fromJson(value);
         case 'ModerationSuggestResponse':
           return ModerationSuggestResponse.fromJson(value);
+        case 'ModerationTenantBadge':
+          return ModerationTenantBadge.fromJson(value);
+        case 'ModerationUserBadge':
+          return ModerationUserBadge.fromJson(value);
         case 'ModerationUserSearchProjected':
           return ModerationUserSearchProjected.fromJson(value);
         case 'ModerationUserSearchResponse':
           return ModerationUserSearchResponse.fromJson(value);
-        case 'Moderator':
-          return Moderator.fromJson(value);
         case 'NotificationAndCount':
           return NotificationAndCount.fromJson(value);
         case 'NotificationObjectType':
           return NotificationObjectTypeTypeTransformer().decode(value);
         case 'NotificationType':
           return NotificationTypeTypeTransformer().decode(value);
+        case 'OAuthScope':
+          return OAuthScopeTypeTransformer().decode(value);
+        case 'PageCustomReactUser':
+          return PageCustomReactUser.fromJson(value);
+        case 'PageMigration':
+          return PageMigration.fromJson(value);
+        case 'PageMigrationFailure':
+          return PageMigrationFailure.fromJson(value);
+        case 'PageMigrationSuccess':
+          return PageMigrationSuccess.fromJson(value);
+        case 'PageMigrationType':
+          return PageMigrationTypeTypeTransformer().decode(value);
+        case 'PageMigrationUndoCounts':
+          return PageMigrationUndoCounts.fromJson(value);
+        case 'PageReactIncludeUserInfo':
+          return PageReactIncludeUserInfoTypeTransformer().decode(value);
+        case 'PageReactUser':
+          return PageReactUser.fromJson(value);
         case 'PageUserEntry':
           return PageUserEntry.fromJson(value);
         case 'PageUsersInfoResponse':
@@ -698,8 +810,14 @@ class ApiClient {
           return PatchPageAPIResponse.fromJson(value);
         case 'PatchSSOUserAPIResponse':
           return PatchSSOUserAPIResponse.fromJson(value);
-        case 'PendingCommentToSyncOutbound':
-          return PendingCommentToSyncOutbound.fromJson(value);
+        case 'PollCreationMode':
+          return PollCreationModeTypeTransformer().decode(value);
+        case 'PollPrivacy':
+          return PollPrivacyTypeTransformer().decode(value);
+        case 'PollVoterEntry':
+          return PollVoterEntry.fromJson(value);
+        case 'PollVotingMode':
+          return PollVotingModeTypeTransformer().decode(value);
         case 'PostRemoveCommentApiResponse':
           return PostRemoveCommentApiResponse.fromJson(value);
         case 'PreBanSummary':
@@ -722,12 +840,18 @@ class ApiClient {
           return PublicComment.fromJson(value);
         case 'PublicCommentBase':
           return PublicCommentBase.fromJson(value);
+        case 'PublicCommentWithPage':
+          return PublicCommentWithPage.fromJson(value);
         case 'PublicFeedPostsResponse':
           return PublicFeedPostsResponse.fromJson(value);
         case 'PublicPage':
           return PublicPage.fromJson(value);
+        case 'PublicPollVote':
+          return PublicPollVote.fromJson(value);
         case 'PublicVote':
           return PublicVote.fromJson(value);
+        case 'PublicWebhook':
+          return PublicWebhook.fromJson(value);
         case 'PutDomainConfigResponse':
           return PutDomainConfigResponse.fromJson(value);
         case 'PutSSOUserAPIResponse':
@@ -736,28 +860,30 @@ class ApiClient {
           return QueryPredicate.fromJson(value);
         case 'QueryPredicateValue':
           return QueryPredicateValue.fromJson(value);
-        case 'QuestionConfig':
-          return QuestionConfig.fromJson(value);
-        case 'QuestionConfigCustomOptionsInner':
-          return QuestionConfigCustomOptionsInner.fromJson(value);
+        case 'QuestionCondition':
+          return QuestionCondition.fromJson(value);
+        case 'QuestionConditionOperator':
+          return QuestionConditionOperatorTypeTransformer().decode(value);
         case 'QuestionDatum':
           return QuestionDatum.fromJson(value);
         case 'QuestionRenderingType':
           return QuestionRenderingTypeTypeTransformer().decode(value);
-        case 'QuestionResult':
-          return QuestionResult.fromJson(value);
         case 'QuestionResultAggregationOverall':
           return QuestionResultAggregationOverall.fromJson(value);
         case 'QuestionSubQuestionVisibility':
           return QuestionSubQuestionVisibilityTypeTransformer().decode(value);
         case 'QuestionWhenSave':
           return QuestionWhenSaveTypeTransformer().decode(value);
+        case 'QueuePageMigrationJobAPIResponse':
+          return QueuePageMigrationJobAPIResponse.fromJson(value);
         case 'ReactBodyParams':
           return ReactBodyParams.fromJson(value);
         case 'ReactFeedPostResponse':
           return ReactFeedPostResponse.fromJson(value);
         case 'RecordStringBeforeStringOrNullAfterStringOrNullValue':
           return RecordStringBeforeStringOrNullAfterStringOrNullValue.fromJson(value);
+        case 'RecordStringStringOrNumberOrNumberArrayValue':
+          return RecordStringStringOrNumberOrNumberArrayValue.fromJson(value);
         case 'RemoveCommentActionResponse':
           return RemoveCommentActionResponse.fromJson(value);
         case 'RemoveUserBadgeResponse':
@@ -768,10 +894,6 @@ class ApiClient {
           return RenderEmailTemplateResponse.fromJson(value);
         case 'RenderableUserNotification':
           return RenderableUserNotification.fromJson(value);
-        case 'RepeatCommentCheckIgnoredReason':
-          return RepeatCommentCheckIgnoredReasonTypeTransformer().decode(value);
-        case 'RepeatCommentHandlingAction':
-          return RepeatCommentHandlingActionTypeTransformer().decode(value);
         case 'ReplaceTenantPackageBody':
           return ReplaceTenantPackageBody.fromJson(value);
         case 'ReplaceTenantUserBody':
@@ -788,6 +910,14 @@ class ApiClient {
           return SaveCommentsBulkResponse.fromJson(value);
         case 'SaveCommentsResponseWithPresence':
           return SaveCommentsResponseWithPresence.fromJson(value);
+        case 'SaveCustomEmailTemplateData':
+          return SaveCustomEmailTemplateData.fromJson(value);
+        case 'SaveCustomEmailTemplateParams':
+          return SaveCustomEmailTemplateParams.fromJson(value);
+        case 'SaveCustomEmailTemplateResponse':
+          return SaveCustomEmailTemplateResponse.fromJson(value);
+        case 'SavePollResponse':
+          return SavePollResponse.fromJson(value);
         case 'SearchUsersResponse':
           return SearchUsersResponse.fromJson(value);
         case 'SearchUsersResult':
@@ -810,14 +940,10 @@ class ApiClient {
           return SortDirectionsTypeTransformer().decode(value);
         case 'SpamRule':
           return SpamRule.fromJson(value);
+        case 'SubQuestionCondition':
+          return SubQuestionCondition.fromJson(value);
         case 'TOSConfig':
           return TOSConfig.fromJson(value);
-        case 'TenantBadge':
-          return TenantBadge.fromJson(value);
-        case 'TenantHashTag':
-          return TenantHashTag.fromJson(value);
-        case 'TenantPackage':
-          return TenantPackage.fromJson(value);
         case 'UnBlockFromCommentParams':
           return UnBlockFromCommentParams.fromJson(value);
         case 'UnblockSuccess':
@@ -866,16 +992,8 @@ class ApiClient {
           return UpdateUserNotificationStatusResponse.fromJson(value);
         case 'UploadImageResponse':
           return UploadImageResponse.fromJson(value);
-        case 'User':
-          return User.fromJson(value);
-        case 'UserBadge':
-          return UserBadge.fromJson(value);
-        case 'UserBadgeProgress':
-          return UserBadgeProgress.fromJson(value);
         case 'UserNotification':
           return UserNotification.fromJson(value);
-        case 'UserNotificationCount':
-          return UserNotificationCount.fromJson(value);
         case 'UserNotificationWriteResponse':
           return UserNotificationWriteResponse.fromJson(value);
         case 'UserPresenceData':
@@ -896,12 +1014,24 @@ class ApiClient {
           return VoteBodyParams.fromJson(value);
         case 'VoteDeleteResponse':
           return VoteDeleteResponse.fromJson(value);
+        case 'VotePollBody':
+          return VotePollBody.fromJson(value);
+        case 'VotePollResponse':
+          return VotePollResponse.fromJson(value);
         case 'VoteResponse':
           return VoteResponse.fromJson(value);
         case 'VoteResponseUser':
           return VoteResponseUser.fromJson(value);
         case 'VoteStyle':
           return VoteStyleTypeTransformer().decode(value);
+        case 'WebhookComment':
+          return WebhookComment.fromJson(value);
+        case 'WebhookEventName':
+          return WebhookEventNameTypeTransformer().decode(value);
+        case 'WebhookHTTPMethod':
+          return WebhookHTTPMethodTypeTransformer().decode(value);
+        case 'WebhookSource':
+          return WebhookSourceTypeTransformer().decode(value);
         default:
           dynamic match;
           if (value is List && (match = _regList.firstMatch(targetType)?.group(1)) != null) {

@@ -146,6 +146,11 @@ void main() {
       // TODO
     });
 
+    // CommentPoll poll
+    test('to test the property `poll`', () async {
+      // TODO
+    });
+
     // bool requiresVerification
     test('to test the property `requiresVerification`', () async {
       // TODO

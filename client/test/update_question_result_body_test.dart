@@ -36,6 +36,12 @@ void main() {
       // TODO
     });
 
+    // Selected option indexes for multi-choice questions.
+    // List<double> values (default value: const [])
+    test('to test the property `values`', () async {
+      // TODO
+    });
+
     // String commentId
     test('to test the property `commentId`', () async {
       // TODO

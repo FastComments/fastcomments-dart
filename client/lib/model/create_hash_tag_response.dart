@@ -19,7 +19,7 @@ class CreateHashTagResponse {
 
   APIStatus status;
 
-  TenantHashTag hashTag;
+  APIHashTag hashTag;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateHashTagResponse &&
@@ -64,7 +64,7 @@ class CreateHashTagResponse {
 
       return CreateHashTagResponse(
         status: APIStatus.fromJson(json[r'status'])!,
-        hashTag: TenantHashTag.fromJson(json[r'hashTag'])!,
+        hashTag: APIHashTag.fromJson(json[r'hashTag'])!,
       );
     }
     return null;

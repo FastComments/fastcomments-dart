@@ -21,7 +21,7 @@ void main() {
       // TODO
     });
 
-    // UserBadgeProgress userBadgeProgress
+    // APIUserBadgeProgress userBadgeProgress
     test('to test the property `userBadgeProgress`', () async {
       // TODO
     });

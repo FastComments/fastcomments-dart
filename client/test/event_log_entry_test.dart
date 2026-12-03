@@ -46,6 +46,11 @@ void main() {
       // TODO
     });
 
+    // String domain
+    test('to test the property `domain`', () async {
+      // TODO
+    });
+
 
   });
 

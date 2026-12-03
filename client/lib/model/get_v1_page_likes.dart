@@ -13,12 +13,16 @@ part of openapi.api;
 class GetV1PageLikes {
   /// Returns a new [GetV1PageLikes] instance.
   GetV1PageLikes({
+    this.users = const [],
     required this.urlIdWS,
     required this.didLike,
     required this.commentCount,
     required this.likeCount,
     required this.status,
   });
+
+  /// Most recent first. Present when includeUserInfo is passed. Capped at 100 reacts.
+  List<PageReactUser> users;
 
   String urlIdWS;
 
@@ -32,7 +36,8 @@ class GetV1PageLikes {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetV1PageLikes &&
-    other.urlIdWS == urlIdWS &&
+    _deepEquality.equals(other.users, users) &&
+      other.urlIdWS == urlIdWS &&
       other.didLike == didLike &&
       other.commentCount == commentCount &&
       other.likeCount == likeCount &&
@@ -42,7 +47,8 @@ class GetV1PageLikes {
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
-    (urlIdWS.hashCode) +
+    (users.hashCode) +
+      (urlIdWS.hashCode) +
       (didLike.hashCode) +
       (commentCount.hashCode) +
       (likeCount.hashCode) +
@@ -50,10 +56,11 @@ class GetV1PageLikes {
   
 
   @override
-  String toString() => 'GetV1PageLikes[urlIdWS=$urlIdWS, didLike=$didLike, commentCount=$commentCount, likeCount=$likeCount, status=$status]';
+  String toString() => 'GetV1PageLikes[users=$users, urlIdWS=$urlIdWS, didLike=$didLike, commentCount=$commentCount, likeCount=$likeCount, status=$status]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
+      json[r'users'] = this.users;
       json[r'urlIdWS'] = this.urlIdWS;
       json[r'didLike'] = this.didLike;
       json[r'commentCount'] = this.commentCount;
@@ -87,6 +94,7 @@ class GetV1PageLikes {
       }());
 
       return GetV1PageLikes(
+        users: PageReactUser.listFromJson(json[r'users']),
         urlIdWS: mapValueOfType<String>(json, r'urlIdWS')!,
         didLike: mapValueOfType<bool>(json, r'didLike')!,
         commentCount: mapValueOfType<int>(json, r'commentCount')!,

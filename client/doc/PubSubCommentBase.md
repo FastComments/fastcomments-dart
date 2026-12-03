@@ -37,6 +37,7 @@ Name | Type | Description | Notes
 **isSpam** | **bool** |  | [optional] 
 **anonUserId** | **String** |  | [optional] 
 **feedbackIds** | **List<String>** |  | [optional] [default to const []]
+**poll** | [**CommentPoll**](CommentPoll.md) |  | [optional] 
 **flagCount** | **int** |  | [optional] 
 **domain** | **String** |  | [optional] 
 **url** | **String** |  | 

@@ -35,6 +35,7 @@ Method | HTTP request | Description
 [**getOfflineUsers**](PublicApi.md#getofflineusers) | **GET** /pages/{tenantId}/users/offline | 
 [**getOnlineUsers**](PublicApi.md#getonlineusers) | **GET** /pages/{tenantId}/users/online | 
 [**getPagesPublic**](PublicApi.md#getpagespublic) | **GET** /pages/{tenantId} | 
+[**getPollVoters**](PublicApi.md#getpollvoters) | **GET** /polls/{tenantId}/{commentId}/voters | 
 [**getTranslations**](PublicApi.md#gettranslations) | **GET** /translations/{namespace}/{component} | 
 [**getUserNotificationCount**](PublicApi.md#getusernotificationcount) | **GET** /user-notifications/get-count | 
 [**getUserNotifications**](PublicApi.md#getusernotifications) | **GET** /user-notifications | 
@@ -52,6 +53,7 @@ Method | HTTP request | Description
 [**resetUserNotifications**](PublicApi.md#resetusernotifications) | **POST** /user-notifications/reset | 
 [**searchUsers**](PublicApi.md#searchusers) | **GET** /user-search/{tenantId} | 
 [**setCommentText**](PublicApi.md#setcommenttext) | **POST** /comments/{tenantId}/{commentId}/update-text | 
+[**translateComments**](PublicApi.md#translatecomments) | **POST** /comments/{tenantId}/translations | 
 [**unBlockCommentPublic**](PublicApi.md#unblockcommentpublic) | **DELETE** /block-from-comment/{commentId} | 
 [**unLockComment**](PublicApi.md#unlockcomment) | **POST** /comments/{tenantId}/{commentId}/unlock | 
 [**unPinComment**](PublicApi.md#unpincomment) | **POST** /comments/{tenantId}/{commentId}/unpin | 
@@ -61,6 +63,7 @@ Method | HTTP request | Description
 [**updateUserNotificationStatus**](PublicApi.md#updateusernotificationstatus) | **POST** /user-notifications/{notificationId}/mark/{newStatus} | 
 [**uploadImage**](PublicApi.md#uploadimage) | **POST** /upload-image/{tenantId} | 
 [**voteComment**](PublicApi.md#votecomment) | **POST** /comments/{tenantId}/{commentId}/vote | 
+[**votePoll**](PublicApi.md#votepoll) | **PUT** /polls/{tenantId}/{commentId}/vote | 
 
 
 # **blockFromCommentPublic**
@@ -171,9 +174,10 @@ final broadcastId = broadcastId_example; // String |
 final commentData = CommentData(); // CommentData | 
 final sessionId = sessionId_example; // String | 
 final sso = sso_example; // String | 
+final locale = locale_example; // String | 
 
 try {
-    final result = api_instance.createCommentPublic(tenantId, urlId, broadcastId, commentData, CreateCommentPublicOptions(sessionId: sessionId, sso: sso));
+    final result = api_instance.createCommentPublic(tenantId, urlId, broadcastId, commentData, CreateCommentPublicOptions(sessionId: sessionId, sso: sso, locale: locale));
     print(result);
 } catch (e) {
     print('Exception when calling PublicApi->createCommentPublic: $e\n');
@@ -190,6 +194,7 @@ Name | Type | Description  | Notes
  **commentData** | [**CommentData**](CommentData.md)|  | 
  **sessionId** | **String**|  | [optional] 
  **sso** | **String**|  | [optional] 
+ **locale** | **String**|  | [optional] 
 
 ### Return type
 
@@ -254,7 +259,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createV1PageReact**
-> CreateV1PageReact createV1PageReact(tenantId, urlId, title)
+> CreateV1PageReact createV1PageReact(tenantId, urlId, CreateV1PageReactOptions options)
 
 
 
@@ -266,9 +271,10 @@ final api_instance = PublicApi();
 final tenantId = tenantId_example; // String | 
 final urlId = urlId_example; // String | 
 final title = title_example; // String | 
+final sso = sso_example; // String | 
 
 try {
-    final result = api_instance.createV1PageReact(tenantId, urlId, title);
+    final result = api_instance.createV1PageReact(tenantId, urlId, CreateV1PageReactOptions(title: title, sso: sso));
     print(result);
 } catch (e) {
     print('Exception when calling PublicApi->createV1PageReact: $e\n');
@@ -282,6 +288,7 @@ Name | Type | Description  | Notes
  **tenantId** | **String**|  | 
  **urlId** | **String**|  | 
  **title** | **String**|  | [optional] 
+ **sso** | **String**|  | [optional] 
 
 ### Return type
 
@@ -299,7 +306,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createV2PageReact**
-> CreateV1PageReact createV2PageReact(tenantId, urlId, id, title)
+> CreateV1PageReact createV2PageReact(tenantId, urlId, id, CreateV2PageReactOptions options)
 
 
 
@@ -312,9 +319,10 @@ final tenantId = tenantId_example; // String |
 final urlId = urlId_example; // String | 
 final id = id_example; // String | 
 final title = title_example; // String | 
+final sso = sso_example; // String | 
 
 try {
-    final result = api_instance.createV2PageReact(tenantId, urlId, id, title);
+    final result = api_instance.createV2PageReact(tenantId, urlId, id, CreateV2PageReactOptions(title: title, sso: sso));
     print(result);
 } catch (e) {
     print('Exception when calling PublicApi->createV2PageReact: $e\n');
@@ -329,6 +337,7 @@ Name | Type | Description  | Notes
  **urlId** | **String**|  | 
  **id** | **String**|  | 
  **title** | **String**|  | [optional] 
+ **sso** | **String**|  | [optional] 
 
 ### Return type
 
@@ -495,7 +504,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deleteV1PageReact**
-> CreateV1PageReact deleteV1PageReact(tenantId, urlId)
+> CreateV1PageReact deleteV1PageReact(tenantId, urlId, sso)
 
 
 
@@ -506,9 +515,10 @@ import 'package:fastcomments_dart/api.dart';
 final api_instance = PublicApi();
 final tenantId = tenantId_example; // String | 
 final urlId = urlId_example; // String | 
+final sso = sso_example; // String | 
 
 try {
-    final result = api_instance.deleteV1PageReact(tenantId, urlId);
+    final result = api_instance.deleteV1PageReact(tenantId, urlId, sso);
     print(result);
 } catch (e) {
     print('Exception when calling PublicApi->deleteV1PageReact: $e\n');
@@ -521,6 +531,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **tenantId** | **String**|  | 
  **urlId** | **String**|  | 
+ **sso** | **String**|  | [optional] 
 
 ### Return type
 
@@ -538,7 +549,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deleteV2PageReact**
-> CreateV1PageReact deleteV2PageReact(tenantId, urlId, id)
+> CreateV1PageReact deleteV2PageReact(tenantId, urlId, id, sso)
 
 
 
@@ -550,9 +561,10 @@ final api_instance = PublicApi();
 final tenantId = tenantId_example; // String | 
 final urlId = urlId_example; // String | 
 final id = id_example; // String | 
+final sso = sso_example; // String | 
 
 try {
-    final result = api_instance.deleteV2PageReact(tenantId, urlId, id);
+    final result = api_instance.deleteV2PageReact(tenantId, urlId, id, sso);
     print(result);
 } catch (e) {
     print('Exception when calling PublicApi->deleteV2PageReact: $e\n');
@@ -566,6 +578,7 @@ Name | Type | Description  | Notes
  **tenantId** | **String**|  | 
  **urlId** | **String**|  | 
  **id** | **String**|  | 
+ **sso** | **String**|  | [optional] 
 
 ### Return type
 
@@ -816,9 +829,11 @@ final userId = userId_example; // String |
 final customConfigStr = customConfigStr_example; // String | 
 final afterCommentId = afterCommentId_example; // String | 
 final beforeCommentId = beforeCommentId_example; // String | 
+final questionId = questionId_example; // String | 
+final questionValue = 56; // int | 
 
 try {
-    final result = api_instance.getCommentsPublic(tenantId, urlId, GetCommentsPublicOptions(page: page, direction: direction, sso: sso, skip: skip, skipChildren: skipChildren, limit: limit, limitChildren: limitChildren, countChildren: countChildren, fetchPageForCommentId: fetchPageForCommentId, includeConfig: includeConfig, countAll: countAll, includei10n: includei10n, locale: locale, modules: modules, isCrawler: isCrawler, includeNotificationCount: includeNotificationCount, asTree: asTree, maxTreeDepth: maxTreeDepth, useFullTranslationIds: useFullTranslationIds, parentId: parentId, searchText: searchText, hashTags: hashTags, userId: userId, customConfigStr: customConfigStr, afterCommentId: afterCommentId, beforeCommentId: beforeCommentId));
+    final result = api_instance.getCommentsPublic(tenantId, urlId, GetCommentsPublicOptions(page: page, direction: direction, sso: sso, skip: skip, skipChildren: skipChildren, limit: limit, limitChildren: limitChildren, countChildren: countChildren, fetchPageForCommentId: fetchPageForCommentId, includeConfig: includeConfig, countAll: countAll, includei10n: includei10n, locale: locale, modules: modules, isCrawler: isCrawler, includeNotificationCount: includeNotificationCount, asTree: asTree, maxTreeDepth: maxTreeDepth, useFullTranslationIds: useFullTranslationIds, parentId: parentId, searchText: searchText, hashTags: hashTags, userId: userId, customConfigStr: customConfigStr, afterCommentId: afterCommentId, beforeCommentId: beforeCommentId, questionId: questionId, questionValue: questionValue));
     print(result);
 } catch (e) {
     print('Exception when calling PublicApi->getCommentsPublic: $e\n');
@@ -857,6 +872,8 @@ Name | Type | Description  | Notes
  **customConfigStr** | **String**|  | [optional] 
  **afterCommentId** | **String**|  | [optional] 
  **beforeCommentId** | **String**|  | [optional] 
+ **questionId** | **String**|  | [optional] 
+ **questionValue** | **int**|  | [optional] 
 
 ### Return type
 
@@ -1365,6 +1382,59 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getPollVoters**
+> GetPollVoterNamesSuccessResponse getPollVoters(tenantId, commentId, GetPollVotersOptions options)
+
+
+
+Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+
+final api_instance = PublicApi();
+final tenantId = tenantId_example; // String | 
+final commentId = commentId_example; // String | 
+final urlId = urlId_example; // String | 
+final page = 56; // int | 
+final search = search_example; // String | 
+final sso = sso_example; // String | 
+
+try {
+    final result = api_instance.getPollVoters(tenantId, commentId, GetPollVotersOptions(urlId: urlId, page: page, search: search, sso: sso));
+    print(result);
+} catch (e) {
+    print('Exception when calling PublicApi->getPollVoters: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **commentId** | **String**|  | 
+ **urlId** | **String**|  | [optional] 
+ **page** | **int**|  | [optional] 
+ **search** | **String**|  | [optional] 
+ **sso** | **String**|  | [optional] 
+
+### Return type
+
+[**GetPollVoterNamesSuccessResponse**](GetPollVoterNamesSuccessResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getTranslations**
 > GetTranslationsResponse getTranslations(namespace, component, GetTranslationsOptions options)
 
@@ -1654,7 +1724,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getV1PageLikes**
-> GetV1PageLikes getV1PageLikes(tenantId, urlId)
+> GetV1PageLikes getV1PageLikes(tenantId, urlId, GetV1PageLikesOptions options)
 
 
 
@@ -1665,9 +1735,11 @@ import 'package:fastcomments_dart/api.dart';
 final api_instance = PublicApi();
 final tenantId = tenantId_example; // String | 
 final urlId = urlId_example; // String | 
+final sso = sso_example; // String | 
+final includeUserInfo = ; // PageReactIncludeUserInfo | When set, returns the users who liked the page (avatars and usernames). Only \"public\" is accepted, which omits private profiles.
 
 try {
-    final result = api_instance.getV1PageLikes(tenantId, urlId);
+    final result = api_instance.getV1PageLikes(tenantId, urlId, GetV1PageLikesOptions(sso: sso, includeUserInfo: includeUserInfo));
     print(result);
 } catch (e) {
     print('Exception when calling PublicApi->getV1PageLikes: $e\n');
@@ -1680,6 +1752,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **tenantId** | **String**|  | 
  **urlId** | **String**|  | 
+ **sso** | **String**|  | [optional] 
+ **includeUserInfo** | [**PageReactIncludeUserInfo**](.md)| When set, returns the users who liked the page (avatars and usernames). Only \"public\" is accepted, which omits private profiles. | [optional] 
 
 ### Return type
 
@@ -1697,7 +1771,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getV2PageReactUsers**
-> GetV2PageReactUsersResponse getV2PageReactUsers(tenantId, urlId, id)
+> GetV2PageReactUsersResponse getV2PageReactUsers(tenantId, urlId, id, sso)
 
 
 
@@ -1709,9 +1783,10 @@ final api_instance = PublicApi();
 final tenantId = tenantId_example; // String | 
 final urlId = urlId_example; // String | 
 final id = id_example; // String | 
+final sso = sso_example; // String | 
 
 try {
-    final result = api_instance.getV2PageReactUsers(tenantId, urlId, id);
+    final result = api_instance.getV2PageReactUsers(tenantId, urlId, id, sso);
     print(result);
 } catch (e) {
     print('Exception when calling PublicApi->getV2PageReactUsers: $e\n');
@@ -1725,6 +1800,7 @@ Name | Type | Description  | Notes
  **tenantId** | **String**|  | 
  **urlId** | **String**|  | 
  **id** | **String**|  | 
+ **sso** | **String**|  | [optional] 
 
 ### Return type
 
@@ -1742,7 +1818,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getV2PageReacts**
-> GetV2PageReacts getV2PageReacts(tenantId, urlId)
+> GetV2PageReacts getV2PageReacts(tenantId, urlId, GetV2PageReactsOptions options)
 
 
 
@@ -1753,9 +1829,11 @@ import 'package:fastcomments_dart/api.dart';
 final api_instance = PublicApi();
 final tenantId = tenantId_example; // String | 
 final urlId = urlId_example; // String | 
+final sso = sso_example; // String | 
+final includeUserInfo = ; // PageReactIncludeUserInfo | When set, returns the users for each react id (avatars and usernames). Only \"public\" is accepted, which omits private profiles.
 
 try {
-    final result = api_instance.getV2PageReacts(tenantId, urlId);
+    final result = api_instance.getV2PageReacts(tenantId, urlId, GetV2PageReactsOptions(sso: sso, includeUserInfo: includeUserInfo));
     print(result);
 } catch (e) {
     print('Exception when calling PublicApi->getV2PageReacts: $e\n');
@@ -1768,6 +1846,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **tenantId** | **String**|  | 
  **urlId** | **String**|  | 
+ **sso** | **String**|  | [optional] 
+ **includeUserInfo** | [**PageReactIncludeUserInfo**](.md)| When set, returns the users for each react id (avatars and usernames). Only \"public\" is accepted, which omits private profiles. | [optional] 
 
 ### Return type
 
@@ -2152,6 +2232,57 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**PublicAPISetCommentTextResponse**](PublicAPISetCommentTextResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **translateComments**
+> CommentTranslationsResponse translateComments(tenantId, urlId, commentTranslationsRequest, TranslateCommentsOptions options)
+
+
+
+Translates the given comments into the widget locale. Only available when the matching widget customization rule has Comment Translation set to Automatic or Manual.
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+
+final api_instance = PublicApi();
+final tenantId = tenantId_example; // String | 
+final urlId = urlId_example; // String | 
+final commentTranslationsRequest = CommentTranslationsRequest(); // CommentTranslationsRequest | 
+final sso = sso_example; // String | 
+final locale = locale_example; // String | 
+
+try {
+    final result = api_instance.translateComments(tenantId, urlId, commentTranslationsRequest, TranslateCommentsOptions(sso: sso, locale: locale));
+    print(result);
+} catch (e) {
+    print('Exception when calling PublicApi->translateComments: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **urlId** | **String**|  | 
+ **commentTranslationsRequest** | [**CommentTranslationsRequest**](CommentTranslationsRequest.md)|  | 
+ **sso** | **String**|  | [optional] 
+ **locale** | **String**|  | [optional] 
+
+### Return type
+
+[**CommentTranslationsResponse**](CommentTranslationsResponse.md)
 
 ### Authorization
 
@@ -2595,6 +2726,57 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**VoteResponse**](VoteResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **votePoll**
+> VotePollResponse votePoll(tenantId, commentId, votePollBody, VotePollOptions options)
+
+
+
+### Example
+```dart
+import 'package:fastcomments_dart/api.dart';
+
+final api_instance = PublicApi();
+final tenantId = tenantId_example; // String | 
+final commentId = commentId_example; // String | 
+final votePollBody = VotePollBody(); // VotePollBody | 
+final urlId = urlId_example; // String | 
+final broadcastId = broadcastId_example; // String | 
+final sso = sso_example; // String | 
+
+try {
+    final result = api_instance.votePoll(tenantId, commentId, votePollBody, VotePollOptions(urlId: urlId, broadcastId: broadcastId, sso: sso));
+    print(result);
+} catch (e) {
+    print('Exception when calling PublicApi->votePoll: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tenantId** | **String**|  | 
+ **commentId** | **String**|  | 
+ **votePollBody** | [**VotePollBody**](VotePollBody.md)|  | 
+ **urlId** | **String**|  | [optional] 
+ **broadcastId** | **String**|  | [optional] 
+ **sso** | **String**|  | [optional] 
+
+### Return type
+
+[**VotePollResponse**](VotePollResponse.md)
 
 ### Authorization
 

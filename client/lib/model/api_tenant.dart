@@ -38,6 +38,7 @@ class APITenant {
     this.sendProfaneToSpam,
     this.hasFlexPricing,
     this.hasAuditing,
+    this.hasDebranding,
     this.flexLastBilledAmount,
     this.deAnonIpAddr,
     this.meta = const {},
@@ -177,6 +178,14 @@ class APITenant {
   /// source code must fall back to having a nullable type.
   /// Consider adding a "default:" property in the specification file to hide this note.
   ///
+  bool? hasDebranding;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
   double? flexLastBilledAmount;
 
   ///
@@ -217,6 +226,7 @@ class APITenant {
       other.sendProfaneToSpam == sendProfaneToSpam &&
       other.hasFlexPricing == hasFlexPricing &&
       other.hasAuditing == hasAuditing &&
+      other.hasDebranding == hasDebranding &&
       other.flexLastBilledAmount == flexLastBilledAmount &&
       other.deAnonIpAddr == deAnonIpAddr &&
       _deepEquality.equals(other.meta, meta);
@@ -250,13 +260,14 @@ class APITenant {
       (sendProfaneToSpam == null ? 0 : sendProfaneToSpam!.hashCode) +
       (hasFlexPricing == null ? 0 : hasFlexPricing!.hashCode) +
       (hasAuditing == null ? 0 : hasAuditing!.hashCode) +
+      (hasDebranding == null ? 0 : hasDebranding!.hashCode) +
       (flexLastBilledAmount == null ? 0 : flexLastBilledAmount!.hashCode) +
       (deAnonIpAddr == null ? 0 : deAnonIpAddr!.hashCode) +
       (meta.hashCode);
   
 
   @override
-  String toString() => 'APITenant[id=$id, name=$name, email=$email, signUpDate=$signUpDate, packageId=$packageId, paymentFrequency=$paymentFrequency, billingInfoValid=$billingInfoValid, billingHandledExternally=$billingHandledExternally, createdBy=$createdBy, isSetup=$isSetup, domainConfiguration=$domainConfiguration, billingInfo=$billingInfo, stripeCustomerId=$stripeCustomerId, stripeSubscriptionId=$stripeSubscriptionId, stripePlanId=$stripePlanId, enableProfanityFilter=$enableProfanityFilter, enableSpamFilter=$enableSpamFilter, lastBillingIssueReminderDate=$lastBillingIssueReminderDate, removeUnverifiedComments=$removeUnverifiedComments, unverifiedCommentsTTLms=$unverifiedCommentsTTLms, commentsRequireApproval=$commentsRequireApproval, autoApproveCommentOnVerification=$autoApproveCommentOnVerification, sendProfaneToSpam=$sendProfaneToSpam, hasFlexPricing=$hasFlexPricing, hasAuditing=$hasAuditing, flexLastBilledAmount=$flexLastBilledAmount, deAnonIpAddr=$deAnonIpAddr, meta=$meta]';
+  String toString() => 'APITenant[id=$id, name=$name, email=$email, signUpDate=$signUpDate, packageId=$packageId, paymentFrequency=$paymentFrequency, billingInfoValid=$billingInfoValid, billingHandledExternally=$billingHandledExternally, createdBy=$createdBy, isSetup=$isSetup, domainConfiguration=$domainConfiguration, billingInfo=$billingInfo, stripeCustomerId=$stripeCustomerId, stripeSubscriptionId=$stripeSubscriptionId, stripePlanId=$stripePlanId, enableProfanityFilter=$enableProfanityFilter, enableSpamFilter=$enableSpamFilter, lastBillingIssueReminderDate=$lastBillingIssueReminderDate, removeUnverifiedComments=$removeUnverifiedComments, unverifiedCommentsTTLms=$unverifiedCommentsTTLms, commentsRequireApproval=$commentsRequireApproval, autoApproveCommentOnVerification=$autoApproveCommentOnVerification, sendProfaneToSpam=$sendProfaneToSpam, hasFlexPricing=$hasFlexPricing, hasAuditing=$hasAuditing, hasDebranding=$hasDebranding, flexLastBilledAmount=$flexLastBilledAmount, deAnonIpAddr=$deAnonIpAddr, meta=$meta]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -341,6 +352,11 @@ class APITenant {
     } else {
       json[r'hasAuditing'] = null;
     }
+    if (this.hasDebranding != null) {
+      json[r'hasDebranding'] = this.hasDebranding;
+    } else {
+      json[r'hasDebranding'] = null;
+    }
     if (this.flexLastBilledAmount != null) {
       json[r'flexLastBilledAmount'] = this.flexLastBilledAmount;
     } else {
@@ -417,6 +433,7 @@ class APITenant {
         sendProfaneToSpam: mapValueOfType<bool>(json, r'sendProfaneToSpam'),
         hasFlexPricing: mapValueOfType<bool>(json, r'hasFlexPricing'),
         hasAuditing: mapValueOfType<bool>(json, r'hasAuditing'),
+        hasDebranding: mapValueOfType<bool>(json, r'hasDebranding'),
         flexLastBilledAmount: mapValueOfType<double>(json, r'flexLastBilledAmount'),
         deAnonIpAddr: mapValueOfType<double>(json, r'deAnonIpAddr'),
         meta: mapCastOfType<String, String>(json, r'meta') ?? const {},
